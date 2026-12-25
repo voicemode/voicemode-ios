@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "OK";
 "cancel" = "Zrušiť";
 "clear_search" = "Zrušiť hľadanie";
@@ -210,7 +210,7 @@
 "webxdc_perm_ask_location" = "Povoliť aplikácii „%1$@“ pristupovať k údajom o vašej polohe?";
 // The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
 "webxdc_perm_ask_sensors" = "Povoliť aplikácii „%1$@“ pristupovať k údajom zo senzorov pohybu?";
-"webxdc_perm_denied_settings" = "Chýbajúce oprávnenia pre aplikáciu Delta Chat. Prosím udeľte požadované oprávnenia aplikácii Delta Chat v aplikácii Nastavenia.";
+"webxdc_perm_denied_settings" = "Chýbajúce oprávnenia pre aplikáciu VoiceMode. Prosím udeľte požadované oprávnenia aplikácii VoiceMode v aplikácii Nastavenia.";
 "webxdc_perm_reset" = "Obnoviť oprávnenia";
 "home" = "Domov";
 "games" = "Hry";
@@ -285,7 +285,7 @@
 "share_invite_link_explain" = "Každý, kto má tento odkaz, môže nájsť váš účet a začať s vami konverzáciu. Zdieľajte ho len s ľuďmi, ktorým dôverujete.";
 "invite_friends" = "Pozvať priateľov";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Kontaktujte ma cez aplikáciu Delta Chat: %1$@";
+"invite_friends_text" = "Kontaktujte ma cez aplikáciu VoiceMode: %1$@";
 "menu_copy_selection_to_clipboard" = "Kopírovať výber";
 "menu_copy_link_to_clipboard" = "Skopírovať odkaz";
 "menu_copy_text_to_clipboard" = "Kopírovať text";
@@ -339,7 +339,7 @@
 "title_share_location" = "Zdieľať polohu so všetkými členmi skupiny";
 "device_talk" = "Správy zariadenia";
 "device_talk_subtitle" = "Správy generované lokálne";
-"device_talk_explain" = "Správy v tejto konverzácií sú generované lokálne vašou aplikáciou Delta Chat. Jeho tvorcovia ho používajú na informovanie o aktualizáciách aplikácií a problémoch počas používania.";
+"device_talk_explain" = "Správy v tejto konverzácií sú generované lokálne vašou aplikáciou VoiceMode. Jeho tvorcovia ho používajú na informovanie o aktualizáciách aplikácií a problémoch počas používania.";
 "device_talk_welcome_message2" = "Skontaktujte sa!\n\n🙌 Na hlavnej obrazovke oboch zariadení klepnite na tlačidlo „QR kód“. Na jednom zariadení vyberte možnosť „Skenovať QR kód“ a nasmerujte ho na druhé zariadenie\n\n🌍 Ak nie ste v tej istej miestnosti, naskenujte kód prostredníctvom videohovoru alebo zdieľajte odkaz z obrazovky „QR pozývací kód“\n\nPotom: Vychutnajte si decentralizovaný zážitok z komunikácie. Na rozdiel od iných populárnych aplikácií tu neexistuje žiadna centrálna kontrola, sledovanie ani predaj vašich údajov, údajov vašich priateľov, kolegov či rodiny veľkým organizáciám.";
 "edit_contact" = "Upraviť kontakt";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
@@ -366,7 +366,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "Pridať na domovskú obrazovku";
 "donate" = "Prispieť";
-"donate_device_msg" = "❤️ Vyzerá to, že sa vám Delta Chat páči!\n\nZvážte prosím príspevok, ktorý pomôže zabezpečiť, aby Delta Chat zostal pre všetkých zadarmo.\n\nHoci je Delta Chat zadarmo a je to projekt s otvoreným zdrojovým kódom, jeho vývoj stojí peniaze. Pomôžte nám udržať Delta Chat nezávislý a v budúcnosti ho vylepšiť ešte viac.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "Stlmiť na 1 hodinu";
 "mute_for_eight_hours" = "Stlmiť na 8 hodín";
 "mute_for_one_day" = "Stlmiť na 1 deň";
@@ -530,15 +529,15 @@
 "multidevice_title" = "Pridať ďalšie zariadenie";
 "multidevice_same_network_hint" = "Uistite sa, že obe zariadenia sú na rovnakej Wi-Fi sieti.";
 "multidevice_this_creates_a_qr_code" = "Týmto spôsobom sa vytvorí QR kód, ktorý môžete naskenovať ďalším zariadením a skopírovať tak profil.\n\nUistite sa, že nasledujúcu obrazovku nemôže vidieť žiadny nežiadúci pozorovateľ ani ju nie je možné odfotografovať.";
-"multidevice_install_dc_on_other_device" = "Nainštalujte Delta Chat na vašom ďalšom zariadení (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Nainštalujte VoiceMode na vašom ďalšom zariadení";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Otvorte Delta Chat, klepnite na „Existujúci účet / Pridať ako ďalšie zariadenie„ a naskenujte zobrazený kód";
+"multidevice_tap_scan_on_other_device" = "Otvorte VoiceMode, klepnite na „Existujúci účet / Pridať ako ďalšie zariadenie„ a naskenujte zobrazený kód";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Naskenovaním nastavíte ďalšie zariadenie pre %1$@";
 "multidevice_receiver_title" = "Pridať ako ďalšie zariadenie";
 "multidevice_open_settings_on_other_device" = "Na pôvodnom zariadení, choďte do „Nastavenia / Pridať ďalšie zariadenie„ a naskenujte zobrazený kód";
 "multidevice_receiver_scanning_ask" = "Skopírovať účet na toto zariadenie?";
-"multidevice_receiver_needs_update" = "Účet, ktorý sa snažíte importovať bol vytvorený novšou verziou Delta Chat. Ak chcete pokračovať, aktualizujte toto zariadenie na najnovšiu verziu Delta Chat.";
+"multidevice_receiver_needs_update" = "Účet, ktorý sa snažíte importovať bol vytvorený novšou verziou VoiceMode. Ak chcete pokračovať, aktualizujte toto zariadenie na najnovšiu verziu VoiceMode.";
 "multidevice_abort" = "Zrušiť pridávanie nového zariadenia?";
 "multidevice_abort_will_invalidate_copied_qr" = "Toto zneplatní QR kód skopírovaný do schránky.";
 "multidevice_transfer_done_devicemsg" = "ℹ️ Účet pridaný do ďalšieho zariadenia.";
@@ -772,14 +771,9 @@
 "profile_image_delete" = "Odstrániť profilový obrázok";
 "pref_show_tray_icon" = "Zobraziť ikonu v systémovej lište";
 "pref_edit_profile" = "Upraviť účet";
-"send_stats_to_devs" = "Zasielať štatistické údaje Delta Chat vývojárom";
-"stats_device_message" = "Chcete pomôcť vylepšovať aplikáciu Delta Chat a podporiť výskum tým, že budete každý týždeň posielať anonymné štatistiky o používaní?\n\n👉 Kliknite sem… 👈";
-"stats_confirmation_dialog" = "Chcete pomôcť vylepšovať aplikáciu Delta Chat a podporiť výskum tým, že budete každý týždeň posielať anonymné štatistiky o používaní";
-"stats_thanks" = "Ďakujeme! Odosielanie môžete kedykoľvek deaktivovať v časti „Nastavenia -> Pokročilé“.\n\nMáte navyše 5 minút na to, aby ste sa zapojili do vedeckej štúdie o bezpečnosti aplikácie Delta Chat (anglicky)?";
 "stats_disable_dialog" = "Odosielanie štatistík je už zapnuté.\n\nChcete túto funkciu vypnúť?";
 "disable" = "Vypnúť";
 "stats_keep_sending" = "Pokračovať v odosielaní";
-"stats_msg_body" = "Príloha obsahuje anonymné štatistiky používania, ktoré nám pomáhajú vylepšovať aplikáciu Delta Chat. Ďalšie informácie nájdete na stránke https://delta.chat/help#statssending. Ďakujeme!";
 // Emoji picker and categories
 "emoji_search_results" = "Výsledky vyhľadávania";
 "emoji_not_found" = "Nenašli sa žiadne emodži";
@@ -906,7 +900,7 @@
 "devicemsg_self_deleted" = "Odstránili ste konverzáciu „Uložené správy“.\n\nℹ️ Aby ste mohli ďalej používať funkciu „Uložené správy“ vytvorte si novú konverzáciu so samým sebou.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "Zdá sa, že dátum alebo čas vášho zariadenia je nepresný (%1$@).\n\nNastavte si hodiny ⏰🔧, aby ste zaistili bezproblémové prijímanie správ. ";
-"devicemsg_update_reminder" = "⚠️ Vaša verzia aplikácie Delta Chat môže byť zastaraná.\n\nMôže to spôsobiť problémy, pretože vaši konverzačný partneri používajú novšie verzie – a vám chýbajú najnovšie funkcie 😳\nAktualizácie nájdete na https://get.delta.chat alebo v obchode s aplikáciami.";
+"devicemsg_update_reminder" = "⚠️ Vaša verzia aplikácie VoiceMode môže byť zastaraná.\n\nMôže to spôsobiť problémy, pretože vaši konverzačný partneri používajú novšie verzie – a vám chýbajú najnovšie funkcie 😳\nAktualizácie nájdete na https://voicemode.dev alebo v obchode s aplikáciami.";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Pokračujte odomknutím.";
 // qr code stuff
@@ -974,7 +968,7 @@
 "n_messages_in_m_chats" = "%1$d správ v %2$d konverzáciách";
 // location streaming
 "location_streaming_notification_text" = "Zdieľate svoju polohu";
-"location_rationale" = "Ak chcete zdieľať svoju aktuálnu polohu s ostatnými, povoľte aplikácii Delta Chat pristupovať k údajom o vašej polohe.\n\nAby funkcia zdieľania aktuálnej polohy fungovala bez prerušenia, údaje o polohe sa využívajú aj vtedy, keď je aplikácia zatvorená alebo beží na pozadí.";
+"location_rationale" = "Ak chcete zdieľať svoju aktuálnu polohu s ostatnými, povoľte aplikácii VoiceMode pristupovať k údajom o vašej polohe.\n\nAby funkcia zdieľania aktuálnej polohy fungovala bez prerušenia, údaje o polohe sa využívajú aj vtedy, keď je aplikácia zatvorená alebo beží na pozadí.";
 // permissions
 "perm_required_title" = "Vyžaduje sa povolenie";
 "perm_continue" = "Pokračovať";
@@ -983,8 +977,8 @@
 "perm_explain_access_to_mic_denied" = "Ak chcete odosielať zvukové správy, prejdite do nastavení aplikácie, klepnite na „Povolenia“ a začiarknite „Mikrofón“.";
 "perm_explain_access_to_storage_denied" = "Ak chcete prijímať alebo odosielať súbory, prejdite do nastavení aplikácie, klepnite na „Povolenia“ a začiarknite „Úložisko“.";
 "perm_explain_access_to_location_denied" = "Ak chcete zdieľať polohu, prejdite do nastavení aplikácie, klepnite na „Povolenia“ a začiarknite „Poloha“.";
-"perm_explain_access_to_notifications_denied" = "Ak chcete dostávať upozornenia, prejdite do aplikácie Nastavenia / Aplikácie / Delta Chat“ a povoľte „Upozornenia“.";
-"perm_explain_local_network_denied" = "Aplikácia Delta Chat potrebuje oprávnenie „Zariadenia v okolí“, aby mohla komunikovať s inými vašimi aplikáciami Delta Chat na zariadeniach v lokálnej sieti. Toto oprávnenie môžete nastaviť v aplikácii Nastavenia, časti Aplikácie / Delta Chat / Oprávnenia.";
+"perm_explain_access_to_notifications_denied" = "Ak chcete dostávať upozornenia, prejdite do aplikácie Nastavenia / Aplikácie / VoiceMode“ a povoľte „Upozornenia“.";
+"perm_explain_local_network_denied" = "Aplikácia VoiceMode potrebuje oprávnenie „Zariadenia v okolí“, aby mohla komunikovať s inými vašimi aplikáciami VoiceMode na zariadeniach v lokálnej sieti. Toto oprávnenie môžete nastaviť v aplikácii Nastavenia, časti Aplikácie / VoiceMode / Oprávnenia.";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "Rozmazať môžete kreslením kamkoľvek";
 "ImageEditorHud_add_text" = "Pridať text";
@@ -994,7 +988,7 @@
 "ImageEditorHud_crop" = "Orezať";
 "ImageEditorHud_flip" = "Prevrátiť";
 "ImageEditorHud_rotate" = "Otočiť";
-"welcome_desktop" = "Víta vás Delta Chat";
+"welcome_desktop" = "Víta vás VoiceMode";
 "global_menu_preferences_language_desktop" = "Jazyk";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Súbor";
@@ -1010,11 +1004,10 @@
 "global_menu_view_developer_desktop" = "Vývojár";
 "global_menu_view_developer_tools_desktop" = "Nástroje pre vývojárov";
 "global_menu_help_desktop" = "Pomocník";
-"delta_chat_homepage" = "Stránka Delta Chat";
 "contribute" = "Prispieť";
 "global_menu_help_report_desktop" = "Nahlásiť problém";
-"global_menu_help_about_desktop" = "O aplikácii Delta Chat";
-"global_menu_file_open_desktop" = "Otvoriť Delta Chat";
+"global_menu_help_about_desktop" = "O aplikácii VoiceMode";
+"global_menu_file_open_desktop" = "Otvoriť VoiceMode";
 "global_menu_minimize_to_tray" = "Minimalizovať";
 "no_account_selected" = "Vyberte účet, alebo si vytvorte nový";
 "no_chat_selected_suggestion_desktop" = "Vyberte konverzáciu alebo začnite novú";
@@ -1036,9 +1029,9 @@
 "last_updated" = "Posledná aktualizácia";
 "menu.view.developer.open.log.folder" = "Otvoriť priečinok so záznamom";
 "menu.view.developer.open.current.log.file" = "Otvoriť aktuálny súbor so záznamom";
-"explain_desktop_minimized_disabled_tray_pref" = "Ikonu v systémovej lište nie je možné deaktivovať, pretože Delta Chat bol spustený s prepínačom --minimized.";
+"explain_desktop_minimized_disabled_tray_pref" = "Ikonu v systémovej lište nie je možné deaktivovať, pretože VoiceMode bol spustený s prepínačom --minimized.";
 "show_window" = "Zobraziť okno";
-"data_found_other_installation_message" = "Vaše účty z inej inštalácie aplikácie Delta Chat nie sú k dispozícii – jednotlivé inštalácie ukladajú svoje údaje na rôznych miestach.\n\nAk si chcete zachovať existujúce profily:\n1. Teraz ukončite aplikáciu\n2. Otvorte druhú inštaláciu aplikácie Delta Chat – v prípade potreby ju preinštalujte z %1$@\n3. Zálohujte každý profil v časti „Nastavenia/Konverzácie“\n4. Znovu spustite túto verziu\n5. Obnovte zálohy pomocou možnosti „Existujúci účet“\n\nChcete pokračovať bez predchádzajúcich účtov?";
+"data_found_other_installation_message" = "Vaše účty z inej inštalácie aplikácie VoiceMode nie sú k dispozícii – jednotlivé inštalácie ukladajú svoje údaje na rôznych miestach.\n\nAk si chcete zachovať existujúce profily:\n1. Teraz ukončite aplikáciu\n2. Otvorte druhú inštaláciu aplikácie VoiceMode – v prípade potreby ju preinštalujte z %1$@\n3. Zálohujte každý profil v časti „Nastavenia/Konverzácie“\n4. Znovu spustite túto verziu\n5. Obnovte zálohy pomocou možnosti „Existujúci účet“\n\nChcete pokračovať bez predchádzajúcich účtov?";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Klávesové skratky";
 // subtitle in the "keybindings" dialog
@@ -1085,7 +1078,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "Skratky";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "Na pridanie položiek použite funkciu „Pridať do widgetu“ v aplikácii Delta Chat";
+"shortcuts_widget_description" = "Na pridanie položiek použite funkciu „Pridať do widgetu“ v aplikácii VoiceMode";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "Odstrániť z widgetu";
 // iOS permissions, copy from "deltachat-ios/Info.plist", which is used on missing translations in "deltachat-ios/LANG.lproj/InfoPlist.strings"
@@ -1095,19 +1088,18 @@
 "pref_background_notifications_explain" = "Vyžaduje ignorovanie optimalizácie batérie; použite v prípade, ak oznámenia neprichádzajú včas";
 "pref_reliable_service" = "Vynútiť pripojenie na pozadí";
 "pref_reliable_service_explain" = "Zobrazí trvalé upozornenie";
-"pref_background_notifications_rationale" = "Ak chcete zachovať pripojenie k svojmu e-mailovému serveru a prijímať správy na pozadí, v ďalšom kroku ignorujte optimalizáciu batérie. \n\nDelta Chat využíva málo zdrojov a dbá na to, aby sa batéria nevybíjala.";
+"pref_background_notifications_rationale" = "Ak chcete zachovať pripojenie k svojmu e-mailovému serveru a prijímať správy na pozadí, v ďalšom kroku ignorujte optimalizáciu batérie. \n\nVoiceMode využíva málo zdrojov a dbá na to, aby sa batéria nevybíjala.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Klepnutím sem prijmete správy, zatiaľ čo je Delta Chat na pozadí.";
-"perm_enable_bg_already_done" = "Aplikácii Delta Chat ste už povolili príjem správ na pozadí.\n\nAk správy stále neprichádzajú na pozadí, skontrolujte tiež nastavenia systému.";
+"perm_enable_bg_reminder_title" = "Klepnutím sem prijmete správy, zatiaľ čo je VoiceMode na pozadí.";
+"perm_enable_bg_already_done" = "Aplikácii VoiceMode ste už povolili príjem správ na pozadí.\n\nAk správy stále neprichádzajú na pozadí, skontrolujte tiež nastavenia systému.";
 // device messages for updates
 "update_2_6" = "Hádajte, čo je nové!\n\n🌐 Vaše správy teraz putujú efektívnejšie: vďaka viacerým serverom relay, výpadok jedného z nich ich nezastaví\n\n📞 Hovory dospeli a už nie sú v experimentálnej fáze\n\n📢 Kanály sa stali interaktívnymi vďaka reakciám\n\n✍️ Pridajte popis chatu, aby nikto nebol v neistote\n\n👌 Odoslané obrázky teraz vyzerajú ostrejšie\n\n🔵 Označujte si chaty ako neprečítané, aby ste na ne nezabudli";
 "update_2_6_android_additions" = "🐇 Možnosť zrýchliť a automaticky prehrávať hlasové správy\n\nA konečne: Máme k dispozícii nálepky!";
 "update_2_6_desktop_additions" = "🐇 Možnosť zrýchlenia prehrávania a automatické prehrávanie hlasových správ\n\n⏯️ Nový prehrávač zvuku\n\n✅ Možnosť vybrať viacero správ na preposlanie alebo odstránenie\n\nA konečne: Máme k dispozícii nálepky!";
 "update_2_6_ios_additions" = "🎤 Prehrávanie hlasových správ na pozadí";
-"update_2_6_end" = "Ak máte možnosť, prosím, prispejte nám, aby sme mohli zostať nezávislí a naďalej aplikáciu zdokonaľovať ❤️ https://delta.chat/donate";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 K dispozícii je nová verzia %1$@. Aktualizujte klepnutím na túto správu a užite si nové funkcie";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"
 "update_downloading" = "Preberanie %1$@ …";
 "update_now" = "Aktualizovať teraz";
-"update_install_permission_explain" = "Ak chcete nainštalovať aktualizáciu, najskôr v aplikácii Nastavenia povoľte aplikácii Delta Chat inštaláciu aplikácií.";
+"update_install_permission_explain" = "Ak chcete nainštalovať aktualizáciu, najskôr v aplikácii Nastavenia povoľte aplikácii VoiceMode inštaláciu aplikácií.";

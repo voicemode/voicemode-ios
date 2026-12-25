@@ -22,20 +22,20 @@ struct AppClipApp: App {
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(radius: 30, y: 20)
 
-                Text("Delta Chat")
+                Text("VoiceMode")
                     .font(.largeTitle)
                     .bold()
 
                 Spacer()
 
                 if mainAppInstalled == true {
-                    Text("You have Delta Chat installed, you can remove this App Clip")
+                    Text("You have VoiceMode installed, you can remove this App Clip")
                         .multilineTextAlignment(.center)
                         .foregroundColor(.secondary)
                         .padding(.horizontal)
                 } else if mainAppInstalled == false {
                     if inviteLink != nil {
-                        Text("Install Delta Chat to accept this invite link")
+                        Text("Install VoiceMode to accept this invite link")
                             .multilineTextAlignment(.center)
                             .foregroundColor(.secondary)
                             .padding(.horizontal)
@@ -44,7 +44,7 @@ struct AppClipApp: App {
                     Button(action: {
                         openURL(appstoreUrl)
                     }, label: {
-                        Label("Get Delta Chat", systemImage: "arrow.down.circle.fill")
+                        Label("Get VoiceMode", systemImage: "arrow.down.circle.fill")
                             .font(.headline)
                             .padding()
                             .frame(maxWidth: .infinity)
@@ -58,7 +58,7 @@ struct AppClipApp: App {
             .padding(.vertical, 50)
             .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { userActivity in
                 guard let link = userActivity.webpageURL?.absoluteString else { return }
-                UserDefaults(suiteName: "group.chat.delta.ios")?.set(link, forKey: "appClipInviteLink")
+                UserDefaults(suiteName: "group.dev.voicemode.app")?.set(link, forKey: "appClipInviteLink")
                 inviteLink = link
                 openURL(appDeeplinkUrl) { mainAppInstalled = $0 }
             }

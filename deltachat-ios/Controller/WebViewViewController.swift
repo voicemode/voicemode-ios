@@ -4,6 +4,11 @@ import DcCore
 
 class WebViewViewController: UIViewController, WKNavigationDelegate {
 
+    /// fm: whether the page gets the keyboard's height as room at its bottom. Not in a contact's Session tab:
+    /// there the page's view itself ends over the message box, and the room stayed after the keyboard had
+    /// gone (measured: 328 pt; the person could drag the page up over nothing).
+    var keepsClearOfKeyboard = true
+
     public lazy var webView: WKWebView = {
         let view = WKWebView(frame: .zero, configuration: configuration)
         view.navigationDelegate = self
@@ -84,7 +89,7 @@ class WebViewViewController: UIViewController, WKNavigationDelegate {
         setupSubviews()
         keyboardManager?.bind(to: webView.scrollView)
         let recalculateContentInset: (KeyboardNotification) -> Void = { [weak self] notification in
-            guard let self else { return }
+            guard let self, keepsClearOfKeyboard else { return }
             webView.scrollView.contentInset.bottom = notification.endFrame.height
         }
         keyboardManager?.on(event: .didHide, do: recalculateContentInset)

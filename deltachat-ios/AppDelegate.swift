@@ -1,4 +1,5 @@
 import AudioToolbox
+import AVFoundation
 import Reachability
 import UIKit
 import UserNotifications
@@ -35,11 +36,57 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     // and to avoid issues with calling concurrent series of startIo/maybeNetwork/stopIo.
     private var bgIoTimestamp: Double = 0.0
 
+    /// fm: when we last told the extension that we fetch a push's message ourselves (`LastSeconds`).
+    private var pushedAt: Date?
+    /// fm: until then we take it that the extension is at work, though it does not say so yet. It asks whether
+    /// we run for 2 seconds first, and iOS may wake us for a push before it has started the extension.
+    private var extensionDue: Date?
+
     /// Other processes like the Notification Service Extension can post
     /// DarwinNotification.appRunningQuestion in which case we reply with .appRunningConfirmation
     @objc func appRunningQuestion(notification: DarwinNotification) {
-        guard UserDefaults.mainIoRunning else { return }
+        guard UserDefaults.mainIoRunning else {
+            ringWhatTheExtensionKeeps()
+            return
+        }
+        let remaining = UIApplication.shared.backgroundTimeRemaining
+        guard LastSeconds.takesAPush(remaining: remaining, inACall: callManager?.isCalling() == true) else {
+            // fm: too late for its message to come in here. The extension fetches it, once our network is down
+            logger.info("⬅️ few background time, \(remaining), a push is left to the extension")
+            dcAccounts.stopIo()
+            UserDefaults.setMainIoRunning(false)
+            ringWhatTheExtensionKeeps()
+            return
+        }
+        pushedAt = Date()
         DarwinNotificationCenter.current.post(.appRunningConfirmation)
+        // fm: a push came, and this app tells its message itself. The push goes into the notification centre
+        // as the extension ends (see its `silentNotification`): it is taken out again.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { NotificationManager.removeBarePushes() }
+    }
+
+    /// fm: the extension saw a call end while our network was down (`CallHandOver.over`).
+    @objc func callOver(notification: DarwinNotification) {
+        guard let over = CallHandOver.lastOver() else { return }
+        callManager?.over(msgId: over.msgId, accountId: over.accountId, accepted: over.accepted)
+    }
+
+    /// fm: the extension fetches a push's message in our place, and we are still awake, as in the half minute
+    /// after the phone is locked. A call it can't hand to CallKit, we ring: the app may, the extension may not.
+    private func ringWhatTheExtensionKeeps() {
+        extensionDue = Date() + 3
+        guard UIApplication.shared.applicationState == .background else { return }
+        var awake: UIBackgroundTaskIdentifier = .invalid
+        let done = {
+            guard awake != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(awake)
+            awake = .invalid
+        }
+        awake = UIApplication.shared.beginBackgroundTask(expirationHandler: done)
+        lookForKeptCall(until: Date() + 20) { rings, _ in
+            if rings { UserDefaults.pushToDebugArray("☎️AWAKE") }
+            done()
+        }
     }
 
     // MARK: - app main entry point
@@ -64,6 +111,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
         logger.info("➡️ didFinishLaunchingWithOptions")
         DarwinNotificationCenter.current.addObserver(self, selector: #selector(Self.appRunningQuestion), for: .appRunningQuestion)
+        DarwinNotificationCenter.current.addObserver(self, selector: #selector(Self.callOver), for: .callOver)
         callManager = CallManager.shared
         UserDefaults.standard.populateDefaultEmojis()
         UserDefaults.setMainIoRunning()
@@ -118,6 +166,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             // migration 2025-12-18: the option was removed, reverting to default
             dcContext.setConfigInt("webxdc_realtime_enabled", 1)
             // /migration 2025-12-18
+
+            dcContext.refreshOurRelays() // fm
         }
 
         if dcAccounts.getAll().isEmpty, dcAccounts.add() == 0 {
@@ -130,7 +180,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         guard let window = window else {
             fatalError("window was nil in app delegate")
         }
-        window.backgroundColor = UIColor.systemBackground
+        window.backgroundColor = DcColors.defaultBackgroundColor
         installEventHandler()
         appCoordinator = AppCoordinator(window: window, dcAccounts: dcAccounts)
         locationManager = LocationManager(dcAccounts: dcAccounts)
@@ -259,12 +309,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     }
 
     private func maybeStop() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+        // fm: near the end each second counts
+        let wait: TimeInterval = UIApplication.shared.backgroundTimeRemaining < LastSeconds.stop + 3 ? 1 : 3
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
             let app = UIApplication.shared
             if app.applicationState != .background {
                 logger.info("⬅️ no longer in background")
                 self.unregisterBackgroundTask()
-            } else if app.backgroundTimeRemaining < 10 {
+            } else if LastSeconds.mustStop(remaining: app.backgroundTimeRemaining, pushedAt: self.pushedAt, inACall: self.callManager?.isCalling() == true) {
                 logger.info("⬅️ few background time, \(app.backgroundTimeRemaining), stopping")
                 self.dcAccounts.stopIo()
                 UserDefaults.setMainIoRunning(false)
@@ -303,8 +355,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
                         // or an error in `didFailToRegisterForRemoteNotificationsWithError`
                         UIApplication.shared.registerForRemoteNotifications()
                     }
+                    self.askForMicrophone()
                 }
             }
+        }
+    }
+
+    /// Asked once there is a profile that can be called: a call can be answered
+    /// on the lock screen, where iOS can't ask and the caller would hear nothing.
+    private func askForMicrophone() {
+        guard UIApplication.shared.applicationState != .background else { return }
+        AVAudioSession.sharedInstance().requestRecordPermission { granted in
+            logger.info("Microphone: permission \(granted ? "granted" : "refused")")
         }
     }
 
@@ -320,11 +382,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     // we pass the received token to the app's notification server then.
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let tokenParts = deviceToken.map { data in String(format: "%02.2hhx", data) }
-        #if DEBUG
+        // fm: a Release build signed for development (the dev link's) has a token for Apple's test server
+        // too, and must say so: the notifier takes a bare token to the real server, which refuses it.
+        #if DEBUG || FM_SANDBOX_PUSH
             let notifyToken = "sandbox:" + tokenParts.joined()
-            logger.debug("Notifications: Token: \(notifyToken)")
         #else
             let notifyToken = tokenParts.joined()
+        #endif
+        #if DEBUG // the logger has `debug` in a debug build alone
+            logger.debug("Notifications: Token: \(notifyToken)")
         #endif
         logger.info("Notifications: Registered")
         self.notifyToken = notifyToken
@@ -355,7 +421,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
         logger.info("➡️ Notifications: didReceiveRemoteNotification")
         UserDefaults.pushToDebugArray("📡")
-        performFetch(completionHandler: completionHandler)
+        performFetch(extensionComes: CallHandOver.startsTheExtension(userInfo), completionHandler: completionHandler)
     }
 
     // `performFetchWithCompletionHandler` is called by iOS on local wakeup.
@@ -370,7 +436,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         performFetch(completionHandler: completionHandler)
     }
 
-    private func performFetch(completionHandler: ((UIBackgroundFetchResult) -> Void)? = nil) {
+    /// `extensionComes`, fm: the push that woke us starts the extension as well. Then we fetch nothing: the two
+    /// would fetch at once, and while we fetch we tell the extension of the next push that we run, though our
+    /// one fetch may be past the place its message goes to.
+    private func performFetch(extensionComes: Bool = false, completionHandler: ((UIBackgroundFetchResult) -> Void)? = nil) {
         // `didReceiveRemoteNotification` and`performFetchWithCompletionHandler` might be called if we're fetching instantly in foreground already
         if appIsInForeground() {
             logger.info("➡️ app already in foreground")
@@ -379,6 +448,37 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
             return
         }
 
+        // fm: a call that CallKit would not take from the extension is rung from here, before anything is fetched
+        if extensionComes, !UserDefaults.mainIoRunning { extensionDue = Date() + 5 }
+        lookForKeptCall(until: Date() + 20) { [weak self] rings, extensionFetched in
+            if rings || extensionFetched || extensionComes {
+                UserDefaults.pushToDebugArray(rings ? "☎️WOKEN" : extensionFetched ? "ABORT2_NSE_RUNNING" : "ABORT6_NSE_COMES")
+                completionHandler?(.newData)
+            } else {
+                self?.fetchInBackground(completionHandler: completionHandler)
+            }
+        }
+    }
+
+    /// Asks again while the extension may still have the call (`CallHandOver.look`). Then: does the app ring one,
+    /// and has the extension fetched meanwhile? iOS lets us run for 30 seconds, or until `completionHandler` is called.
+    private func lookForKeptCall(until end: Date, extensionFetched: Bool = false, then: @escaping (_ rings: Bool, _ extensionFetched: Bool) -> Void) {
+        let fetches = UserDefaults.nseFetching
+        let due = extensionDue.map { $0 > Date() } ?? false
+        switch CallHandOver.look(CallHandOver.kept, extensionRuns: fetches || due) {
+        case .ring:
+            dcAccounts.sendQueuedCallPayload()
+            then(true, extensionFetched)
+        case .wait where Date() < end:
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+                self?.lookForKeptCall(until: end, extensionFetched: extensionFetched || fetches, then: then)
+            }
+        default:
+            then(false, extensionFetched)
+        }
+    }
+
+    private func fetchInBackground(completionHandler: ((UIBackgroundFetchResult) -> Void)?) {
         // abort if NSE is runnig; core cannot start I/O twice
         if UserDefaults.nseFetching {
             logger.info("➡️ NSE already running")
@@ -435,8 +535,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
                 UserDefaults.self.pushToDebugArray("ERR2_CORE")
             }
 
-            if !appIsInForeground() {
-                UserDefaults.setMainIoRunning(false) // this also improves resilience: if we crashed before, NSE would never run otherwise
+            // fm: on main, and not when a call came in with this fetch: it rings, and its network runs on
+            // (startIoForACall, which may run before this or after)
+            let fetchBegan = Date(timeIntervalSince1970: nowTimestamp)
+            DispatchQueue.main.async {
+                if !self.appIsInForeground(), (self.callManager?.ioStartedForACallAt ?? .distantPast) < fetchBegan {
+                    UserDefaults.setMainIoRunning(false) // this also improves resilience: if we crashed before, NSE would never run otherwise
+                }
             }
 
             // wait for DC_EVENT_ACCOUNTS_BACKGROUND_FETCH_DONE;
@@ -467,17 +572,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     // This method will be called if an incoming message was received while the app was in foreground.
     // We don't show foreground notifications in the notification center because they don't get grouped properly
     func userNotificationCenter(_: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        let content = notification.request.content
         // The foreground check is necessary as this function is called when in app switcher
-        let isCallNotification = notification.request.content.userInfo["answer_call"] != nil
-        let isCurrentChatNotification = appCoordinator.isShowingChat(
-            chatId: notification.request.content.userInfo["chat_id"] as? Int ?? -1
-        )
-        if appIsInForeground() && isCurrentChatNotification && !isCallNotification && callManager?.isCalling() != true {
-            logger.info("Notifications: silent foreground notification")
-            completionHandler([.badge])
-        } else {
-            completionHandler([.badge, .banner, .list, .sound])
-        }
+        let inSight = appIsInForeground() && appCoordinator.isShowing(content.userInfo["message_id"] as? Int, chatId: content.userInfo["chat_id"] as? Int ?? -1,
+                                                                      accountId: content.userInfo["account_id"] as? Int ?? -1)
+        let options = NotificationManager.howToShow(content, inSight: inSight, underACall: !callWindow.isHidden)
+        logger.info("Notifications: in front, \(options.contains(.banner) ? "a banner" : "silent")")
+        completionHandler(options)
     }
 
     // this method will be called if the user tapped on a notification
@@ -498,11 +599,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
             if userInfo["open_as_overview"] as? Bool ?? false {
                 appCoordinator.navigationController.popToRootViewController(animated: false)
-            } else if let chatId, !appCoordinator.isShowingChat(chatId: chatId) {
-                appCoordinator.showChat(chatId: chatId, msgId: msgId, animated: false, clearViewControllerStack: true)
+            } else if let chatId {
+                appCoordinator.showMessage(msgId, chatId: chatId)
+                if userInfo["answer_call"] == nil {
+                    // fm: tapped over a call's screen: what was asked for is under it, and the call goes on.
+                    // After showMessage: the chat that comes out from under it marks its messages read.
+                    callWindow.hideCallUI()
+                }
             }
-            if userInfo["answer_call"] != nil, let chatId, let msgId {
-                CallManager.shared.answerIncomingCall(forMessage: msgId, chatId: chatId, contextId: accountId)
+            if userInfo["answer_call"] != nil, let msgId {
+                CallManager.shared.answerFromNotice(msgId: msgId, accountId: accountId)
             }
         }
 
@@ -671,6 +777,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         dcContext.setStockTranslation(id: DC_STR_ADD_YOU, localizationKey: "member_you_added")
         dcContext.setStockTranslation(id: DC_STR_SECUREJOIN_WAIT, localizationKey: "secure_join_wait")
         dcContext.setStockTranslation(id: DC_STR_DONATION_REQUEST, localizationKey: "donate_device_msg")
+        // VoiceMode asks for no donation: a pay prompt outside Apple's payment system
+        // risks App Review guideline 3.1. Push the core's next check past any date.
+        dcContext.setConfig("donation_request_next_check", String(Int64.max))
         dcContext.setStockTranslation(id: DC_STR_DECLINED_CALL, localizationKey: "declined_call")
         dcContext.setStockTranslation(id: DC_STR_CANCELED_CALL, localizationKey: "canceled_call")
         dcContext.setStockTranslation(id: DC_STR_MISSED_CALL, localizationKey: "missed_call")
@@ -698,5 +807,35 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
     func appIsInForeground() -> Bool {
         window?.windowScene?.activationState == .foregroundActive
+    }
+}
+
+// MARK: - Siri
+extension AppDelegate {
+    func application(_ application: UIApplication, handlerFor intent: INIntent) -> Any? {
+        return intent is INStartCallIntent ? StartCallIntentHandler() : nil
+    }
+}
+
+/// fm: what the app does with a push in the last seconds iOS leaves it in the background. The extension asks
+/// whether the app runs, and stands down when it says so: then the app must still have the time to fetch.
+/// It has said so with 13 seconds left, closed its network 4 seconds later, and a call was never heard.
+enum LastSeconds {
+    /// A push's message has come in 5 to 6 seconds after it, over mobile data.
+    static let fetch: TimeInterval = 10
+    /// With this much left the app closes its network and lets itself be suspended.
+    static let stop: TimeInterval = 10
+    /// The same whatever goes on: closing takes 3 seconds, and iOS ends an app that has not closed.
+    static let last: TimeInterval = 6
+
+    static func takesAPush(remaining: TimeInterval, inACall: Bool) -> Bool {
+        inACall || remaining >= fetch + last
+    }
+
+    static func mustStop(remaining: TimeInterval, pushedAt: Date?, inACall: Bool, now: Date = Date()) -> Bool {
+        if remaining < last { return true }
+        if remaining >= stop || inACall { return false }
+        guard let pushedAt else { return true }
+        return abs(now.timeIntervalSince(pushedAt)) >= fetch
     }
 }

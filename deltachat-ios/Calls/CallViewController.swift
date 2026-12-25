@@ -1,3 +1,4 @@
+import Combine
 import DcCore
 import UIKit
 import WebRTC
@@ -34,6 +35,13 @@ class CallViewController: UIViewController {
     private let outgoingRingbackPlayer = OutgoingRingbackPlayer()
     private let rtcAudioSession = RTCAudioSession.sharedInstance()
     private var localAudioTrack: RTCAudioTrack?
+    var isMicrophoneOn: Bool { localAudioTrack?.isEnabled == true }
+    private var muteObserver: AnyCancellable?
+    /// iOS was told not to let us use the microphone. The call goes on, and the
+    /// other side hears nothing.
+    var isMicrophoneRefused = false {
+        didSet { showMuted(call.isMuted) }
+    }
     private var localVideoCapturer: RTCCameraVideoCapturer?
     private var localVideoTrack: RTCVideoTrack?
     private lazy var localVideoView: RTCMTLVideoView = {
@@ -90,15 +98,18 @@ class CallViewController: UIViewController {
         hangupButton.backgroundColor = .red
         hangupButton.tintColor = .white
         hangupButton.addTarget(self, action: #selector(hangup), for: .touchUpInside)
+        hangupButton.accessibilityIdentifier = "call-hangup" // fm
         return hangupButton
     }()
 
-    private lazy var toggleMicrophoneButton: CallUIToggleButton = {
+    private(set) lazy var toggleMicrophoneButton: CallUIToggleButton = {
         let toggleMicrophoneButton = CallUIToggleButton(imageSystemName: "mic.fill", state: true)
-        toggleMicrophoneButton.addAction(UIAction { [unowned self, unowned toggleMicrophoneButton] _ in
-            toggleMicrophoneButton.toggleState.toggle()
-            localAudioTrack?.isEnabled.toggle()
-            shareMutedState()
+        toggleMicrophoneButton.addAction(UIAction { [unowned self] _ in
+            if isMicrophoneRefused {
+                sayMicrophoneRefused()
+            } else {
+                CallManager.shared.setMuted(!call.isMuted, for: call)
+            }
         }, for: .touchUpInside)
         return toggleMicrophoneButton
     }()
@@ -234,6 +245,9 @@ class CallViewController: UIViewController {
 
         setupStreams()
         configureAudioSession()
+        muteObserver = call.$isMuted.removeDuplicates().sink { [weak self] muted in
+            self?.showMuted(muted)
+        }
 
         view.backgroundColor = .black
         view.addSubview(callStatusLabel)
@@ -316,6 +330,29 @@ class CallViewController: UIViewController {
         }
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // asks only if nobody has, as when the first call is one we answer
+        AVAudioSession.sharedInstance().requestRecordPermission { [weak self] granted in
+            guard !granted else { return }
+            DispatchQueue.main.async {
+                guard let self, !self.isMicrophoneRefused else { return }
+                self.isMicrophoneRefused = true
+                self.sayMicrophoneRefused()
+            }
+        }
+    }
+
+    private func sayMicrophoneRefused() {
+        let alert = UIAlertController(title: .localized("call_requires_mic_permission"), message: nil, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: .localized("ok"), style: .cancel))
+        alert.addAction(UIAlertAction(title: .localized("open_settings"), style: .default) { _ in
+            guard let settings = URL(string: UIApplication.openSettingsURLString) else { return }
+            UIApplication.shared.open(settings)
+        })
+        present(alert, animated: true)
+    }
+
     private func setupStreams() {
         // Local audio
         let audioSource = factory.audioSource(with: RTCMediaConstraints.default)
@@ -357,6 +394,15 @@ class CallViewController: UIViewController {
         unreadMessageCounter.isHidden = messageCount == 0
     }
 
+    /// The one place the microphone goes off and on: for the button, for the
+    /// system's mute and for a microphone we may not use.
+    private func showMuted(_ muted: Bool) {
+        let isOn = !muted && !isMicrophoneRefused
+        localAudioTrack?.isEnabled = isOn
+        toggleMicrophoneButton.toggleState = isOn
+        shareMutedState()
+    }
+
     func shareMutedState() {
         guard mutedStateDataChannel?.readyState == .open else { return }
         _ = try? mutedStateDataChannel?.sendData(.init(data: JSONEncoder().encode(MutedState(
@@ -375,6 +421,7 @@ class CallViewController: UIViewController {
               let acceptCallInfo = ui["accept_call_info"] as? String else { return }
 
         updateCallStatus(.accepted)
+        CallManager.shared.reportOutgoingCallConnected(uuid: call.uuid)
         peerConnection?.setRemoteDescription(.init(type: .answer, sdp: acceptCallInfo)) { _ in }
     }
 

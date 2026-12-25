@@ -90,7 +90,7 @@ class EphemeralMessagesViewController: UITableViewController {
 
         // show the chat that just got changed where the confirmation info message will be shown
         if let previouslyShownChatVC = navigationController?.viewControllers.first(where: {
-            ($0 as? ChatViewController)?.chatId == chatId
+            ($0 as? ContactTabsViewController)?.chatId == chatId // fm: the tabs are on the stack, the chat is inside them
         }) {
             // go back to the previously shown chatview
             navigationController?.popToViewController(previouslyShownChatVC, animated: true)

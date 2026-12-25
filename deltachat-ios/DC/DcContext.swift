@@ -58,8 +58,10 @@ public class DcContext {
         return DcMsg(pointer: messagePointer, dcContext: self)
     }
 
-    public func sendMessage(chatId: Int, message: DcMsg) {
-        dc_send_msg(contextPointer, UInt32(chatId), message.messagePointer)
+    /// The new message's id, or 0 when the core did not take it.
+    @discardableResult
+    public func sendMessage(chatId: Int, message: DcMsg) -> Int {
+        Int(dc_send_msg(contextPointer, UInt32(chatId), message.messagePointer))
     }
 
     public func sendEditRequest(msgId: Int, newText: String) {
@@ -361,25 +363,36 @@ public class DcContext {
     public func createQRSVG(for payload: String) -> String? {
         guard let cString = dc_create_qr_svg(payload) else { return nil }
         defer { dc_str_unref(cString) }
-        return String(cString: cString)
+        return DcContext.withoutLogo(String(cString: cString))
+    }
+
+    /// fm: the core lays Delta Chat's logo over the middle of the code, as the picture's last group. The code
+    /// beneath it is whole, so the group goes and a plain code is left.
+    static func withoutLogo(_ svg: String) -> String {
+        svg.replacingOccurrences(of: #"<g\s+transform="translate\([^)]*\) scale\(2\)"[\s\S]*(?=</svg>)"#, with: "", options: .regularExpression)
     }
 
     public func getSecurejoinQrSVG(chatId: Int) -> String? {
         guard let cString = dc_get_securejoin_qr(contextPointer, UInt32(chatId)) else { return nil }
         defer { dc_str_unref(cString) }
-        return createQRSVG(for: String(cString: cString))
+        return inviteQrSVG(for: String(cString: cString))
+    }
+
+    /// fm: the picture holds the link as it is shared, so a phone's camera opens the same page as a tap.
+    func inviteQrSVG(for link: String, ours: Bool = FmInvite.shareOurs) -> String? {
+        createQRSVG(for: FmInvite.toShared(link, ours: ours))
     }
 
     public func joinSecurejoin(qrCode: String) -> Int {
-        return Int(dc_join_securejoin(contextPointer, qrCode))
+        return Int(dc_join_securejoin(contextPointer, FmInvite.toCore(qrCode)))
     }
 
     public func checkQR(qrCode: String) -> DcLot {
-        return DcLot(dc_check_qr(contextPointer, qrCode))
+        return DcLot(dc_check_qr(contextPointer, FmInvite.toCore(qrCode)))
     }
 
     public func setConfigFromQR(qrCode: String) -> Bool {
-        return dc_set_config_from_qr(contextPointer, qrCode) != 0
+        return dc_set_config_from_qr(contextPointer, FmInvite.toCore(qrCode)) != 0
     }
 
     public func receiveBackup(qrCode: String) -> Bool {
@@ -585,6 +598,22 @@ public class DcContext {
             logger.error(error.localizedDescription)
         }
         return []
+    }
+
+    // fm: our relays, the ones that can push to this app; a space between two names.
+    // Core starts a new profile on the one that answers first and adds the others, up to three.
+    private static let ourRelays = "chat.voicemode.dev"
+    private static let relayListKey = "test_relay_set"
+
+    public func startOnOurRelays() {
+        setConfig(Self.relayListKey, Self.ourRelays)
+    }
+
+    /// fm: a profile that was made on our relays gets the names this version of the app knows
+    public func refreshOurRelays() {
+        if getConfig(Self.relayListKey) != nil {
+            startOnOurRelays()
+        }
     }
 
     public func initTransports(qrCode: String?) throws -> Bool {

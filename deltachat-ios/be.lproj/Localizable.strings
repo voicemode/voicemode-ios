@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "Добра";
 "cancel" = "Скасаваць";
 "clear_search" = "Ачысціць пошук";
@@ -210,7 +210,7 @@
 "webxdc_perm_ask_location" = "Дазволіць міні-праграме «%1$@» доступ да вашага месцазнаходжання?";
 // The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
 "webxdc_perm_ask_sensors" = "Дазволіць міні-праграме «%1$@» доступ да датчыкаў руху?";
-"webxdc_perm_denied_settings" = "Адсутнічаюць дазволы для Delta Chat. Дайце Delta Chat патрэбныя дазволы ў наладах Android.";
+"webxdc_perm_denied_settings" = "Адсутнічаюць дазволы для VoiceMode. Дайце VoiceMode патрэбныя дазволы ў наладах Android.";
 "webxdc_perm_reset" = "Скінуць дазволы";
 "home" = "Галоўная";
 "games" = "Гульні";
@@ -287,7 +287,7 @@
 "share_invite_link_hint" = "Абагульвайце яе толькі з тымі, каго ведаеце";
 "invite_friends" = "Запрасіць сяброў";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Напішыце мне ў Delta Chat:\n%1$@";
+"invite_friends_text" = "Напішыце мне ў VoiceMode:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Скапіяваць выбранае";
 "menu_copy_link_to_clipboard" = "Скапіяваць спасылку";
 "menu_copy_text_to_clipboard" = "Скапіяваць тэкст";
@@ -368,7 +368,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "Дадаць на галоўны экран";
 "donate" = "Ахвяраваць";
-"donate_device_msg" = "❤️ Здаецца, вам падабаецца Delta Chat!\n\nРазгледзьце магчымасць зрабіць ахвяраванне, каб дапамагчы нам захаваць Delta Chat бясплатным для ўсіх.\n\nХоць выкарыстанне Delta Chat бясплатнае і зыходны код адкрыты, распрацоўка каштуе грошай. Дапамажыце нам захаваць незалежнасць Delta Chat і зрабіць яго яшчэ лепшым у будучыні.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "Не апавяшчаць 1 гадзіну";
 "mute_for_eight_hours" = "Не апавяшчаць 8 гадзін";
 "mute_for_one_day" = "Не апавяшчаць 1 дзень";
@@ -542,15 +541,15 @@
 "multidevice_title" = "Дадаць другую прыладу";
 "multidevice_same_network_hint" = "Пераканайцеся, што абедзве прылады злучаны з аднолькавай Wi-Fi ці іншай сеткай";
 "multidevice_this_creates_a_qr_code" = "Гэта стварае QR-код, які другая прылада можа адсканаваць, каб скапіяваць профіль.\n\nПераканайцеся, што наступны экран не будзе бачыць непажаданы наглядальнік або камера.";
-"multidevice_install_dc_on_other_device" = "Усталюйце Delta Chat на другую прыладу (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Усталюйце VoiceMode на другую прыладу";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Запусціце Delta Chat, націсніце «Я ўжо маю профіль > Дадаць як другую прыладу» і адскануйце код, які паказаны тут";
+"multidevice_tap_scan_on_other_device" = "Запусціце VoiceMode, націсніце «Я ўжо маю профіль > Дадаць як другую прыладу» і адскануйце код, які паказаны тут";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Адскануйце, каб наладзіць другую прыладу (%1$@)";
 "multidevice_receiver_title" = "Дадаць як другую прыладу";
-"multidevice_open_settings_on_other_device" = "На першай прыладзе запусціце Delta Chat, адкрыйце «Налады > Дадаць другую прыладу» і адскануйце код, які там паказаны";
+"multidevice_open_settings_on_other_device" = "На першай прыладзе запусціце VoiceMode, адкрыйце «Налады > Дадаць другую прыладу» і адскануйце код, які там паказаны";
 "multidevice_receiver_scanning_ask" = "Скапіяваць профіль з другой прылады на гэтую?";
-"multidevice_receiver_needs_update" = "Профіль, які вы хочаце імпартаваць, з навейшай версіі Delta Chat.\n\nКаб працягнуць наладжванне другой прылады, абнавіце Delta Chat на гэтай прыладзе да апошняй версіі.";
+"multidevice_receiver_needs_update" = "Профіль, які вы хочаце імпартаваць, з навейшай версіі VoiceMode.\n\nКаб працягнуць наладжванне другой прылады, абнавіце VoiceMode на гэтай прыладзе да апошняй версіі.";
 "multidevice_abort" = "Перарваць наладжванне другой прылады?";
 "multidevice_abort_will_invalidate_copied_qr" = "Гэта зробіць несапраўдным QR-код, які скапіяваны ў буфер абмену";
 "multidevice_transfer_done_devicemsg" = "ℹ️ Профіль перададзены на другую прыладу.";
@@ -785,14 +784,9 @@
 "profile_image_delete" = "Выдаліць відарыс профілю";
 "pref_show_tray_icon" = "Паказваць значок у вобласці апавяшчэнняў";
 "pref_edit_profile" = "Рэдагаваць профіль";
-"send_stats_to_devs" = "Дасылаць статыстыку распрацоўшчыкам Delta Chat";
-"stats_device_message" = "Хочаце дапамагчы палепшыць Delta Chat і падтрымаць даследаванне, дасылаючы штотыднёвую статыстыку выкарыстання?\n\n👉 Націсніце тут… 👈";
-"stats_confirmation_dialog" = "Хочаце дапамагчы палепшыць Delta Chat і падтрымаць даследаванне, дасылаючы ананімную штотыднёвую статыстыку выкарыстання?";
-"stats_thanks" = "Дзякуй! Вы заўсёды можаце адключыць дасыланне тут: «Налады -> Пашыраныя».\n\nМаеце дадаткова яшчэ 5 хвілін, каб узяць удзел у навуковых занятках па бяспецы Delta Chat?";
 "stats_disable_dialog" = "Дасыланне статыстыкі ўжо ўключана.\n\nАдключыць?";
 "disable" = "Адключыць";
 "stats_keep_sending" = "Працягваць дасылаць";
-"stats_msg_body" = "Далучаны файл змяшчае ананімную статыстыку выкарыстання, якая дапамагае нам паляпшаць Delta Chat. Глядзіце https://delta.chat/help#statssending, каб атрымаць дадатковыя звесткі. Дзякуй!";
 // Emoji picker and categories
 "emoji_search_results" = "Вынікі пошуку";
 "emoji_not_found" = "Эмодзі не знойдзены";
@@ -919,7 +913,7 @@
 "devicemsg_self_deleted" = "Вы выдалілі чат «Захаваныя паведамленні».\n\nℹ️ Каб выкарыстоўваць функцыю «Захаваныя паведамленні» зноў, стварыце новы чат з сабою.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Дата ці час на вашай прыладзе, здаецца, памылковыя (%1$@).\n\nНаладзьце ваш гадзіннік ⏰🔧, каб забяспечыць правільнае атрыманне паведамленняў.";
-"devicemsg_update_reminder" = "⚠️ Вашая версія Delta Chat, магчыма, састарэлая.\n\nГэта можа выклікаць праблемы, бо вашыя суразмоўцы выкарыстоўваюць навейшыя версіі — і ў вас не хапае апошніх функцый 😳\nПраверце https://get.delta.chat або краму праграм на наяўнасць абнаўленняў.";
+"devicemsg_update_reminder" = "⚠️ Вашая версія VoiceMode, магчыма, састарэлая.\n\nГэта можа выклікаць праблемы, бо вашыя суразмоўцы выкарыстоўваюць навейшыя версіі — і ў вас не хапае апошніх функцый 😳\nПраверце https://voicemode.dev або краму праграм на наяўнасць абнаўленняў.";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Разблакуйце, каб працягнуць";
 // qr code stuff
@@ -989,7 +983,7 @@
 "n_messages_in_m_chats" = "%1$d паведамл. у %2$d чат.";
 // location streaming
 "location_streaming_notification_text" = "Вы абагульваеце сваё месцазнаходжанне";
-"location_rationale" = "Каб абагульваць сваё месцазнаходжанне з удзельнікамі чата, дазвольце Delta Chat выкарыстоўваць звесткі пра вашае месцазнаходжанне.\n\nКаб месцазнаходжанне адпраўлялася бесперапынна, звесткі пра месцазнаходжанне выкарыстоўваюцца нават калі праграма закрыта або вы не карыстаецеся ёю.";
+"location_rationale" = "Каб абагульваць сваё месцазнаходжанне з удзельнікамі чата, дазвольце VoiceMode выкарыстоўваць звесткі пра вашае месцазнаходжанне.\n\nКаб месцазнаходжанне адпраўлялася бесперапынна, звесткі пра месцазнаходжанне выкарыстоўваюцца нават калі праграма закрыта або вы не карыстаецеся ёю.";
 // permissions
 "perm_required_title" = "Патрабуецца дазвол";
 "perm_continue" = "Працягнуць";
@@ -998,8 +992,8 @@
 "perm_explain_access_to_mic_denied" = "Каб адпраўляць галасавыя паведамленні, перайдзіце ў налады сістэмы або праграмы, выберыце «Дазволы» ці «Прыватнасць і бяспека» і дайце дазвол «Мікрафон».";
 "perm_explain_access_to_storage_denied" = "Каб атрымліваць і адпраўляць файлы, перайдзіце ў налады праграмы, выберыце «Дазволы» і дайце дазвол «Сховішча».";
 "perm_explain_access_to_location_denied" = "Каб далучыць месцазнаходжанне, перайдзіце ў налады праграмы, выберыце «Дазволы» і дайце дазвол «Месцазнаходжанне».";
-"perm_explain_access_to_notifications_denied" = "Каб атрымліваць апавяшчэнні, перайдзіце ў «Налады сістэмы > Праграмы > Delta Chat» і дайце дазвол «Апавяшчэнні».";
-"perm_explain_local_network_denied" = "Delta Chat патрэбны дазвол «Прылады паблізу», каб злучыцца з прыладамі ў лакальнай сетцы. Вы можаце даць яго ў «Праграмы > Delta Chat > Дазволы».";
+"perm_explain_access_to_notifications_denied" = "Каб атрымліваць апавяшчэнні, перайдзіце ў «Налады сістэмы > Праграмы > VoiceMode» і дайце дазвол «Апавяшчэнні».";
+"perm_explain_local_network_denied" = "VoiceMode патрэбны дазвол «Прылады паблізу», каб злучыцца з прыладамі ў лакальнай сетцы. Вы можаце даць яго ў «Праграмы > VoiceMode > Дазволы».";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "Рысуйце ўсюды, каб размыць";
 "ImageEditorHud_add_text" = "Дадаць тэкст";
@@ -1009,7 +1003,7 @@
 "ImageEditorHud_crop" = "Абрэзаць";
 "ImageEditorHud_flip" = "Перавярнуць";
 "ImageEditorHud_rotate" = "Павярнуць";
-"welcome_desktop" = "Вітаем у Delta Chat";
+"welcome_desktop" = "Вітаем у VoiceMode";
 "global_menu_preferences_language_desktop" = "Мова";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Файл";
@@ -1025,11 +1019,10 @@
 "global_menu_view_developer_desktop" = "Распрацоўшчык";
 "global_menu_view_developer_tools_desktop" = "Інструменты распрацоўшчыка";
 "global_menu_help_desktop" = "Даведка";
-"delta_chat_homepage" = "Галоўная старонка Delta Chat";
 "contribute" = "Зрабіць унёсак";
 "global_menu_help_report_desktop" = "Паведаміць пра праблему";
-"global_menu_help_about_desktop" = "Пра Delta Chat";
-"global_menu_file_open_desktop" = "Адкрыць Delta Chat";
+"global_menu_help_about_desktop" = "Пра VoiceMode";
+"global_menu_file_open_desktop" = "Адкрыць VoiceMode";
 "global_menu_minimize_to_tray" = "Згарнуць";
 // Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
 "move_to_background" = "Згарнуць";
@@ -1053,9 +1046,9 @@
 "last_updated" = "Апошняе абнаўленне";
 "menu.view.developer.open.log.folder" = "Адкрыць папку журнала";
 "menu.view.developer.open.current.log.file" = "Адкрыць цяперашні файл журнала";
-"explain_desktop_minimized_disabled_tray_pref" = "Немагчыма адключыць значок у вобласці апавяшчэнняў, бо Delta Chat запушчаны з параметрам «--minimized».";
+"explain_desktop_minimized_disabled_tray_pref" = "Немагчыма адключыць значок у вобласці апавяшчэнняў, бо VoiceMode запушчаны з параметрам «--minimized».";
 "show_window" = "Паказаць акно";
-"data_found_other_installation_message" = "Вашыя профілі з іншага экзэмпляра Delta Chat недаступныя — розныя экзэмпляры захоўваюць свае даныя ў асобных месцах.\n\nКаб захаваць існыя профілі:\n1. Выйдзіце зараз\n2. Адкрыйце іншы экзэмпляр Delta Chat — калі трэба, пераўсталюйце яго з %1$@\n3. Зрабіце рэзервовую копію кожнага профілю тут: «Налады > Чаты»\n4. Перазапусціце гэтую версію\n5. Аднавіце рэзервовыя копіі, выкарыстоўваючы функцыю «Я ўжо маю профіль»\n\nПрацягнуць без папярэдніх профіляў?";
+"data_found_other_installation_message" = "Вашыя профілі з іншага экзэмпляра VoiceMode недаступныя — розныя экзэмпляры захоўваюць свае даныя ў асобных месцах.\n\nКаб захаваць існыя профілі:\n1. Выйдзіце зараз\n2. Адкрыйце іншы экзэмпляр VoiceMode — калі трэба, пераўсталюйце яго з %1$@\n3. Зрабіце рэзервовую копію кожнага профілю тут: «Налады > Чаты»\n4. Перазапусціце гэтую версію\n5. Аднавіце рэзервовыя копіі, выкарыстоўваючы функцыю «Я ўжо маю профіль»\n\nПрацягнуць без папярэдніх профіляў?";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Прызначэнне клавіш";
 // subtitle in the "keybindings" dialog
@@ -1102,7 +1095,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "Ярлыкі";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "Выкарыстоўвайце функцыю Delta Chat «Дадаць у віджэт», каб дадаць элементы";
+"shortcuts_widget_description" = "Выкарыстоўвайце функцыю VoiceMode «Дадаць у віджэт», каб дадаць элементы";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "Выдаліць з віджэта";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
@@ -1114,13 +1107,13 @@
 "pref_background_notifications_explain" = "Патрабуецца адключэнне аптымізацыі расходу зарада акумулятара, выкарыстоўвайце, калі апавяшчэнні не прыходзяць своечасова";
 "pref_reliable_service" = "Прымусовае фонавае злучэнне";
 "pref_reliable_service_explain" = "У панэлі апавяшчэнняў будзе паказвацца пастаяннае апавяшчэнне";
-"pref_background_notifications_rationale" = "Каб захоўваць злучэнне і атрымліваць паведамленні ў фонавым рэжыме, адключыце аптымізацыю расходу зарада акумулятара ў наступным кроку.\n\nDelta Chat выкарыстоўвае мала рэсурсаў і стараецца не разраджаць акумулятар хутка.";
+"pref_background_notifications_rationale" = "Каб захоўваць злучэнне і атрымліваць паведамленні ў фонавым рэжыме, адключыце аптымізацыю расходу зарада акумулятара ў наступным кроку.\n\nVoiceMode выкарыстоўвае мала рэсурсаў і стараецца не разраджаць акумулятар хутка.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Націсніце тут, каб атрымліваць паведамленні пакуль Delta Chat запушчаны ў фонавым рэжыме.";
-"perm_enable_bg_already_done" = "Вы ўжо дазволілі Delta Chat атрымліваць паведамленні ў фонавым рэжыме.\n\nКалі паведамленні дагэтуль не прыходзяць у фонавым рэжыме, праверце таксама налады сістэмы.";
+"perm_enable_bg_reminder_title" = "Націсніце тут, каб атрымліваць паведамленні пакуль VoiceMode запушчаны ў фонавым рэжыме.";
+"perm_enable_bg_already_done" = "Вы ўжо дазволілі VoiceMode атрымліваць паведамленні ў фонавым рэжыме.\n\nКалі паведамленні дагэтуль не прыходзяць у фонавым рэжыме, праверце таксама налады сістэмы.";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 Новая версія %1$@ даступная. Націсніце на гэтае паведамленне, каб абнавіцца і мець асалоду ад новых магчымасцей";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"
 "update_downloading" = "Спампоўваецца %1$@…";
 "update_now" = "Абнавіць зараз";
-"update_install_permission_explain" = "Каб усталяваць абнаўленне, спачатку ў наладах сістэмы дазвольце Delta Chat усталёўваць праграмы.";
+"update_install_permission_explain" = "Каб усталяваць абнаўленне, спачатку ў наладах сістэмы дазвольце VoiceMode усталёўваць праграмы.";

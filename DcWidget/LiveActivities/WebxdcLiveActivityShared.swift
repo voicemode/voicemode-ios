@@ -31,7 +31,7 @@ struct WebxdcLiveActivityAttributes: ActivityAttributes {
 
     var url: URL {
         var urlComponents = URLComponents()
-        urlComponents.scheme = "chat.delta.deeplink"
+        urlComponents.scheme = "dev.voicemode.app.deeplink"
         urlComponents.host = "webxdc"
         urlComponents.queryItems = [
             URLQueryItem(name: "msgId", value: "\(messageId)"),
@@ -43,7 +43,7 @@ struct WebxdcLiveActivityAttributes: ActivityAttributes {
 }
 
 private enum LiveActivityIconStore {
-    static let appGroupID = "group.chat.delta.ios"
+    static let appGroupID = "group.dev.voicemode.app"
 
     static func url(contextId: Int, messageId: Int) -> URL? {
         FileManager.default

@@ -62,8 +62,9 @@ public extension UNMutableNotificationContent {
         setRelevanceScore(for: msg, in: chat, context: context)
     }
 
-    convenience init?(forIncomingCallMsg msg: DcMsg, hasVideo: Bool, chat: DcChat, context: DcContext) {
-        guard !context.isMuted(), !chat.isMuted, !canUseCallKit else { return nil }
+    /// `callKitRefused`, fm: CallKit is there and would not take the call.
+    convenience init?(forIncomingCallMsg msg: DcMsg, hasVideo: Bool, chat: DcChat, context: DcContext, callKitRefused: Bool = false) {
+        guard !context.isMuted(), !chat.isMuted, !canUseCallKit || callKitRefused else { return nil }
         self.init()
         let sender = msg.getSenderName(context.getContact(id: msg.fromContactId))
         title = chat.isMultiUser ? chat.name : sender

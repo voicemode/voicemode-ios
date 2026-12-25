@@ -54,7 +54,7 @@ class AppPickerViewController: UIViewController {
         view.addSubview(pageViewController.view)
         pageViewController.didMove(toParent: self)
         view.addSubview(downloadingView)
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = DcColors.defaultBackgroundColor
 
         segmentedControl.addTarget(self, action: #selector(AppPickerViewController.segmentedControlValueChanged(_:)), for: .valueChanged)
         navigationItem.titleView = segmentedControl

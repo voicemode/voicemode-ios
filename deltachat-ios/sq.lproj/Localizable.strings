@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "OK";
 "cancel" = "Anuloje";
 "clear_search" = "Spastroje Kërkimin";
@@ -53,7 +53,7 @@
 // Adjective "smth is muted". used to describe a muted or silenced chat, that e.g. does not make noise or cause notifications
 "muted" = "Heshtuar";
 "ephemeral_messages" = "Mesazhe Që Zhduken";
-"ephemeral_messages_hint" = "Këto rregullime zbatohen mbi krejt pjesëmarrësit që përdorin Delta Chat-in. Sidoqoftë, ata mund të kopjojnë, ruajnë dhe përcjellin mesazhe ose të përdorin klientë të tjerë email-i.";
+"ephemeral_messages_hint" = "Këto rregullime zbatohen mbi krejt pjesëmarrësit që përdorin VoiceMode-in. Sidoqoftë, ata mund të kopjojnë, ruajnë dhe përcjellin mesazhe ose të përdorin klientë të tjerë email-i.";
 // Apply setting as "Disappearing Messages" for everyone
 "set_for_everyone" = "Vëre për Gjithkënd";
 "save" = "Ruaje";
@@ -207,7 +207,7 @@
 "webxdc_perm_ask_location" = "Të lejohet \"%1$@\" të njohë vendndodhjen tuaj?";
 // The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
 "webxdc_perm_ask_sensors" = "Të lejohet \"%1$@\" të përdorë ndijues lëvizjesh?";
-"webxdc_perm_denied_settings" = "Mungon leje për Delta Chat-in. Ju lutemi, akordojini Delta Chat-it lejet e domosdoshme, që nga rregullimet e Android-it.";
+"webxdc_perm_denied_settings" = "Mungon leje për VoiceMode-in. Ju lutemi, akordojini VoiceMode-it lejet e domosdoshme, që nga rregullimet e Android-it.";
 "webxdc_perm_reset" = "Riujdisni leje";
 "home" = "Kreu";
 "games" = "Lojëra";
@@ -284,7 +284,7 @@
 "share_invite_link_hint" = "Jepuani vetëm atyre që njihni";
 "invite_friends" = "Ftoni Shokë";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Lidhuni me mua në Delta Chat:\n%1$@";
+"invite_friends_text" = "Lidhuni me mua në VoiceMode:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopjoje Përzgjedhjen";
 "menu_copy_link_to_clipboard" = "Kopjoje Lidhjen";
 "menu_copy_text_to_clipboard" = "Kopjo Tekstin";
@@ -365,7 +365,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "Shtoje te Skena e Kreut";
 "donate" = "Dhuroni";
-"donate_device_msg" = "❤️ Duket se po ju shijon Delta Chat-i!\n\nJu lutemi, shihni mundësinë e dhurimit, si ndihmë në garantimin se Delta Chat mbetet e lirë për këdo.\n\nTeksa Delta Chat-i është falas për përdorim dhe me burim të hapët, zhvillimi kushton para. Ndihmonani ta mbajmë Delta Chat-in të pavarur dhe për ta bërë edhe më të shkëlqyer në të ardhëm.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "Heshtoji për 1 orë";
 "mute_for_eight_hours" = "Heshtoje për 8 orë";
 "mute_for_one_day" = "Heshtoji për 1 ditë";
@@ -541,15 +540,15 @@
 "multidevice_title" = "Shtoni Pajisje të Dytë";
 "multidevice_same_network_hint" = "Sigurohuni se të dy pajisjet janë në të njëjtin rrjet Wi-Fi ose klasik";
 "multidevice_this_creates_a_qr_code" = "Kjo krijon një kod QR që pajisja e dytë mund ta skanojë për të kopjuar llogarinë..\n\nSigurohuni se asnjë vëzhgues i padëshiruar apo kamera mund të shohë skenën vijuese.";
-"multidevice_install_dc_on_other_device" = "Instaloni Delta Chat-in në pajisjen tuaj tjetër (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Instaloni VoiceMode-in në pajisjen tuaj tjetër";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Nisni Delta Chat-in, prekni mbi “Kam Tashmë një Profil / Shtoje si Pajisje të Dytë” dhe skanoni kodin e treguar këtu";
+"multidevice_tap_scan_on_other_device" = "Nisni VoiceMode-in, prekni mbi “Kam Tashmë një Profil / Shtoje si Pajisje të Dytë” dhe skanoni kodin e treguar këtu";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Skanojeni, që të ujdisni pajise të dytë për %1$@";
 "multidevice_receiver_title" = "Shtoni Pajisje të Dytë";
 "multidevice_open_settings_on_other_device" = "Te pajisja e parë, kaloni te “Rregullime / Shtoje si Pajisje të Dytë” dhe skanoni kodin e treguar këtu";
 "multidevice_receiver_scanning_ask" = "Të kopjohet profili nga pajisja tjetër te kjo pajisje?";
-"multidevice_receiver_needs_update" = "Profili që doni të importoni është prej një versioni më të ri të Delta Chat-it.\n\nQë të vazhdoni të ujdisni një pajisje të dytë, ju lutemi, përditësojeni këtë pajisje me versionin më të ri të Delta Chat-it.";
+"multidevice_receiver_needs_update" = "Profili që doni të importoni është prej një versioni më të ri të VoiceMode-it.\n\nQë të vazhdoni të ujdisni një pajisje të dytë, ju lutemi, përditësojeni këtë pajisje me versionin më të ri të VoiceMode-it.";
 "multidevice_abort" = "Të ndërpritet ujdisja e pajisjes së dytë?";
 "multidevice_abort_will_invalidate_copied_qr" = "Kjo do të bëjë të pavlefshëm kodin QR të kopjuar në të papastër.";
 "multidevice_transfer_done_devicemsg" = "ℹ️ Profili u shpërngul te pajisja juaj e dytë.";
@@ -784,14 +783,9 @@
 "profile_image_delete" = "Fshini Figurën e Profilit";
 "pref_show_tray_icon" = "Shfaq Ikonë Paneli";
 "pref_edit_profile" = "Përpunoni Profil";
-"send_stats_to_devs" = "Dërgojuni zhvilluesve të Delta Chat-it statistika";
-"stats_device_message" = "Doni të ndihmoni të përmirësohet Delta Chat-i dhe të mbështetni kërkimin duke dërguar statistika javore anonime përdorimi?\n\n👉 Prekni këtu… 👈";
-"stats_confirmation_dialog" = "Doni të ndihmoni të përmirësohet Delta Chat-i dhe të mbështetni kërkimin duke dërguar statistika javore anonime përdorimi?";
-"stats_thanks" = "Faleminderit! Mundeni përherë të çaktivizoni dërgimin, që nga Rregullime -> Të mëtejshme.\n\nA keni dhe 5 minuta që të merrni pjesë në një studim shkencor rreth sigurisë së Delta Chat-it?";
 "stats_disable_dialog" = "Dërgimi i statistikave është tashmë i aktivizuar.\n\nDoni të çaktivizohet?";
 "disable" = "Çaktivizoje";
 "stats_keep_sending" = "Vazhdo t’i dërgosh";
-"stats_msg_body" = "Bashkëngjitja përmban statistika anonime përdorimi, që na ndihmojnë të përmirësojmë Delta Chat-in. Faleminderit!";
 // Emoji picker and categories
 "emoji_search_results" = "Përfundime Kërkimi";
 "emoji_not_found" = "S’u gjetën emoji";
@@ -915,11 +909,11 @@
 "chat_protection_enabled_explanation" = "Krejt mesazhet në këtë fjalosje janë të fshehtëzuar skaj-më-skaj.\n\nFshehtëzimi skaj-më-skaj i mban private mesazhet mes jush dhe partnerëve tuaj të fjalosjes. Ato s’mund t’i lexojnë as shërbyesit, shërbime apo reletë.";
 "invalid_unencrypted_explanation" = "Për të vendosur fshehtëzim skaj-më-skaj, mund të takoheni personalisht me kontaktet dhe të skanoni kodin e tyre QR, për t’i pranuar.";
 "learn_more" = "Mësoni Më Tepër";
-"devicemsg_no_more_unencrypted" = "Që të përmirësohet më tej siguria, Delta Chat-i s’mbulon më dërgim dhe marrje mesazhesh të pafshehtëzuar.\n\nNëse përdornit fjalosje të pafshehtëzuara në të kaluarën, ato s’kanë humbur dhe mbesin të lexueshme. Që të vazhdoni të dërgoni dhe merrni email të pafshehtëzuar në të ardhmen, përdorni një aplikacion të zakonshëm email-i.";
+"devicemsg_no_more_unencrypted" = "Që të përmirësohet më tej siguria, VoiceMode-i s’mbulon më dërgim dhe marrje mesazhesh të pafshehtëzuar.\n\nNëse përdornit fjalosje të pafshehtëzuara në të kaluarën, ato s’kanë humbur dhe mbesin të lexueshme. Që të vazhdoni të dërgoni dhe merrni email të pafshehtëzuar në të ardhmen, përdorni një aplikacion të zakonshëm email-i.";
 "devicemsg_self_deleted" = "Fshitë fjalosjen “Mesazhe të ruajtur”.\n\nℹ️ Që të përdorni sërish veçorinë “Mesazhe të ruajtur”, krijoni një fjalosje të re me veten tuaj.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Data ose koha në pajisjen tuaj duket të jetë e pasaktë (%1$@).\n\nRregulloni sahatin tuaj ⏰🔧 që të garantohet se mesazhet tuaj merren saktë.";
-"devicemsg_update_reminder" = "⚠️ Versioni juaj i Delta Chat-it duket të jetë i vjetruar.\n\nKjo mund të shkaktojë probleme, ngaqë partnerët tuaj të fjalosjes përdorin versione të rinj - dhe ju mungojnë veçoritë më të reja 😳\nPër përditësime, ju lutemi, shihni te https://get.delta.chat ose te shitorja juaj e aplikacioneve.";
+"devicemsg_update_reminder" = "⚠️ Versioni juaj i VoiceMode-it duket të jetë i vjetruar.\n\nKjo mund të shkaktojë probleme, ngaqë partnerët tuaj të fjalosjes përdorin versione të rinj - dhe ju mungojnë veçoritë më të reja 😳\nPër përditësime, ju lutemi, shihni te https://voicemode.dev ose te shitorja juaj e aplikacioneve.";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Që të vazhdohet, shkyçeni";
 // qr code stuff
@@ -989,7 +983,7 @@
 "n_messages_in_m_chats" = "%1$d mesazhe në %2$d fjalosje";
 // location streaming
 "location_streaming_notification_text" = "Po tregoni vendndodhjen tuaj";
-"location_rationale" = "Që të jepni vendndodhjen aty për aty për anëtarë të fjalosjes, lejojeni Delta Chat-in të përdorë të dhëna të vendndodhjes suaj.\n\nPër ta bërë vendndodhjen e atypëratyshme të funksionojë rrjedhshëm, përdoren të dhëna edhe kur aplikacioni është i mbyllur, ose jo në përdorim.";
+"location_rationale" = "Që të jepni vendndodhjen aty për aty për anëtarë të fjalosjes, lejojeni VoiceMode-in të përdorë të dhëna të vendndodhjes suaj.\n\nPër ta bërë vendndodhjen e atypëratyshme të funksionojë rrjedhshëm, përdoren të dhëna edhe kur aplikacioni është i mbyllur, ose jo në përdorim.";
 // permissions
 "perm_required_title" = "Lypset leje";
 "perm_continue" = "Vazhdo";
@@ -998,8 +992,8 @@
 "perm_explain_access_to_mic_denied" = "Që të mund të dërgohen mesazhe audio, kaloni te rregullime aplikacioni, përzgjidhni “Leje”, ose “Privatësi & Siguri” dhe aktivizoni “Mikrofonin”.";
 "perm_explain_access_to_storage_denied" = "Që të merren apo dërgohen kartela, kaloni te rregullime aplikacioni, përzgjidhni “Leje” dhe aktivizoni “Depozitimin”.";
 "perm_explain_access_to_location_denied" = "Që të mund të bashkëngjitet një vendndodhje, kaloni te rregullimet e aplikacionit, përzgjidhni “Leje” dhe aktivizoni “Vendndodhjen”.";
-"perm_explain_access_to_notifications_denied" = "Që të merrni njoftime, kaloni te “Rregullime Sistemi / Aplikacione / Delta Chat” dhe aktivizoni “Njoftime”.";
-"perm_explain_local_network_denied" = "Delta Chat lyp lejen “Pajisje atypari”, për t’u lidhur me pajisje në rrjetin vendor. Mund ta ujdisni nën Aplikacione / Delta Chat / Leje.";
+"perm_explain_access_to_notifications_denied" = "Që të merrni njoftime, kaloni te “Rregullime Sistemi / Aplikacione / VoiceMode” dhe aktivizoni “Njoftime”.";
+"perm_explain_local_network_denied" = "VoiceMode lyp lejen “Pajisje atypari”, për t’u lidhur me pajisje në rrjetin vendor. Mund ta ujdisni nën Aplikacione / VoiceMode / Leje.";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "Që të turbullohet, vizatoni kudo qoftë";
 "ImageEditorHud_add_text" = "Shtoni Tekst";
@@ -1009,7 +1003,7 @@
 "ImageEditorHud_crop" = "Qethe";
 "ImageEditorHud_flip" = "Ktheje në anë tjetër";
 "ImageEditorHud_rotate" = "Rrotulloje";
-"welcome_desktop" = "Mirë se vini në Delta Chat";
+"welcome_desktop" = "Mirë se vini në VoiceMode";
 "global_menu_preferences_language_desktop" = "Gjuhë";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Kartelë";
@@ -1025,11 +1019,10 @@
 "global_menu_view_developer_desktop" = "Zhvillues";
 "global_menu_view_developer_tools_desktop" = "Mjete Zhvilluesi";
 "global_menu_help_desktop" = "Ndihmë";
-"delta_chat_homepage" = "Faqe hyrëse e Delta Chat-it";
 "contribute" = "Kontribuoni";
 "global_menu_help_report_desktop" = "Njoftoni një Problem";
-"global_menu_help_about_desktop" = "Rreth Delta Chat-it";
-"global_menu_file_open_desktop" = "Hap Delta Chat-in";
+"global_menu_help_about_desktop" = "Rreth VoiceMode-it";
+"global_menu_file_open_desktop" = "Hap VoiceMode-in";
 "global_menu_minimize_to_tray" = "Minimizoje";
 // Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
 "move_to_background" = "Kaloje në Prapaskenë";
@@ -1053,9 +1046,9 @@
 "last_updated" = "Përditësuar Së Fundi Më";
 "menu.view.developer.open.log.folder" = "Hap Dosje Regjistrash";
 "menu.view.developer.open.current.log.file" = "Hap Kartelën Regjistër të Tanishme";
-"explain_desktop_minimized_disabled_tray_pref" = "Ikona e panelit s’mund të çaktivizohet, ngaqë Delta Chat qe nisur me mundësinë --minimized.";
+"explain_desktop_minimized_disabled_tray_pref" = "Ikona e panelit s’mund të çaktivizohet, ngaqë VoiceMode qe nisur me mundësinë --minimized.";
 "show_window" = "Shfaq Dritare";
-"data_found_other_installation_message" = "Profilet tuaja nga instalim tjetër i Delta Chat-it s’mund të përdoren - instalime të ndryshme i depozitojnë të dhënat e veta në vendndodhje të ndryshme:\n1. Mbylle tani\n2. Hap Delta Chat-in tjetër - në u dashtë, riinstaloje nga %1$@\n3. Kopjeruaje secilin profil te “Rregullime/Fjalosje”4. Rinis këtë version\n5. Riktheni kopjeruajtje duke përdorur “Kam tashmë një profil”\n\nTë vazhdohet pa profilet tuaj të mëparshëm?";
+"data_found_other_installation_message" = "Profilet tuaja nga instalim tjetër i VoiceMode-it s’mund të përdoren - instalime të ndryshme i depozitojnë të dhënat e veta në vendndodhje të ndryshme:\n1. Mbylle tani\n2. Hap VoiceMode-in tjetër - në u dashtë, riinstaloje nga %1$@\n3. Kopjeruaje secilin profil te “Rregullime/Fjalosje”4. Rinis këtë version\n5. Riktheni kopjeruajtje duke përdorur “Kam tashmë një profil”\n\nTë vazhdohet pa profilet tuaj të mëparshëm?";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Kombinim tastesh";
 // subtitle in the "keybindings" dialog
@@ -1102,7 +1095,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "Shkurtore";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "Që të shtoni objekte, përdorni “Shtoje në Widget” të Delta Chat-it";
+"shortcuts_widget_description" = "Që të shtoni objekte, përdorni “Shtoje në Widget” të VoiceMode-it";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "Hiqe prej Widget-i";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
@@ -1114,19 +1107,18 @@
 "pref_background_notifications_explain" = "Lyp shpërfillje optimizimesh baterie, përdoreni nëse njoftimet s’vijnë në kohë";
 "pref_reliable_service" = "Detyro Lidhje Në Prapaskenë";
 "pref_reliable_service_explain" = "Shkakton një njoftim permanent";
-"pref_background_notifications_rationale" = "Që të ruhet lidhja me shërbyesin tuaj të email-eve dhe të merren mesazhe në prapaskenë, në hapin pasues shpërfillini optimizimet për baterinë.\n\nDelta Chat-i përdor pak burime dhe kujdeset të mos e shterojë baterinë tuaj.";
+"pref_background_notifications_rationale" = "Që të ruhet lidhja me shërbyesin tuaj të email-eve dhe të merren mesazhe në prapaskenë, në hapin pasues shpërfillini optimizimet për baterinë.\n\nVoiceMode-i përdor pak burime dhe kujdeset të mos e shterojë baterinë tuaj.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Prekeni këtu që të merrni mesazhe, teksa Delta Chat rri në prapaskenë.";
-"perm_enable_bg_already_done" = "E keni lejuar tashmë Delta Chat-in të marrë mesazhe në prapaskenë.\n\nNëse mesazhet prapë nuk mbërrijnë në prapaskenë, ju lutemi, kontrolloni edhe rregullimet e sistemit tuaj.";
+"perm_enable_bg_reminder_title" = "Prekeni këtu që të merrni mesazhe, teksa VoiceMode rri në prapaskenë.";
+"perm_enable_bg_already_done" = "E keni lejuar tashmë VoiceMode-in të marrë mesazhe në prapaskenë.\n\nNëse mesazhet prapë nuk mbërrijnë në prapaskenë, ju lutemi, kontrolloni edhe rregullimet e sistemit tuaj.";
 // device messages for updates
 "update_2_6" = "Pa gjeni ç’ka të re!\n\n🌐 Mesazhet tuaja tanimë udhëtojnë më mençur : Me rele të shumta, prishja e njërës s’do t’i ndalë\n\n📞 Thirrjet u rritën dhe s’janë më eksperimentale\n\n📢 Kanalet bëhen ndërvepruese me reagime\n\n✍️ Shtoni një përshkrim fjalosjeje, që askush të vrasë mendjen\n\n👌 Figurat e dërguara tani duken më të kthjellëta\n\n🔵 Vëruni shenjë fjalosjeve si të palexuara, që të mos i harroni";
 "update_2_6_android_additions" = "🐇 Përshpejtim dhe vetëluajtje mesazhesh zanorë\n\nMë në fund: Kemi një zgjedhës elementar ngjitësish!";
 "update_2_6_desktop_additions" = "🐇 Mesazhe zanorë të përshpejtuar dhe me vetëluajtje\n\n⏯️ Lojtës i ri audioje\n\n✅ Përzgjidhni mesazhe të shumtë për përcjellje dhe fshirje\n\nMë në fund: Kemi një zgjedhës elementar ngjitësish!";
 "update_2_6_ios_additions" = "🎤 Luani mesazhe zanorë në prapaskenë";
-"update_2_6_end" = "Nëse mundeni, ju lutemi, dhuroni, për të nda ndihmuar të mbetemi të pavarur dhe të vazhdojmë të sjellim përmirësime ❤️ https://delta.chat/donate";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 Version i ri %1$@ gati. Prekni këtë mesazh për ta përditësuar dhe shijuar veçoritë e reja";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"
 "update_downloading" = "Po shkarkohet %1$@ …";
 "update_now" = "Përditësojeni Tani";
-"update_install_permission_explain" = "Që të instalohet përditësimi, së pari, lejojeni Delta Chat-in të instalojë aplikacione, që nga rregullime sistemi.";
+"update_install_permission_explain" = "Që të instalohet përditësimi, së pari, lejojeni VoiceMode-in të instalojë aplikacione, që nga rregullime sistemi.";

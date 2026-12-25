@@ -466,7 +466,7 @@ class ChatListViewModel: NSObject {
         if shouldHandleURL, let url = URL(string: searchText) {
             switch url.scheme?.lowercased() {
             case "dcaccount", "dclogin",
-                "https" where url.host == Utils.inviteDomain:
+                "https" where url.isDeltaChatInvitation:
                 let appDelegate = UIApplication.shared.delegate as? AppDelegate
                 appDelegate?.appCoordinator.handleQRCode(searchText)
                 shouldHandleURL = false
@@ -492,6 +492,6 @@ extension DcContext {
             UserDefaults.shared?.removeChatFromHomescreenWidget(accountId: id, chatId: chatId)
         }
         NotificationManager.removeNotificationsForChat(chatId, accountId: id)
-        INInteraction.delete(with: ["\(id).\(chatId)"])
+        INInteraction.delete(with: [StartCallIntentHandler.donationIdentifier(accountId: id, chatId: chatId)])
     }
 }

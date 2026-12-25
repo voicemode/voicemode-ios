@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "Gerai";
 "cancel" = "Atsisakyti";
 "clear_search" = "Išvalyti paiešką";
@@ -52,7 +52,7 @@
 // Adjective "smth is muted". used to describe a muted or silenced chat, that e.g. does not make noise or cause notifications
 "muted" = "Pranešimai išjungti";
 "ephemeral_messages" = "Išnykstančios žinutės";
-"ephemeral_messages_hint" = "Šie nustatymai taikomi visiems Delta Chat besinaudojantiems dalyviams. Vis dėlto, jie gali kopijuoti, įrašyti ir persiųsti žinutes arba naudoti kitas el. pašto kliento programas.";
+"ephemeral_messages_hint" = "Šie nustatymai taikomi visiems VoiceMode besinaudojantiems dalyviams. Vis dėlto, jie gali kopijuoti, įrašyti ir persiųsti žinutes arba naudoti kitas el. pašto kliento programas.";
 "save" = "Įrašyti";
 "media" = "Medija";
 "apps_and_media" = "Programėlės ir medija";
@@ -237,7 +237,7 @@
 "share_invite_link_explain" = "Kiekvienas, turintis šią nuorodą, gali peržiūrėti jūsų profilį ar pradėti su jumis pokalbį. Bendrinkite ją tik su žmonėmis, kuriais pasitikite.";
 "invite_friends" = "Pakviesti draugus";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Susisiekite su manimi Delta Chat programoje:\n%1$@";
+"invite_friends_text" = "Susisiekite su manimi VoiceMode programoje:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopijuoti žymėjimą";
 "menu_copy_link_to_clipboard" = "Kopijuoti nuorodą";
 "menu_copy_text_to_clipboard" = "Kopijuoti tekstą";
@@ -301,7 +301,6 @@
 "reply_privately" = "Atsakyti privačiai";
 "source_code" = "Pirminis kodas";
 "donate" = "Paaukoti";
-"donate_device_msg" = "❤️ Atrodo, kad mėgaujatės naudodami Delta Chat!\n\nApsvarstykite galimybę paaukoti, kad užtikrintumėte, jog Delta Chat ir toliau visiems būtų nemokama.\n\nNors Delta Chat yra nemokama ir atvirojo kodo, jos plėtojimas kainuoja pinigus. Padėkite mums išlaikyti Delta Chat nepriklausomą ir paversti ją ateityje dar labiau nuostabia.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "Išjungti 1 valandai";
 "mute_for_eight_hours" = "Išjungti 8 valandoms";
 "mute_for_one_day" = "Išjungti 1 dienai";
@@ -366,7 +365,7 @@
 "chat_unable_to_record_audio" = "Nepavyko įrašyti garso.";
 // The placeholder will be replaced by the name of the recipient in a one-to-one chat.
 "chat_new_one_to_one_hint" = "Siųsti žinutę naudotojui %1$@.";
-"chat_new_group_hint" = "Rašykite pirmąją žinutę, taip leisdami kitiems atsakyti šioje grupėje..\n\n• Nieko tokio, jei ne visi dalyviai naudoja Delta Chat.\n\n• Pirmosios žinutės pristatymas gali šiek tiek užtrukti.";
+"chat_new_group_hint" = "Rašykite pirmąją žinutę, taip leisdami kitiems atsakyti šioje grupėje..\n\n• Nieko tokio, jei ne visi dalyviai naudoja VoiceMode.\n\n• Pirmosios žinutės pristatymas gali šiek tiek užtrukti.";
 "chat_record_slide_to_cancel" = "Perbraukite, norėdami atsisakyti";
 "chat_record_explain" = "Bakstelėkite ir laikykite, norėdami įrašyti balso žinutę. Atleiskite, norėdami išsiųsti";
 "chat_no_chats_yet_title" = "Nėra pokalbių.\nPaspauskite „+“ norėdami pradėti naują pokalbį.";
@@ -438,15 +437,15 @@
 "multidevice_title" = "Pridėti antrąjį įrenginį";
 "multidevice_same_network_hint" = "Įsitikinkite, kad abu įrenginiai yra prisijungę prie to pačio belaidžio (Wi-Fi) arba laidinio tinklo";
 "multidevice_this_creates_a_qr_code" = "Tai sukuria QR kodą, kurį antrasis įrenginys gali nuskenuoti, kad nukopijuotų profilį.\n\nĮsitikinkite, kad joks pašalinis stebėtojas ar kamera nematys lango, kuris bus parodytas paspaudus mygtuką.";
-"multidevice_install_dc_on_other_device" = "Įsidiekite Delta Chat kitame savo įrenginyje (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Įsidiekite VoiceMode kitame savo įrenginyje";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Paleiskite Delta Chat, bakstelėkite „Aš jau turiu profilį / Pridėti kaip antrąjį įrenginį“ ir nuskenuokite čia rodomą kodą";
+"multidevice_tap_scan_on_other_device" = "Paleiskite VoiceMode, bakstelėkite „Aš jau turiu profilį / Pridėti kaip antrąjį įrenginį“ ir nuskenuokite čia rodomą kodą";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Nuskenuokite norėdami nustatyti antrąjį įrenginį, skirtą %1$@";
 "multidevice_receiver_title" = "Pridėti kaip antrąjį įrenginį";
 "multidevice_open_settings_on_other_device" = "Pirmajame įrenginyje pereikite į „Nustatymai / Pridėti antrąjį įrenginį“ ir nuskenuokite ten rodomą kodą";
 "multidevice_receiver_scanning_ask" = "Kopijuoti profilį iš kito įrenginio į šį įrenginį?";
-"multidevice_receiver_needs_update" = "Profilis, kurį norite importuoti, yra iš naujesnės Delta Chat versijos.\n\nNorėdami tęsti ir nustatyti antrąjį įrenginį, atnaujinkite šiame įrenginyje Delta Chat į naujausią versiją.";
+"multidevice_receiver_needs_update" = "Profilis, kurį norite importuoti, yra iš naujesnės VoiceMode versijos.\n\nNorėdami tęsti ir nustatyti antrąjį įrenginį, atnaujinkite šiame įrenginyje VoiceMode į naujausią versiją.";
 "multidevice_abort" = "Nutraukti antrojo įrenginio paruošimą?";
 "multidevice_abort_will_invalidate_copied_qr" = "Tai padarys į iškarpinę nukopijuotą QR kodą negaliojantį.";
 "multidevice_transfer_done_devicemsg" = "ℹ️ Profilis perduotas į jūsų antrąjį įrenginį.";
@@ -657,13 +656,9 @@
 "profile_image_delete" = "Ištrinti profilio nuotrauką";
 "pref_show_tray_icon" = "Rodyti dėklo piktogramą";
 "pref_edit_profile" = "Taisyti profilį";
-"send_stats_to_devs" = "Siųsti statistiką Delta Chat plėtotojams";
-"stats_device_message" = "Ar norite padėti tobulinti Delta Chat ir pagelbėti tyrimams, kas savaitę siunčiant anoniminę statistiką apie naudojimąsi Delta Chat?\n\n👉 Bakstelėkite čia… 👈";
-"stats_confirmation_dialog" = "Ar norite padėti tobulinti Delta Chat ir pagelbėti tyrimams, kas savaitę siunčiant anoniminę statistiką apie naudojimąsi Delta Chat?";
 "stats_disable_dialog" = "Statistikos siuntimas jau yra įjungtas.\n\nAr norite jį išjungti?";
 "disable" = "Išjungti";
 "stats_keep_sending" = "Siųsti ir toliau";
-"stats_msg_body" = "Priede yra anoniminė naudojimosi statistika, kuri mums padeda tobulinti Delta Chat. Išsamesnei informacijai žiūrėkite https://delta.chat/help#statssending . Dėkojame!";
 // Emoji picker and categories
 "emoji_search_results" = "Paieškos rezultatai";
 "emoji_not_found" = "Nerasta jokių šypsniukų";
@@ -764,7 +759,7 @@
 "devicemsg_self_deleted" = "Jūs ištrynėte „Įrašytų žinučių“ pokalbį.\n\nℹ️ Norėdami vėl naudotis „Įrašytų žinučių“ ypatybe, sukurkite naują pokalbį su savimi.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Atrodo, kad jūsų įrenginyje yra nustatyta netiksli data ar laikas (%1$@).\n\nSuderinkite savo laikrodį ⏰🔧 kad užtikrintumėte, jog žinutės bus gaunamos teisingai.";
-"devicemsg_update_reminder" = "⚠️ Gali būti, kad jūsų Delta Chat versija yra pasenusi.\n\nTai gali sukelti problemų, nes jūsų pokalbių partneriai naudoja naujesnę versiją ir jūs netenkate galimybės naudotis naujausiomis ypatybėmis 😳\nPatikrinkite, ar yra atnaujinimų, apsilankę adresu https://get.delta.chat arba atvėrę programėlių parduotuvę.";
+"devicemsg_update_reminder" = "⚠️ Gali būti, kad jūsų VoiceMode versija yra pasenusi.\n\nTai gali sukelti problemų, nes jūsų pokalbių partneriai naudoja naujesnę versiją ir jūs netenkate galimybės naudotis naujausiomis ypatybėmis 😳\nPatikrinkite, ar yra atnaujinimų, apsilankę adresu https://voicemode.dev arba atvėrę programėlių parduotuvę.";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Atrakinkite, norėdami tęsti";
 // qr code stuff
@@ -834,7 +829,7 @@
 "ImageEditorHud_crop" = "Apkirpti";
 "ImageEditorHud_flip" = "Apversti";
 "ImageEditorHud_rotate" = "Pasukti";
-"welcome_desktop" = "Sveiki atvykę į Delta Chat";
+"welcome_desktop" = "Sveiki atvykę į VoiceMode";
 "global_menu_preferences_language_desktop" = "Kalba";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Failas";
@@ -850,11 +845,10 @@
 "global_menu_view_developer_desktop" = "Plėtotojas";
 "global_menu_view_developer_tools_desktop" = "Plėtotojo įrankiai";
 "global_menu_help_desktop" = "Žinynas";
-"delta_chat_homepage" = "Delta Chat internetinė svetainė";
 "contribute" = "Talkinti";
 "global_menu_help_report_desktop" = "Pranešti apie klaidą";
-"global_menu_help_about_desktop" = "Apie Delta Chat";
-"global_menu_file_open_desktop" = "Atverti Delta Chat";
+"global_menu_help_about_desktop" = "Apie VoiceMode";
+"global_menu_file_open_desktop" = "Atverti VoiceMode";
 "global_menu_minimize_to_tray" = "Suskleisti";
 "no_account_selected" = "Pasirinkite arba susikurkite naują profilį";
 "no_chat_selected_suggestion_desktop" = "Pasirinkite arba sukurkite naują pokalbį";
@@ -872,7 +866,7 @@
 "message_detail_received_desktop" = "Gauta";
 "menu.view.developer.open.log.folder" = "Atverti žurnalų aplanką";
 "menu.view.developer.open.current.log.file" = "Atverti dabartinį žurnalo failą";
-"explain_desktop_minimized_disabled_tray_pref" = "Dėklo piktograma negali būti išjungta, nes Delta Chat buvo paleista naudojant --minimized parinktį.";
+"explain_desktop_minimized_disabled_tray_pref" = "Dėklo piktograma negali būti išjungta, nes VoiceMode buvo paleista naudojant --minimized parinktį.";
 "show_window" = "Rodyti langą";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Spartieji klavišai";
@@ -917,11 +911,10 @@
 "pref_background_notifications" = "Naudoti foninį ryšį";
 "pref_reliable_service" = "Priverstinai naudoti foninį ryšį";
 "pref_reliable_service_explain" = "Rodo pastovų pranešimą";
-"pref_background_notifications_rationale" = "Norėdami palaikyti ryšį su savo el. pašto serveriu ir gauti žinutes fone, kitame žingsnyje nepaisykite akumuliatoriaus optimizavimų (leiskite vykdyti programą fone).\n\nDelta Chat naudoja nedaug išteklių ir rūpinasi, kad neeikvotų jūsų akumuliatoriaus energijos.";
+"pref_background_notifications_rationale" = "Norėdami palaikyti ryšį su savo el. pašto serveriu ir gauti žinutes fone, kitame žingsnyje nepaisykite akumuliatoriaus optimizavimų (leiskite vykdyti programą fone).\n\nVoiceMode naudoja nedaug išteklių ir rūpinasi, kad neeikvotų jūsų akumuliatoriaus energijos.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Bakstelėkite čia, norėdami gauti žinutes, kol Delta Chat veikia fone.";
-"perm_enable_bg_already_done" = "Jūs jau leidote Delta Chat gauti žinutes fone.\n\nJei žinutės vis tiek nepristatomos fone, patikrinkite taip pat savo sistemos nustatymus.";
-"update_2_6_end" = "Jei galite, paremkite mus, kad padėtumėte mums išlikti nepriklausomiems bei toliau teikti patobulinimus ❤️ https://delta.chat/donate";
+"perm_enable_bg_reminder_title" = "Bakstelėkite čia, norėdami gauti žinutes, kol VoiceMode veikia fone.";
+"perm_enable_bg_already_done" = "Jūs jau leidote VoiceMode gauti žinutes fone.\n\nJei žinutės vis tiek nepristatomos fone, patikrinkite taip pat savo sistemos nustatymus.";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 Yra prieinama nauja versija %1$@. Bakstelėkite šią žinutę norėdami atnaujinti ir mėgautis naujomis ypatybėmis";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"

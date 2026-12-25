@@ -9,6 +9,7 @@ import UIKit
     lazy var secondaryContext = DcTestContext.newOfflineAccount(named: "Secondary")
     init() {
         #expect(DcAccounts.shared.select(id: context.id))
+        UserDefaults.standard.set(true, forKey: HelloTabs.saidKey) // no card over a test's contact but where one asks for it
     }
     deinit {
         DcTestContext.cleanup()

@@ -18,6 +18,78 @@ class WebxdcViewController: WebViewViewController {
     
     var messageId: Int
     var isDraft: Bool = false
+    /// fm: as a contact's tab the page is loaded once. A second load on the
+    /// way back from another tab or screen would lose the slide.
+    private(set) var loadsOnce = false
+    private var hasLoaded = false
+
+    /// fm: what a tab's page is told when it goes to the back and comes to the front.
+    ///
+    /// A tab at the back is a view hidden in the window, and there WebKit keeps
+    /// `document.hidden` false: the page would tell its agent that the person is
+    /// looking when they are not. So the app says it: `__setBack(true)` makes
+    /// `document.hidden` true and fires `visibilitychange`, as WebKit does for a
+    /// page that leaves the screen. The page's timers and frames go on, so what
+    /// is sent to it at the back is drawn when the person comes.
+    private static let backScript = """
+        (function(){
+          var real = Object.getOwnPropertyDescriptor(Document.prototype,'hidden').get;
+          Object.defineProperty(document,'hidden',{configurable:true,
+            get:function(){ return window.__back===true || real.call(document) }});
+          Object.defineProperty(document,'visibilityState',{configurable:true,
+            get:function(){ return document.hidden ? 'hidden' : 'visible' }});
+          window.__setBack = function(b){ if(window.__back===b) return;
+            window.__back = b; document.dispatchEvent(new Event('visibilitychange')) };
+        })()
+        """
+
+    /// fm: makes this the page of a contact's tab: loaded once, silent at the
+    /// back, and never saying it is seen there. Before its view is loaded.
+    func liveInATab() {
+        loadsOnce = true
+        webView.configuration.userContentController.addUserScript(
+            WKUserScript(source: Self.backScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        NotificationCenter.default.addObserver(self, selector: #selector(hush), name: CallWindow.comesUp, object: nil)
+    }
+
+    /// fm: a tab's page at the back makes no sound and plays no video (its
+    /// AudioContext is held, measured as `interrupted`), and says it is hidden.
+    ///
+    /// Nothing is said before the page has come: there is nobody to hear the
+    /// script, and a hold asked of WebKit before the page's first load made
+    /// every later hold fail (measured: the context stayed `running`). The
+    /// page hears where it is when it has finished loading.
+    private func setAtBack(_ back: Bool) {
+        guard loadsOnce else { return }
+        atBack = back
+        guard pageHasCome else { return }
+        if back {
+            hush()
+        }
+        webView.setAllMediaPlaybackSuspended(back)
+        webView.evaluateJavaScript("window.__setBack && window.__setBack(\(back))", completionHandler: nil)
+    }
+
+    /// fm: ends the read-aloud of a tab's page. Holding its media holds an
+    /// AudioContext and a video; the page's speech is neither, and would read
+    /// on behind another tab or screen, or into a call.
+    @objc private func hush() {
+        guard loadsOnce, pageHasCome else { return }
+        webView.evaluateJavaScript("window.speechSynthesis && window.speechSynthesis.cancel(); 1", completionHandler: nil)
+    }
+
+    private var atBack = false
+    private var pageHasCome = false
+
+    /// fm: a tab left before its page came: the page hears that it is at the back once it is there.
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        guard loadsOnce else { return }
+        pageHasCome = true
+        if atBack {
+            setAtBack(true)
+        }
+    }
+
     var href: String?
     var info: WebxdcInfo? {
         didSet {
@@ -465,9 +537,10 @@ class WebxdcViewController: WebViewViewController {
         case "mailto":
             openChatFor(url: url)
             decisionHandler(.cancel)
-        case "https" where url.host == Utils.inviteDomain,
+        case "https" where url.isDeltaChatInvitation,
              "openpgp4fpr":
-            _ = UIApplication.shared.delegate?.application?(UIApplication.shared, open: url)
+            // fm: the app delegate opens no urls since the app has scenes
+            (view.window?.windowScene?.delegate as? SceneDelegate)?.handle(url: url)
             decisionHandler(.cancel)
         case "geo":
             UIApplication.shared.open(url)
@@ -489,12 +562,31 @@ class WebxdcViewController: WebViewViewController {
         }
     }
     
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        setAtBack(true) // fm: another tab came to the front, or another screen over the contact
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        setAtBack(false) // fm
+        if loadsOnce && hasLoaded { return }
+        hasLoaded = true
         if info?.internetAccess == true {
             loadHtml()
         } else {
             loadRestrictedHtml()
+        }
+    }
+
+    /// fm: opens a page of the app that a link in the chat named. In a tab
+    /// that loads once, this is the one thing that loads again.
+    func open(href: String) {
+        self.href = href
+        hasLoaded = false
+        if viewIfLoaded?.window != nil {
+            hasLoaded = true
+            loadHtml()
         }
     }
 

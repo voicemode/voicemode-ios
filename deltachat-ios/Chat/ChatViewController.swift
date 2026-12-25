@@ -18,15 +18,116 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         let delegate = UIApplication.shared.delegate as? AppDelegate
         guard delegate?.appIsInForeground() == true else { return false }
         guard delegate?.callWindow.isHidden == true else { return false }
-        guard navigationController?.visibleViewController == self else { return false }
+        // fm: inside a contact's tabs the chat is their child, and is seen only while its own tab is in front
+        guard navigationController?.visibleViewController == onStack else { return false }
+        guard tabsHost?.current ?? .chat == .chat else { return false }
         return true
+    }
+
+    /// fm: the contact's tabs this chat sits in, when it does.
+    var tabsHost: ContactTabsViewController? { parent as? ContactTabsViewController }
+
+    /// fm: the Session View that the menu's line opens. None where the contact's tabs
+    /// have a Session tab: what has a tab is not in the menu as well.
+    var sessionViewForMenu: Int? {
+        tabsHost?.shows(.session) == true ? nil : SessionViewXdc.find(in: dcContext, chatId: chatId)
+    }
+
+    /// fm: what stands for this chat on the navigation stack: its tabs, or itself when it has none.
+    private var onStack: UIViewController {
+        if let tabsHost { return tabsHost }
+        return self
+    }
+
+    /// fm: search and select each put a bar of their own at the bottom, where the row of tabs is.
+    private var isSearching = false
+    var hidesTabsRow: Bool { isSearching || draft.isEditing }
+
+    /// fm: whether a bar sits at the chat's bottom: the message box, a request's buttons, search's or select's bar.
+    /// A chat that can't be written to has none, and its messages run down to the row of tabs.
+    var hasBottomBar: Bool { !toolbarContainerView.subviews.isEmpty }
+
+    /// fm: whether this chat can be called. Outside a contact's tabs that puts the phone in the header;
+    /// inside them the soundwave is the call button, and the header has none.
+    private(set) var callable = false
+
+    /// fm: the soundwave's tap: a call by voice.
+    func ringByVoice() { placeCall(hasVideo: false) }
+
+    /// fm: in the Session tab the chat stays on the screen with nothing but its message box: the messages,
+    /// their ground, the pinned bar and the button that scrolls down are away, and a touch anywhere but on
+    /// the box goes through to the Session View under it. The box is never moved or copied, so a draft,
+    /// an attached picture and a begun reply are there because they never left.
+    var onlyBox = false {
+        didSet {
+            guard onlyBox != oldValue, isViewLoaded else { return }
+            showOnlyBox()
+        }
+    }
+
+    private func showOnlyBox() {
+        (view as? ChatRootView)?.onlyBox = onlyBox
+        tableView.isHidden = onlyBox
+        backgroundContainer.isHidden = onlyBox
+        pinbarContainerView.isHidden = onlyBox
+        updateScrollDownButtonVisibility()
+    }
+
+    /// fm: the messages' list, for a test that watches whether it came into sight.
+    var messagesList: UIView { tableView }
+
+    /// fm: where the message box begins, in this screen's own view; nil when the chat has no bar at its bottom.
+    var boxTop: CGFloat? { hasBottomBar ? toolbarContainerView.frame.minY : nil }
+    private var boxTopWas: CGFloat?
+
+    /// fm: the Chat tab came to the front from Session, where the chat never went away: no "appeared"
+    /// comes, so what that would have done for the person's eyes is done here.
+    func cameToFront() {
+        tableView.layoutIfNeeded() // it was hidden: what is in sight is known only once it is laid out
+        updateScrollDownButtonVisibility()
+        markSeenMessagesInVisibleArea()
+        markNoticed()
+    }
+
+    /// fm: not in the Session tab: the chat is there for its box alone. The tab is all this asks, not
+    /// `isVisibleToUser`: a tapped banner opens the chat before the app is active, or while a call's screen
+    /// still covers it, and nothing marks the chat noticed later.
+    private func markNoticed() {
+        guard tabsHost?.current ?? .chat == .chat else { return }
+        DispatchQueue.global().async { [weak self] in
+            guard let self else { return }
+            self.dcContext.marknoticedChat(chatId: self.chatId)
+        }
+    }
+
+    /// fm: search and select each put a bar of their own where the message box is. Both end here:
+    /// the box found in the Session tab is always the plain one, with the draft still in it.
+    func leaveBars() {
+        if draft.isEditing {
+            setEditing(isEditing: false)
+        }
+        if isSearching {
+            cancelSearch()
+            isSearching = false
+        }
+    }
+
+    override func loadView() {
+        let root = ChatRootView()
+        root.box = toolbarContainerView
+        view = root
+    }
+
+    /// fm: the tabs call this on Back. Inside them the chat never leaves its parent, which is when it saved.
+    func saveDraft() {
+        draft.save(context: dcContext)
     }
     private var reactionMessageId: Int?
     private var contextMenuVisible = false
     private var isDraggingScrollView = false
     private var quoteReturnMessageIds: [Int] = []
 
-    private lazy var draft: DraftModel = {
+    private(set) lazy var draft: DraftModel = { // fm: read by the contact's tabs, for the soundwave's place
         return DraftModel(dcContext: dcContext, chatId: chatId)
     }()
 
@@ -67,6 +168,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         tableView.register(AudioMessageCell.self, forCellReuseIdentifier: AudioMessageCell.reuseIdentifier)
         tableView.register(WebxdcCell.self, forCellReuseIdentifier: WebxdcCell.reuseIdentifier)
         tableView.register(ContactCardCell.self, forCellReuseIdentifier: ContactCardCell.reuseIdentifier)
+        tableView.register(AtomRequestCell.self, forCellReuseIdentifier: AtomRequestCell.reuseIdentifier)
         tableView.rowHeight = UITableView.automaticDimension
         tableView.separatorStyle = .none
         tableView.allowsMultipleSelectionDuringEditing = true
@@ -127,6 +229,8 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         pinbarContainerView.backgroundColor = .clear
         pinbarContainerView
             .publisher(for: \.bounds)
+            .map(\.height)
+            .removeDuplicates() // fm: bounds is set anew in every layout, and moving the list's inset asks for the next one
             .dropFirst()
             .sink { [weak self] _ in self?.setTableViewContentInset() }
             .store(in: &bag)
@@ -278,31 +382,68 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         UIBarButtonItem.init(barButtonSystemItem: UIBarButtonItem.SystemItem.cancel, target: self, action: #selector(onCancelPressed))
     }()
 
-    private lazy var callButton = UIBarButtonItem(image: UIImage(systemName: "phone")?.withChevron(), menu: UIMenu(children: [
+    private lazy var callButton = UIBarButtonItem(image: UIImage(systemName: "phone")?.withChevron(), menu: callMenu())
+
+    /// fm: what the call button offers: the header's phone, and on a long press the soundwave of a contact's tabs.
+    func callMenu() -> UIMenu { UIMenu(children: [
         UIAction(title: .localized("start_audio_call"), image: UIImage(systemName: "phone")) { [unowned self] _ in
-            CallManager.shared.placeOutgoingCall(dcContext: dcContext, dcChat: dcChat, hasVideoInitially: false)
+            placeCall(hasVideo: false)
         },
         UIAction(title: .localized("start_video_call"), image: UIImage(systemName: "video")) { [unowned self] _ in
-            CallManager.shared.placeOutgoingCall(dcContext: dcContext, dcChat: dcChat, hasVideoInitially: true)
+            placeCall(hasVideo: true)
+        },
+        // one-button calling: uncached, so the tick follows the saved target
+        UIDeferredMenuElement.uncached { [unowned self] completion in
+            let isTarget = OneButtonTarget.isTarget(accountId: dcContext.id, chatId: dcChat.id)
+            completion([
+                UIAction(title: "Play button calls this chat", image: UIImage(systemName: "airpodspro"), state: isTarget ? .on : .off) { [unowned self] _ in
+                    if isTarget {
+                        OneButtonTarget.clear()
+                    } else {
+                        OneButtonTarget.save(accountId: dcContext.id, chatId: dcChat.id)
+                        OneButton.shared.claim("target set")
+                    }
+                }
+            ])
         }
-    ]))
+    ]) }
+
+    // the guide the app carries (GuideXdc), an agent's stage: in the header when a member is a bot, or once the chat has it
+    private lazy var guideButton: UIBarButtonItem = {
+        let button = UIBarButtonItem(image: UIImage(systemName: "signpost.right"), style: .plain, target: self, action: #selector(guidePressed))
+        button.accessibilityLabel = "Guide"
+        return button
+    }()
+
+    private var guideMemo = GuideXdc.Memo()
 
     private lazy var optionsButton = UIBarButtonItem(image: UIImage(systemName: .ellipsisNavigation()), menu: UIMenu { [unowned self] in
         UIMenu(options: [.displayInline]) { [unowned self] in
-            UIAction(
-                title: String.localized("apps_and_media"),
-                image: UIImage(systemName: "photo.on.rectangle"),
-                handler: { [unowned self] _ in
-                    show(AllMediaViewController(dcContext: dcContext, chatId: chatId), sender: nil)
-                }
-            )
+            if tabsHost == nil { // fm: inside a contact's tabs this is the Artifacts tab
+                UIAction(
+                    title: String.localized("apps_and_media"),
+                    image: UIImage(systemName: "photo.on.rectangle"),
+                    handler: { [unowned self] _ in
+                        show(AllMediaViewController(dcContext: dcContext, chatId: chatId), sender: nil)
+                    }
+                )
+            }
             UIAction(
                 title: String.localized("search"),
                 image: UIImage(systemName: "magnifyingglass"),
-                handler: { [unowned self] _ in searchPressed() }
+                handler: { [unowned self] _ in
+                    tabsHost?.select(.chat) // fm: the header is the chat's in every tab; search is in the chat
+                    searchPressed()
+                }
             )
             UIAction(title: String.localized("select"), image: UIImage(systemName: "checkmark.circle")) { [unowned self] _ in
+                tabsHost?.select(.chat) // fm
                 setEditing(isEditing: true)
+            }
+            if let sessionView = sessionViewForMenu {
+                UIAction(title: SessionViewXdc.name, image: UIImage(systemName: "list.bullet.rectangle")) { [unowned self] _ in
+                    showWebxdcViewFor(message: dcContext.getMessage(id: sessionView))
+                }
             }
         }
         if dcChat.isEncrypted, dcChat.canSend {
@@ -347,8 +488,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         if let p = presentedViewController, !p.isBeingDismissed, !(p is UISearchController) {
             // Don't process content inset when anything other than searchController is presented
             return false
-        } else if navigationController?.topViewController != self {
+        } else if navigationController?.topViewController != onStack || tabsHost?.current ?? .chat != .chat {
             // Don't process content inset when not top view controller
+            // fm: nor while another of the contact's tabs is in front: a keyboard there is not the chat's
             return false
         } else if contextMenuVisible {
             // Don't process content inset when context menu is visible
@@ -519,6 +661,11 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             tableView.bottomEdgeEffect.style = .soft
         }
 
+        // fm: the soundwave's keeper hears every change of what the box holds, once the change is made
+        draft.objectWillChange
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.tabsHost?.updateSoundwave() }
+            .store(in: &bag)
         if dcChat.canSend {
             configureUIForWriting()
         } else if dcChat.isContactRequest {
@@ -533,6 +680,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             .filter(\.self)
             .sink { [weak self] _ in self?.markSeenMessagesInVisibleArea() }
             .store(in: &bag)
+        if onlyBox { // fm: the contact opened on Session
+            showOnlyBox()
+        }
     }
 
     private func configureUIForWriting() {
@@ -589,12 +739,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         handleRelayHelperData()
         // things that do not affect the chatview
         // and are delayed after the view is displayed
-        DispatchQueue.global().async { [weak self] in
-            guard let self else { return }
-            self.dcContext.marknoticedChat(chatId: self.chatId)
-        }
+        markNoticed() // fm: guarded: in the Session tab the chat "appears" for its box alone
 
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, *), tabsHost == nil { // fm: inside a contact's tabs the tabs own this switch, for every tab
             wasInteractiveContentPopGestureRecognizerEnabled = navigationController?
                 .interactiveContentPopGestureRecognizer?.isEnabled
             // This new pop gesture happens when you swipe in the middle of the screen which
@@ -614,6 +761,10 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         toolbarHeight = toolbarContainerView.frame.height - view.keyboardLayoutGuide.layoutFrame.height
+        if boxTop != boxTopWas { // fm: the Session View ends where the box begins
+            boxTopWas = boxTop
+            tabsHost?.boxMoved()
+        }
 
         if tableView.bounds.size != lastTableViewBoundsSize {
             // - on the first layout, start at the bottom, with the newest message
@@ -739,6 +890,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         } else if !dcChat.isContactRequest {
             removeToolbar()
         }
+        tabsHost?.updateRow() // fm: with no bar the row keeps the messages off itself
     }
 
     private func removeToolbar() {
@@ -874,7 +1026,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             cell = dequeueCell(ofType: ImageTextCell.self)
 
         case DC_MSG_FILE:
-            cell = dequeueCell(ofType: FileTextCell.self)
+            cell = AtomCard(message: message) == nil ? dequeueCell(ofType: FileTextCell.self) : dequeueCell(ofType: AtomRequestCell.self)
 
         case DC_MSG_WEBXDC:
             cell = dequeueCell(ofType: WebxdcCell.self)
@@ -966,7 +1118,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
             quoteReturnMessageIds = []
         }
         let isLastMessageVisible = tableView.indexPathsForVisibleRows?.contains(IndexPath(row: messages.count - 1, section: 0)) ?? false
-        scrollDownButtonView.isHidden = contextMenuVisible || messages.isEmpty || (isLastMessageVisible && quoteReturnMessageIds.isEmpty)
+        scrollDownButtonView.isHidden = onlyBox || contextMenuVisible || messages.isEmpty || (isLastMessageVisible && quoteReturnMessageIds.isEmpty)
         if #available(iOS 18, *) { // chevron.down.2 is only available in iOS 18+
             let imageName = quoteReturnMessageIds.isEmpty ? "chevron.down.2" : "chevron.down"
             scrollDownButton.configuration?.image = UIImage(systemName: imageName)
@@ -1097,6 +1249,8 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         let messageId = messages[indexPath.row].id
         let message = dcContext.getMessage(id: messageId)
         switch (message.type, message.infoType) {
+        case (DC_MSG_FILE, _) where AtomCard(message: message) != nil:
+            showAtom(message: message)
         case (DC_MSG_FILE, _), (DC_MSG_AUDIO, _), (DC_MSG_VOICE, _):
             showMediaGalleryFor(message: message)
         case (DC_MSG_VCARD, _):
@@ -1216,12 +1370,21 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                 let recentlySeen = DcUtils.showRecentlySeen(context: dcContext, chat: dcChat)
                 titleView.initialsBadge.setRecentlySeen(recentlySeen)
 
-                if !dcChat.isMultiUser && dcChat.canSend, let dcContact, dcContact.isKeyContact {
+                callable = Soundwave.callable(isMultiUser: dcChat.isMultiUser, isSelfTalk: dcChat.isSelfTalk, isDeviceTalk: dcChat.isDeviceTalk,
+                                              canSend: dcChat.canSend, isKeyContact: dcContact?.isKeyContact == true)
+                if callable, tabsHost == nil { // fm: inside a contact's tabs the soundwave is the call button
+                    // fm: the drawn phone carries no name of its own, so VoiceOver said nothing
+                    callButton.accessibilityLabel = String.localized("start_call")
                     rightBarButtonItems.append(callButton)
                 }
             }
+            // fm: inside a contact's tabs the guide is a tab, not a button
+            if tabsHost == nil, dcChat.canSend, GuideXdc.bundled != nil, chatContactIds.contains(where: { dcContext.getContact(id: $0).isBot }) || chatHasGuide() {
+                rightBarButtonItems.append(guideButton)
+            }
             
             navigationItem.rightBarButtonItems = rightBarButtonItems
+            tabsHost?.updateSoundwave() // fm: the soundwave, where this chat sits in a contact's tabs
         }
     }
 
@@ -1237,7 +1400,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     /// Show a message just sent from this chat.
     /// Must be called after DcContext.sendMessage() returned, so that the message is actually in the database.
-    func showSentMessage() {
+    /// fm: `id` is the message's, as `sendMessage` gave it: in the Session tab a line over the box says what became of it.
+    func showSentMessage(_ id: Int = 0) {
+        tabsHost?.sent(messageId: id) // fm: a tap in the second after a send rings nobody
         refreshMessages()
         scrollToBottom()
     }
@@ -1316,7 +1481,7 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
     ///     - msgId: The id of the message to scroll to
     ///     - animated: Wether the scrolling should be animated
     ///     - searchString: The text to scroll to inside the message
-    private func scrollToMessage(msgId: Int, animated: Bool = true, scrollToText searchString: String? = nil) {
+    func scrollToMessage(msgId: Int, animated: Bool = true, scrollToText searchString: String? = nil) {
         DispatchQueue.main.async { [weak self] in
             guard let self, let index = self.messages.firstIndex(where: { $0.id == msgId }) else { return }
             let indexPath = IndexPath(row: index, section: 0)
@@ -1457,6 +1622,17 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     var isLocationStreaming: Bool {
         dcContext.isSendingLocationsToChat(chatId: chatId)
+    }
+
+    /// fm: iOS counts another app's call too, and a second one is never placed. Say so: the button must not seem dead.
+    private func placeCall(hasVideo: Bool) {
+        guard !CallManager.shared.isCalling() else {
+            let alert = UIAlertController(title: String.localized("already_in_call"), message: nil, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: String.localized("ok"), style: .default))
+            return present(alert, animated: true)
+        }
+        view.endEditing(true) // fm: the soundwave rings with the keyboard up too: the keyboard goes as the call comes
+        CallManager.shared.placeOutgoingCall(dcContext: dcContext, dcChat: dcChat, hasVideoInitially: hasVideo)
     }
 
     private func confirmationAlert(title: String, message: String? = nil, actionTitle: String, actionStyle: UIAlertAction.Style = .default, actionHandler: @escaping ((UIAlertAction) -> Void), cancelHandler: ((UIAlertAction) -> Void)? = nil) {
@@ -1672,6 +1848,12 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
 
     func showFilesLibrary() {
         mediaPicker?.showFilesLibrary()
+    }
+
+    /// fm: a tap on the microphone in the message box. Right after a send it is the second tap of a double tap on Send.
+    func microphoneTapped() {
+        if tabsHost?.microphoneListens == false { return }
+        showVoiceMessageRecorder()
     }
 
     func showVoiceMessageRecorder() {
@@ -1896,9 +2078,9 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
         msg.setFile(filepath: filePath, fileName: fileName)
         msg.text = (message ?? "").isEmpty ? nil : message
         msg.quoteMessage = quoteMessage
-        dcContext.sendMessage(chatId: chatId, message: msg)
+        let sent = dcContext.sendMessage(chatId: chatId, message: msg)
         DispatchQueue.main.async { [weak self] in
-            self?.showSentMessage()
+            self?.showSentMessage(sent)
         }
     }
 
@@ -1910,10 +2092,10 @@ class ChatViewController: UIViewController, UITableViewDelegate, UITableViewData
                 msg.quoteMessage = quoteMessage
             }
             msg.setFile(filepath: url.relativePath)
-            self.dcContext.sendMessage(chatId: self.chatId, message: msg)
+            let sent = self.dcContext.sendMessage(chatId: self.chatId, message: msg)
             DispatchQueue.main.async {
                 self.draft.setQuote(quotedMsg: nil)
-                self.showSentMessage()
+                self.showSentMessage(sent)
             }
         }
     }
@@ -2278,7 +2460,23 @@ extension ChatViewController: UITableViewDragDelegate {
 
 extension ChatViewController {
 
+    private func chatHasGuide() -> Bool {
+        let ids = GuideXdc.appIds(in: dcContext, chatId: chatId)
+        return guideMemo.answer(for: ids, look: { GuideXdc.find(in: dcContext, ids: $0) }) != nil
+    }
+
+    /// Opens the chat's guide; a chat with none gets the bundled one sent first.
+    @objc func guidePressed() {
+        guard let msgId = GuideXdc.findOrSend(in: dcContext, chatId: chatId) else { return }
+        updateTitle()
+        showWebxdcViewFor(message: dcContext.getMessage(id: msgId))
+    }
+
     func showWebxdcViewFor(message: DcMsg, href: String? = nil) {
+        // fm: the guide lives in its tab. A second screen for the same message would,
+        // on closing, leave the realtime channel the tab's copy listens on.
+        // A voice message that is playing plays on, as it does on a tap on the row.
+        if tabsHost?.showInTab(messageId: message.id, href: href) == true { return }
         let (webxdcViewController, animation) = WebxdcViewController.for(dcContext: dcContext, messageId: message.id, href: href)
         AudioController.stopBackgroundPlayback()
         navigationController?.pushViewController(webxdcViewController, withAnimation: animation)
@@ -2290,6 +2488,55 @@ extension ChatViewController {
 
         stopMessageAudioBeforeSoundPreview(for: Int32(message.type))
         navigationController?.pushViewController(PreviewController(dcContext: dcContext, type: .multi(msgIds, index)), animated: true)
+    }
+
+    /// Opens the request. Nothing is signed or sent until it is approved there.
+    func showAtom(message: DcMsg) {
+        guard case .request(let atom, let start) = AtomCard(message: message) else { return }
+        let canAnswer = AtomCard.canBeAnswered(message, in: dcChat, dcContext)
+        let approved = AtomAnswers[atom.fingerprint] == .approved
+        let standing: ApproveViewController.Standing = approved ? .approved : start.hasExpired ? .tooLate : canAnswer ? .open : .wrongChat
+        let sender = dcContext.getContact(id: message.fromContactId).displayName // never the name a message can give itself
+        present(ApproveViewController(atom: atom, sender: sender, start: start, standing: standing, maySignAgain: approved && canAnswer && !start.hasExpired,
+                                      keyInChat: { [dcChat, dcContext] in KeyInChat(chat: dcChat, dcContext) }) { [weak self] signature in
+            self?.answer(message, atom: atom, headline: start.headline, signature: signature) ?? false
+        } onSendKey: { [weak self] line in
+            self?.sendApprovalKey(line) ?? false
+        }, animated: true)
+    }
+
+    private func sendApprovalKey(_ line: String) -> Bool {
+        let message = dcContext.newMessage(viewType: DC_MSG_TEXT)
+        message.text = line
+        let id = dcContext.sendMessage(chatId: chatId, message: message)
+        guard id != 0 else { return false }
+        KeyInChat.noteSent(messageId: id, chatId: chatId, dcContext)
+        tableView.reloadData()
+        return true
+    }
+
+    /// Sends the answer into this chat: the signed approval, or plain words when there is no signature.
+    /// False when it was not sent; then the card doesn't say it was.
+    private func answer(_ request: DcMsg, atom: AtomMail, headline: String, signature: String?) -> Bool {
+        guard let signature else {
+            let no = dcContext.newMessage(viewType: DC_MSG_TEXT)
+            no.text = "Not approved: \(headline)"
+            no.quoteMessage = request
+            guard dcContext.sendMessage(chatId: chatId, message: no) != 0 else { return false }
+            AtomAnswers[atom.fingerprint] = .declined
+            tableView.reloadData()
+            return true
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).eml")
+        defer { try? FileManager.default.removeItem(at: url) }
+        do { try AtomMail.approval(of: atom, headline: headline, signature: signature, date: Date()).write(to: url) } catch { return false }
+        let answer = dcContext.newMessage(viewType: DC_MSG_FILE)
+        answer.setFile(filepath: url.path, fileName: "Approved.eml")
+        answer.quoteMessage = request
+        guard dcContext.sendMessage(chatId: chatId, message: answer) != 0 else { return false }
+        AtomAnswers[atom.fingerprint] = .approved
+        tableView.reloadData()
+        return true
     }
 
     func didTapVcard(msg: DcMsg) {
@@ -2375,6 +2622,7 @@ extension ChatViewController {
         self.tableView.setEditing(isEditing, animated: true)
         self.draft.isEditing = isEditing
         self.configureDraftArea(draft: self.draft)
+        tabsHost?.updateRow(animated: true) // fm
         self.updateTitle()
         if refreshMessagesAfterEditing && isEditing == false {
             refreshMessages()
@@ -2431,6 +2679,8 @@ extension ChatViewController: BaseMessageCellDelegate {
             dcContext.downloadFullMessage(id: msg.id)
         } else if msg.type == DC_MSG_WEBXDC {
             showWebxdcViewFor(message: msg)
+        } else if AtomCard(message: msg) != nil {
+            showAtom(message: msg)
         } else {
             let fullMessageViewController = FullMessageViewController(dcContext: dcContext, messageId: msg.id, isContactRequest: dcChat.isContactRequest)
             navigationController?.pushViewController(fullMessageViewController, animated: true)
@@ -2832,6 +3082,12 @@ extension ChatViewController: UISearchBarDelegate {
 
 // MARK: - UISearchControllerDelegate
 extension ChatViewController: UISearchControllerDelegate {
+    // fm: the row of tabs gives way before the search bar comes
+    func willPresentSearchController(_ searchController: UISearchController) {
+        isSearching = true
+        tabsHost?.updateRow(animated: true)
+    }
+
     func didPresentSearchController(_ searchController: UISearchController) {
         configureDraftArea(draft: draft)
         if !searchController.searchBar.becomeFirstResponder() {
@@ -2842,7 +3098,9 @@ extension ChatViewController: UISearchControllerDelegate {
     }
 
     func didDismissSearchController(_ searchController: UISearchController) {
+        isSearching = false
         configureDraftArea(draft: draft)
+        tabsHost?.updateRow(animated: true) // fm
     }
 }
 
@@ -2850,12 +3108,14 @@ extension ChatViewController: UISearchControllerDelegate {
 extension ChatViewController: ChatContactRequestDelegate {
     func onAcceptRequest() {
         dcContext.acceptChat(chatId: chatId)
+        tabsHost?.reloadTabs() // fm: a request has two tabs; accepted, it gets its own
         let chat = dcContext.getChat(chatId: chatId)
         if chat.isMailinglist {
             removeToolbar()
         } else {
             configureUIForWriting()
         }
+        tabsHost?.updateRow() // fm: the request's bar went, or the message box came
     }
 
     func onBlockRequest() {
@@ -2983,5 +3243,18 @@ extension ChatViewController: AppPickerViewControllerDelegate {
 extension ChatViewController: UIGestureRecognizerDelegate {
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
         return gestureRecognizer == performReplyOnOpeningSwipeActionsGestureRecognizer
+    }
+}
+
+/// fm: the chat's own view. While the chat shows only its message box (the Session tab), a touch
+/// belongs to it only on the box: everything else is the Session View's, which lies under it.
+final class ChatRootView: UIView {
+    var onlyBox = false
+    weak var box: UIView?
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        guard onlyBox else { return super.point(inside: point, with: event) }
+        guard let box, !box.isHidden else { return false }
+        return box.frame.contains(point)
     }
 }

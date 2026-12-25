@@ -2,22 +2,22 @@ import UIKit
 
 public struct DcColors {
     private static let white                                  = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
-    private static let actionCellBackgroundDark               = #colorLiteral(red: 0.1031623408, green: 0.1083367988, blue: 0.1185036376, alpha: 1)
+    private static let actionCellBackgroundDark               = UIColor(hexString: "1c2128") // fm: Ink & Seal elev
 
-    public static let primary = UIColor.systemBlue
-    public static let highlight = UIColor.themeColor(light: UIColor.yellow, dark: UIColor.systemBlue)
+    public static let primary = UIColor(hexString: "E8B90F") // fm: Ink & Seal gold
+    public static let highlight = UIColor.themeColor(light: UIColor.yellow, dark: UIColor(hexString: "E8B90F"))
     public static let colorDisabled = UIColor.themeColor(light: UIColor(white: 0.9, alpha: 1), dark: UIColor(white: 0.2, alpha: 1))
     public static let messagePrimaryColor = UIColor.themeColor(light: UIColor.rgb(red: 220, green: 248, blue: 198),
-                                                        dark: UIColor.init(hexString: "224508"))
+                                                        dark: UIColor.init(hexString: "2a2410")) // fm: my bubble, gold tint
     public static let messageSecondaryColor = UIColor.themeColor(light: .white,
-                                                                 dark: .black)
-    public static let contactCellBackgroundColor = UIColor.themeColor(light: .white, dark: .black)
-    public static let defaultBackgroundColor = UIColor.themeColor(light: .white, dark: .black)
+                                                                 dark: UIColor(hexString: "161b22")) // fm: surface
+    public static let contactCellBackgroundColor = UIColor.themeColor(light: .white, dark: .black) // fm: pure black for OLED; raised layers stay grey
+    public static let defaultBackgroundColor = UIColor.themeColor(light: .white, dark: .black) // fm: pure black for OLED; raised layers stay grey
     public static let defaultTransparentBackgroundColor = DcColors.defaultBackgroundColor.withAlphaComponent(0.5)
     public static let defaultInverseColor = UIColor.themeColor(light: .black, dark: .white)
     public static let profileCellBackgroundColor = UIColor.themeColor(light: white, dark: actionCellBackgroundDark)
-    public static let chatBackgroundColor = UIColor.themeColor(light: .white, dark: .black)
-    public static let checkmarkGreen = UIColor.themeColor(light: UIColor.rgb(red: 112, green: 177, blue: 92))
+    public static let chatBackgroundColor = UIColor.themeColor(light: .white, dark: .black) // fm: pure black for OLED; raised layers stay grey
+    public static let checkmarkGreen = UIColor(hexString: "8b949e") // fm: Ink & Seal muted, on gold
     public static let recentlySeenDot = UIColor(hexString: "34c759")
     public static let unreadBadge = UIColor(hexString: "3792fc")
     public static let unreadBadgeMuted = UIColor.themeColor(light: UIColor.init(hexString: "b6b6bb"), dark: UIColor.init(hexString: "3b3b3b"))

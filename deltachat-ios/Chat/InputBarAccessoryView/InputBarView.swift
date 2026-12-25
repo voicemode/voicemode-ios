@@ -89,7 +89,7 @@ struct InputBarView: View {
                 }.frame(maxHeight: .infinity)
                 if !draft.canSend() && draft.sendEditRequestForMsg == nil {
                     Button(action: {
-                        chatViewController?.showVoiceMessageRecorder()
+                        chatViewController?.microphoneTapped()
                     }, label: {
                         // Color.clear takes up all available space unlike system image
                         Color.clear.overlay {
@@ -104,7 +104,7 @@ struct InputBarView: View {
                 } else {
                     Button(action: {
                         if draft.send() {
-                            chatViewController?.showSentMessage()
+                            chatViewController?.showSentMessage(draft.lastSent)
                         }
                     }, label: {
                         Image("paper_plane", label: Text(String.localized("menu_send")))
@@ -116,6 +116,11 @@ struct InputBarView: View {
                     .modifier { view in
                         if #available(iOS 26.0, *) {
                             view.buttonStyle(.glassProminent)
+                                .foregroundStyle(Color(uiColor: ContactTabsRow.ink)) // fm: white on our gold is 1.8 to 1
+                                // fm: iOS 26 keeps 5 pt free on each side of the gold, iOS 27 none. In a frame as wide as
+                                // the gold it stands in both where the microphone stood
+                                .fixedSize(horizontal: true, vertical: false)
+                                .frame(width: buttonSize)
                         } else {
                             view
                         }
@@ -123,9 +128,23 @@ struct InputBarView: View {
                     .frame(height: buttonSize)
                     .disabled(!draft.canSend())
                 }
+                // fm: the one call button keeps its place, grey while there is something to send
+                if draft.soundwave && draft.sendEditRequestForMsg == nil {
+                    SoundwaveInBar(chat: chatViewController)
+                        .disabled(draft.canSend())
+                        .frame(width: buttonSize, height: buttonSize)
+                        .modifier { view in
+                            if #available(iOS 26.0, *) { // grey it stands on the glass the microphone has
+                                view.glassEffect(draft.canSend() ? .regular : .identity, in: .circle)
+                            } else {
+                                view
+                            }
+                        }
+                }
             }
         }
-        .padding(10)
+        // fm: in a contact's tabs the box ends where the row of tabs does, 14 pt from the edge
+        .padding(EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: chatViewController?.tabsHost == nil ? 10 : 14))
         .onChange(of: draft.text, perform: _updateIntrinsicContentSize)
         .onChange(of: draft.quoteMessage?.id, perform: _updateIntrinsicContentSize)
         .onChange(of: draft.attachment, perform: _updateIntrinsicContentSize)
@@ -215,11 +234,8 @@ struct InputBarView: View {
         Button(String.localized("file"), systemImage: "doc") {
             chatViewController?.showFilesLibrary()
         }
-        if chatViewController?.dcChat.isOutBroadcast == false {
-            Button(String.localized("webxdc_app"), systemImage: "apps.iphone") {
-                chatViewController?.showAppPicker()
-            }
-        }
+        // fm: no "App" here: it opened webxdc.org's catalogue, other people's apps
+        // and games that we have not seen. An app that is sent runs as before.
         if UserDefaults.standard.bool(forKey: "location_streaming") {
             let isLocationStreaming = chatViewController?.isLocationStreaming ?? false
             Button(
@@ -252,5 +268,18 @@ struct InputBarView: View {
         } else {
             DispatchQueue.main.async(execute: updateIntrinsicContentSize)
         }
+    }
+}
+
+/// fm: the soundwave in the message box.
+struct SoundwaveInBar: UIViewRepresentable {
+    weak var chat: ChatViewController?
+
+    func makeUIView(context: Context) -> SoundwaveButton {
+        SoundwaveButton(sign: 22, ring: { [weak chat] in chat?.tabsHost?.soundwaveTapped() }, menu: chat?.callMenu())
+    }
+
+    func updateUIView(_ button: SoundwaveButton, context: Context) {
+        button.isEnabled = context.environment.isEnabled
     }
 }

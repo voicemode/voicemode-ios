@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "OK";
 "cancel" = "Peruuta";
 "clear_search" = "Tyhjennä haku";
@@ -52,7 +52,7 @@
 // Adjective "smth is muted". used to describe a muted or silenced chat, that e.g. does not make noise or cause notifications
 "muted" = "Mykistetty";
 "ephemeral_messages" = "Katoavat viestit";
-"ephemeral_messages_hint" = "Nämä asetukset pätevät kaikkiin Delta Chat -käyttäjiin. He voivat kuitenkin kopioida, tallentaa ja välittää viestejä tai käyttää toisia sähköpostisovelluksia.";
+"ephemeral_messages_hint" = "Nämä asetukset pätevät kaikkiin VoiceMode -käyttäjiin. He voivat kuitenkin kopioida, tallentaa ja välittää viestejä tai käyttää toisia sähköpostisovelluksia.";
 "save" = "Tallenna";
 "chat" = "Keskustelu";
 "media" = "Media";
@@ -263,7 +263,7 @@
 "share_invite_link" = "Jaa kutsulinkki";
 "invite_friends" = "Kutsu kavereita";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Ota yhteys Delta Chatin kautta:\n%1$@";
+"invite_friends_text" = "Ota yhteys VoiceModen kautta:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopioi valinta";
 "menu_copy_link_to_clipboard" = "Kopioi linkki";
 "menu_copy_text_to_clipboard" = "Kopioi teksti";
@@ -315,7 +315,7 @@
 "title_share_location" = "Jaa sijainti kaikille ryhmän jäsenille";
 "device_talk" = "Laitteen viestit";
 "device_talk_subtitle" = "Paikallisesti luodut viestit";
-"device_talk_explain" = "Viestit tässä keskustelussa luodaan paikallisesti Delta Chat -sovelluksessa. Kehittäjät ilmoittavat niiden avulla sovelluksen päivityksistä ja mahdollisista ongelmista.";
+"device_talk_explain" = "Viestit tässä keskustelussa luodaan paikallisesti VoiceMode -sovelluksessa. Kehittäjät ilmoittavat niiden avulla sovelluksen päivityksistä ja mahdollisista ongelmista.";
 "device_talk_welcome_message2" = "Aloita keskustelu!\n\n🙌 Täppää \"QR koodi\" päänäkymässä molemmilla laitteilla. Valitse \"Skannaa QR koodi\" toisella laitteella, ja osoita sillä toista\n\n🌍 Jos ette ole samassa huoneessa, skannaa vaikkapa videopuhelun yli tai jaa kutsulinkki \"Skannaa QR koodi\" -sivulta\n\nSitten voit nauttia pikaviestittelystä suurimmassa hajautetussa sosiaalisessa verkostossa mitä on koskaan ollut olemassa: eli sähköpostissa. Kontrastina toisiin suosittuihin sovelluksiin, ilman keskitettyä tahoa kontrolloimassa, keräämässä massadataa tai myymässä sinua, ystäviäsi, kollegojasi tai perhettäsi suurille organisaatioille.";
 "edit_contact" = "Muokkaa yhteystietoa";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
@@ -408,7 +408,7 @@
 "chat_camera_unavailable" = "Kamera ei saatavilla.";
 "chat_unable_to_record_audio" = "Äänen tallentaminen ei onnistunut.";
 // The placeholder will be replaced by the name of the recipient in a one-to-one chat.
-"chat_new_one_to_one_hint" = "Lähetä viesti. Ei haittaa, vaikka %1$@ ei käyttäisi Delta Chatia.";
+"chat_new_one_to_one_hint" = "Lähetä viesti. Ei haittaa, vaikka %1$@ ei käyttäisi VoiceModea.";
 "chat_new_group_hint" = "Muut näkevät ryhmän vasta, kun lähetät ensimmäisen viestin.";
 "chat_record_slide_to_cancel" = "Pyyhkäise peruuttaaksesi";
 "chat_record_explain" = "Pidä painettuna nauhoittaaksesi ääniviestin, irrota lähettääksesi";
@@ -491,9 +491,9 @@
 "multidevice_title" = "Lisää toinen laite";
 "multidevice_same_network_hint" = "Varmista että molemmat laitteet ovat samassa Wi-Fi verkossa";
 "multidevice_this_creates_a_qr_code" = "Tämä luo QR koodin, jolla toinen laite saa ladattua kopion profiilista.";
-"multidevice_install_dc_on_other_device" = "Lataa Delta Chat toiselle laitteellesi (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Lataa VoiceMode toiselle laitteellesi";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Avaa Delta Chat, valitse \"Minulla on jo profiili / Lisää toiseksi laitteeksi\" ja skannaa täällä näkyvä koodi";
+"multidevice_tap_scan_on_other_device" = "Avaa VoiceMode, valitse \"Minulla on jo profiili / Lisää toiseksi laitteeksi\" ja skannaa täällä näkyvä koodi";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Lisää toiseksi laitteeksi profiilille %1$@";
 "multidevice_receiver_title" = "Lisää toiseksi laitteeksi";
@@ -711,13 +711,9 @@
 "profile_image_delete" = "Poista profiilikuva";
 "pref_show_tray_icon" = "Näytä työkalupalkin kuvake";
 "pref_edit_profile" = "Muokkaa profiilia";
-"send_stats_to_devs" = "Lähetä tilastotietoja Delta Chatin kehittäjille";
-"stats_device_message" = "Haluatko auttaa parantamaan Delta Chatia ja tukea tutkimusta lähettämällä viikottaiset, anonyymit käyttötilastot?\n\n👉 Napauta tästä… 👈";
-"stats_confirmation_dialog" = "Haluatko auttaa parantamaan Delta Chatia ja tukea tutkimusta lähettämällä viikottaiset, anonyymit käyttötilastot?";
 "stats_disable_dialog" = "Tilastojen lähettäminen on jo käytössä.\n\nHaluatko poistaa sen käytöstä?";
 "disable" = "Poista käytöstä";
 "stats_keep_sending" = "Jatka lähettämistä";
-"stats_msg_body" = "Liite sisältää anonyymeja käyttötilastoja; ne auttavat parantamaan Delta Chatin toimintaa.. Lue https://delta.chat/help#statssending saadaksesi lisätietoja.";
 // Emoji picker and categories
 "emoji_search_results" = "Hakutulokset";
 "emoji_not_found" = "Emojeja ei löytynyt";
@@ -840,7 +836,7 @@
 "devicemsg_self_deleted" = "Poistit \"Tallennetut viestit\" -keskustelun.\n\nℹ️ Aloita uusi keskustelu itsesi kanssa, niin voit jälleen käyttää \"Tallennetut viestit\" -ominaisuutta.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Laitteesi päivämäärä tai aika vaikuttaa olevan väärässä (%1$@).\n\nAseta kellonaika ⏰🔧 varmistaaksesi, että viestin vastaanottaminen onnistuu.";
-"devicemsg_update_reminder" = "⚠️ Delta Chat -versio saattaa olla vanhentunut.\n\nTämä saattaa aiheuttaa ongelmia, koska muut käyttävät uudempia versioita - ja saatat jäädä paitsi uusista ominaisuuksista. 😳\nTarkista uudet päivitykset sovelluskaupastasi tai https://get.delta.chat";
+"devicemsg_update_reminder" = "⚠️ VoiceMode -versio saattaa olla vanhentunut.\n\nTämä saattaa aiheuttaa ongelmia, koska muut käyttävät uudempia versioita - ja saatat jäädä paitsi uusista ominaisuuksista. 😳\nTarkista uudet päivitykset sovelluskaupastasi tai https://voicemode.dev";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Avaa lukitus jatkaaksesi";
 // qr code stuff
@@ -910,7 +906,7 @@
 "perm_explain_access_to_mic_denied" = "Lähettääksesi ääniviestin mene sovelluksen asetuksiin, valitse \"Käyttöluvat\" ja kytke päälle \"Mikrofoni\".";
 "perm_explain_access_to_storage_denied" = "Lähettääksesi tai vastaanottaaksesi tiedostoja mene sovelluksen asetuksiin, valitse \"Käyttöluvat\" ja kytke päälle \"Tallennustila\".";
 "perm_explain_access_to_location_denied" = "Jakaaksesi sijaintisi mene sovelluksen asetuksiin, valitse \"Käyttöluvat\" ja kytke päälle \"Sijainti\".";
-"perm_explain_access_to_notifications_denied" = "Voit ottaa \"Ilmoitukset\" käyttöön navigoimalla kohteeseen \"Järjestelmäasetukset / Sovellukset / Delta Chat\"";
+"perm_explain_access_to_notifications_denied" = "Voit ottaa \"Ilmoitukset\" käyttöön navigoimalla kohteeseen \"Järjestelmäasetukset / Sovellukset / VoiceMode\"";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "Piirrää sumentaaksesi";
 "ImageEditorHud_add_text" = "Lisää teksti";
@@ -920,7 +916,7 @@
 "ImageEditorHud_crop" = "Rajaa";
 "ImageEditorHud_flip" = "Käännä";
 "ImageEditorHud_rotate" = "Pyöritä";
-"welcome_desktop" = "Tervetuloa Delta Chatiin";
+"welcome_desktop" = "Tervetuloa VoiceModeen";
 "global_menu_preferences_language_desktop" = "Kieli";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Tiedosto";
@@ -936,11 +932,10 @@
 "global_menu_view_developer_desktop" = "Kehittäjä";
 "global_menu_view_developer_tools_desktop" = "Kehittäjätyökalut";
 "global_menu_help_desktop" = "Ohje";
-"delta_chat_homepage" = "Delta Chatin sivusto";
 "contribute" = "Osallistu";
 "global_menu_help_report_desktop" = "Ilmoita ongelma";
-"global_menu_help_about_desktop" = "Tietoja Delta Chatista";
-"global_menu_file_open_desktop" = "Avaa Delta Chat";
+"global_menu_help_about_desktop" = "Tietoja VoiceModesta";
+"global_menu_file_open_desktop" = "Avaa VoiceMode";
 "global_menu_minimize_to_tray" = "Pienennä";
 "no_account_selected" = "Valitse profiili tai luo uusi profiili";
 "no_chat_selected_suggestion_desktop" = "Valitse tai luo keskustelu";
@@ -958,7 +953,7 @@
 "message_detail_received_desktop" = "vastaanotettu";
 "menu.view.developer.open.log.folder" = "Avaa lokikansio";
 "menu.view.developer.open.current.log.file" = "Avaa nykyinen lokitiedosto";
-"explain_desktop_minimized_disabled_tray_pref" = "Työkalupalkin kuvaketta ei voida poistaa, koska Delta Chat käynnistettiin \"Käynnistä pienennettynä\" -valinnalla.";
+"explain_desktop_minimized_disabled_tray_pref" = "Työkalupalkin kuvaketta ei voida poistaa, koska VoiceMode käynnistettiin \"Käynnistä pienennettynä\" -valinnalla.";
 "show_window" = "Näytä ikkuna";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Näppäinkomennot";
@@ -1007,13 +1002,13 @@
 "pref_background_notifications_explain" = "Vaatii akun optimoinnin käytöstä poistoa, käytä jos push -palvelu ei ole saatavilla";
 "pref_reliable_service" = "Pakota yhteys taustalla";
 "pref_reliable_service_explain" = "Aiheuttaa pysyvän ilmoituksen";
-"pref_background_notifications_rationale" = "Yhteyden ylläpitämiseksi sähköpostipalvelimen kanssa ja viestien vastaanottamiseksi taustalla, poista akun käytön optimointi käytöstä seuraavassa vaiheessa.\n\nDelta Chat käyttää vain vähän laitteen suorituskyvystä, eikä juurikaan kuluta akkua.";
+"pref_background_notifications_rationale" = "Yhteyden ylläpitämiseksi sähköpostipalvelimen kanssa ja viestien vastaanottamiseksi taustalla, poista akun käytön optimointi käytöstä seuraavassa vaiheessa.\n\nVoiceMode käyttää vain vähän laitteen suorituskyvystä, eikä juurikaan kuluta akkua.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Napauta vastaanottaaksesi viestejä, kun Delta Chat on taustalla.";
+"perm_enable_bg_reminder_title" = "Napauta vastaanottaaksesi viestejä, kun VoiceMode on taustalla.";
 "perm_enable_bg_already_done" = "Annoit jo luvan viestien vastaanottamiselle taustalla.\n\nJos et saa viestejä taustalla, tarkista myös järjestelmäasetukset.";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 Uusi versio %1$@ on saatavilla. Napauta tätä viestiä päivittääksesi ja nauttiaksesi uusista ominaisuuksista";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"
 "update_downloading" = "Ladataan %1$@ …";
 "update_now" = "Päivitä nyt";
-"update_install_permission_explain" = "Jotta voit asentaa päivityksen, salli ensin Delta Chatin asentaa sovelluksia järjestelmän asetuksista.";
+"update_install_permission_explain" = "Jotta voit asentaa päivityksen, salli ensin VoiceModen asentaa sovelluksia järjestelmän asetuksista.";

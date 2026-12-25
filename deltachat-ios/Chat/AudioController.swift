@@ -32,6 +32,11 @@ open class AudioController: NSObject, AVAudioPlayerDelegate, AudioMessageCellDel
     private static var backgroundPlaybackController: AudioController?
     private static var remoteCommandsConfigured = false
 
+    /// Whether a voice message is loaded: then the play button is its own.
+    static var hasBackgroundPlayback: Bool {
+        return backgroundPlaybackController != nil
+    }
+
     open weak var delegate: AudioControllerDelegate?
 
     lazy var audioSession = AVAudioSession.sharedInstance()
@@ -366,18 +371,18 @@ open class AudioController: NSObject, AVAudioPlayerDelegate, AudioMessageCellDel
         }
     }
 
-    private static func configureRemoteCommands() {
+    static func configureRemoteCommands() {
         guard !remoteCommandsConfigured else { return }
         remoteCommandsConfigured = true
         let commandCenter = MPRemoteCommandCenter.shared()
         commandCenter.playCommand.addTarget { _ in
-            return enqueueRemoteCommand { $0.resumeSound() }
+            return enqueueRemoteCommand(whenIdle: "play") { $0.resumeSound() }
         }
         commandCenter.pauseCommand.addTarget { _ in
             return enqueueRemoteCommand { $0.pauseSound() }
         }
         commandCenter.togglePlayPauseCommand.addTarget { _ in
-            return enqueueRemoteCommand { controller in
+            return enqueueRemoteCommand(whenIdle: "toggle") { controller in
                 if controller.state == .playing {
                     controller.pauseSound()
                 } else {
@@ -399,9 +404,14 @@ open class AudioController: NSObject, AVAudioPlayerDelegate, AudioMessageCellDel
         }
     }
 
-    private static func enqueueRemoteCommand(_ action: @escaping (AudioController) -> Void) -> MPRemoteCommandHandlerStatus {
-        let execute = {
+    /// `whenIdle` names a command that rings OneButton's target when no
+    /// voice message is loaded.
+    private static func enqueueRemoteCommand(whenIdle: String? = nil, _ action: @escaping (AudioController) -> Void) -> MPRemoteCommandHandlerStatus {
+        let execute: () -> MPRemoteCommandHandlerStatus = {
             guard let controller = backgroundPlaybackController else {
+                if let whenIdle {
+                    return OneButton.shared.press(whenIdle)
+                }
                 return MPRemoteCommandHandlerStatus.noActionableNowPlayingItem
             }
             action(controller)

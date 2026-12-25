@@ -28,7 +28,7 @@ class ShareViewController: UIViewController {
                 if let jsonData = try? JSONEncoder().encode(attachments),
                    let json = String(data: jsonData, encoding: .utf8),
                    let jsonUrlEncoded = json.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-                   var url = URL(string: "chat.delta.deeplink://share?data=\(jsonUrlEncoded)") {
+                   var url = URL(string: "dev.voicemode.app.deeplink://share?data=\(jsonUrlEncoded)") {
                     
                     // Add direct share parameters to deeplink
                     if let intent = extensionContext?.intent as? INSendMessageIntent,
@@ -81,7 +81,7 @@ enum ShareError: Error, LocalizedError {
     
     var errorDescription: String? {
         switch self {
-        case .couldNotOpenMainApp: "Failed to open Delta Chat from share extension"
+        case .couldNotOpenMainApp: "Failed to open VoiceMode from share extension"
         }
     }
 }

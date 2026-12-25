@@ -24,7 +24,7 @@ public class InitialsBadge: UIView {
     private var label: UILabel = {
         let label = UILabel()
         label.textAlignment = NSTextAlignment.center
-        label.textColor = UIColor.white
+        label.textColor = DcColors.primary // fm: Ink & Seal: a gold initial
         label.translatesAutoresizingMaskIntoConstraints = false
         label.isAccessibilityElement = false
         return label
@@ -145,7 +145,7 @@ public class InitialsBadge: UIView {
     }
 
     public func setColor(_ color: UIColor) {
-        backgroundColor = color
+        backgroundColor = UIColor(hexString: "1c2128") // fm: Ink & Seal elev, for everyone
     }
 
     public func setRecentlySeen(_ seen: Bool) {

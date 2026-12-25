@@ -98,25 +98,22 @@ class HelpViewController: WebViewViewController {
         }
     }
 
+    // fm: no "Report an Issue" until we have a place for reports: upstream's tracker is not ours to fill.
     private func moreButtonMenu() -> UIMenu {
         let actions = [
-            UIAction(title: String.localized("delta_chat_homepage"), image: UIImage(systemName: "arrow.up.right")) { _ in
+            // fm: the credit and the licence first
+            UIAction(title: "Built on Delta Chat", image: UIImage(systemName: "arrow.up.right")) { _ in
                 if let url = URL(string: "https://delta.chat") {
                     UIApplication.shared.open(url)
                 }
             },
+            UIAction(title: "Licence: Mozilla Public License 2.0", image: UIImage(systemName: "arrow.up.right")) { _ in
+                if let url = URL(string: "https://www.mozilla.org/MPL/2.0/") {
+                    UIApplication.shared.open(url)
+                }
+            },
             UIAction(title: String.localized("privacy_policy"), image: UIImage(systemName: "arrow.up.right")) { _ in
-                if let url = URL(string: "https://delta.chat/privacy") {
-                    UIApplication.shared.open(url)
-                }
-            },
-            UIAction(title: String.localized("contribute"), image: UIImage(systemName: "arrow.up.right")) { _ in
-                if let url = URL(string: "https://delta.chat/contribute") {
-                    UIApplication.shared.open(url)
-                }
-            },
-            UIAction(title: String.localized("global_menu_help_report_desktop"), image: UIImage(systemName: "arrow.up.right")) { _ in
-                if let url = URL(string: "https://github.com/deltachat/deltachat-ios/issues") {
+                if let url = URL(string: Utils.privacyPolicyURL) {
                     UIApplication.shared.open(url)
                 }
             },

@@ -21,7 +21,7 @@ public class DcAccounts {
 
     /// The application group identifier defines a group of apps or extensions that have access to a shared container.
     /// The ID is created in the apple developer portal and can be changed there.
-    let applicationGroupIdentifier = "group.chat.delta.ios"
+    let applicationGroupIdentifier = "group.dev.voicemode.app"
     lazy var sharedDbLocation = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: applicationGroupIdentifier)
     var accountsPointer: OpaquePointer?
     var rpcPointer: OpaquePointer?
@@ -43,6 +43,11 @@ public class DcAccounts {
     public func add() -> Int {
         let accountId = Int(dc_accounts_add_account(accountsPointer))
         freshlyAddedAccountIds.append(accountId)
+        // fm: the core's first message to a new profile is a photograph with Delta Chat's logo in it.
+        // A label with no message counts as sent, so the core leaves it out; its words still come.
+        if accountId != 0 {
+            get(id: accountId).addDeviceMessage(label: "core-welcome-image", msg: nil)
+        }
         return accountId
     }
 
@@ -116,12 +121,12 @@ public class DcAccounts {
             dc_accounts_start_io(accountsPointer)
             DispatchQueue.main.async(execute: sendQueuedCallPayload)
         }
-        /// Post incoming call event that was posted while the app was in background
-        func sendQueuedCallPayload() {
-            if let callPayload = UserDefaults.shared?.dictionary(forKey: UserDefaults.incomingCallPayloadKey) {
-                UserDefaults.shared?.set(nil, forKey: UserDefaults.incomingCallPayloadKey)
-                NotificationCenter.default.post(name: Event.incomingCall, object: nil, userInfo: callPayload)
-            }
+    }
+
+    /// Post incoming call event that was posted while the app was in background
+    public func sendQueuedCallPayload() {
+        if let callPayload = CallHandOver.take() {
+            NotificationCenter.default.post(name: Event.incomingCall, object: nil, userInfo: callPayload)
         }
     }
 

@@ -1,7 +1,7 @@
-NSCameraUsageDescription = "Delta Chat usa a túa cámara para facer e enviar fotos e vídeos e para escanear códigos QR.";
-NSLocationAlwaysAndWhenInUseUsageDescription = "Delta Chat precisa o permiso de localización para poder compartir a túa localización durante o tempo indicado na compartición da localización.";
-NSLocationWhenInUseUsageDescription = "Delta Chat precisa o permiso de localización para poder compartir a túa localización durante o tempo indicado na compartición da localización.";
-NSMicrophoneUsageDescription = "Delta Chat usa o teu micrófono para gravar e enviar mensaxes de voz e vídeos con son.";
-NSPhotoLibraryUsageDescription = "Delta Chat permitirache escoller que fotos da túa biblioteca enviar.";
-NSPhotoLibraryAddUsageDescription = "Delta Chat quere gardar imaxes na galería de fotos.";
-NSFaceIDUsageDescription = "Delta Chat pode usar Face ID para protexer o teu perfil local, crear copias de seguridade e configurar un segundo dispositivo.";
+NSCameraUsageDescription = "VoiceMode usa a túa cámara para facer e enviar fotos e vídeos e para escanear códigos QR.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "VoiceMode precisa o permiso de localización para poder compartir a túa localización durante o tempo indicado na compartición da localización.";
+NSLocationWhenInUseUsageDescription = "VoiceMode precisa o permiso de localización para poder compartir a túa localización durante o tempo indicado na compartición da localización.";
+NSMicrophoneUsageDescription = "VoiceMode usa o teu micrófono para gravar e enviar mensaxes de voz e vídeos con son.";
+NSPhotoLibraryUsageDescription = "VoiceMode permitirache escoller que fotos da túa biblioteca enviar.";
+NSPhotoLibraryAddUsageDescription = "VoiceMode quere gardar imaxes na galería de fotos.";
+NSFaceIDUsageDescription = "VoiceMode pode usar Face ID para protexer o teu perfil local, crear copias de seguridade e configurar un segundo dispositivo.";

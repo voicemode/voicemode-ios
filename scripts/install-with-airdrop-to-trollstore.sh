@@ -10,7 +10,7 @@ if [[ ${CI:-} == "true" ]]; then exit 0; fi
 # - Run this script
 
 APP=`find ~/Library/Developer/Xcode/DerivedData \
--name "deltachat-ios.app" \
+-name "VoiceMode.app" \
 -path "*Products/Debug-iphoneos/*" \
 -not -path "*.noindex/*" \
 -print -quit`
@@ -18,7 +18,7 @@ APP=`find ~/Library/Developer/Xcode/DerivedData \
 echo "Using: $APP"
 mkdir Payload
 cp -R "$APP" Payload/
-zip -r deltachat-ios.ipa Payload
+zip -r VoiceMode.ipa Payload
 rm -rf Payload
-airdrop deltachat-ios.ipa
-rm deltachat-ios.ipa
+airdrop VoiceMode.ipa
+rm VoiceMode.ipa

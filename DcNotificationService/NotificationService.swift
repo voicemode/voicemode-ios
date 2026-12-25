@@ -25,12 +25,12 @@ class NotificationService: UNNotificationServiceExtension {
         let dnc = DarwinNotificationCenter.current
         if await dnc.didReply(.appRunningConfirmation, to: .appRunningQuestion, timeout: .now() + .seconds(2)) {
             UserDefaults.pushToDebugArray("ABORT4_AS_MAIN_RUNS")
-            contentHandler(silentNotification())
+            contentHandler(silentNotification(for: request))
             return
         }
         if UserDefaults.nseFetching {
             UserDefaults.pushToDebugArray("ABORT5_AS_NSE_RUNS")
-            contentHandler(silentNotification())
+            contentHandler(silentNotification(for: request))
             return
         }
         UserDefaults.setNseFetching(for: fetchTimeout)
@@ -82,7 +82,7 @@ class NotificationService: UNNotificationServiceExtension {
                         "place_call_info": event.data2String,
                         "has_video": event.data2Int == 1,
                     ]
-                    UserDefaults.shared?.set(payload, forKey: UserDefaults.incomingCallPayloadKey)
+                    CallHandOver.keep(payload)
                     if !canUseCallKit {
                         let dcContext = dcAccounts.get(id: event.accountId)
                         let msg = dcContext.getMessage(id: event.data1Int)
@@ -107,7 +107,10 @@ class NotificationService: UNNotificationServiceExtension {
                     fallthrough
                 case DC_EVENT_INCOMING_CALL_ACCEPTED:
                     UserDefaults.pushToDebugArray(event.id == DC_EVENT_CALL_ENDED ? "☎️ENDED" : "☎️ACCEPTED")
-                    UserDefaults.shared?.set(nil, forKey: UserDefaults.incomingCallPayloadKey)
+                    // fm: only this call: a newer one may be kept by now, and an app that rings this one is told
+                    CallHandOver.over(msgId: event.data1Int, accountId: event.accountId, accepted: event.id == DC_EVENT_INCOMING_CALL_ACCEPTED)
+                    DarwinNotificationCenter.current.post(.callOver)
+                    NotificationManager.removeCallNotices(event.data1Int, accountId: event.accountId)
                 case DC_EVENT_MSGS_NOTICED:
                     NotificationManager.removeNotificationsForChat(event.data1Int, accountId: event.accountId)
                 case DC_EVENT_MSGS_CHANGED:
@@ -123,6 +126,7 @@ class NotificationService: UNNotificationServiceExtension {
         if dcAccounts.backgroundFetch(timeout: UInt64(fetchTimeout)) {
             unc.removePendingNotificationRequests(withIdentifiers: ["best_attempt"])
             unc.removeDeliveredNotifications(withIdentifiers: ["best_attempt"])
+            NotificationManager.removeBarePushes() // fm: those of the pushes before this one
             UserDefaults.pushToDebugArray(String(format: "OK2 %.3fs", Date().timeIntervalSince1970 - nowTimestamp))
         } else {
             UserDefaults.pushToDebugArray("ERR3_CORE")
@@ -131,22 +135,31 @@ class NotificationService: UNNotificationServiceExtension {
         // Wait for DC_EVENT_ACCOUNTS_BACKGROUND_FETCH_DONE to be processed
         await eventEmitterTask.value
 
+        let call = canUseCallKit ? CallHandOver.toAsk() : nil // fm: before the app hears that we are done
         UserDefaults.setNseFetchingDone()
 
         // This silent notification updates the badge number
-        let silentNotification = silentNotification()
+        let silentNotification = silentNotification(for: request)
         silentNotification.badge = dcAccounts.getFreshMessagesCount() as NSNumber
+        let notice = call.flatMap(callNotice(for:)) // made while the database is open
+        notice?.badge = silentNotification.badge
         dcAccounts.closeDatabase()
         UserDefaults.shared?.set(true, forKey: UserDefaults.hasExtensionAttemptedToSend) // force UI updates in case app was suspended
 
-        if canUseCallKit, let incomingCallPayload = UserDefaults.shared?.dictionary(forKey: UserDefaults.incomingCallPayloadKey) {
-            UserDefaults.shared?.set(nil, forKey: UserDefaults.incomingCallPayloadKey)
+        if let call {
             // reportNewIncomingVoIPPushPayload ends up in didReceiveIncomingPushWith in the main app
-            CXProvider.reportNewIncomingVoIPPushPayload(incomingCallPayload) { error in
-                if let error {
-                    UserDefaults.pushToDebugArray("ERR☎️ " + error.localizedDescription)
-                } else {
-                    UserDefaults.pushToDebugArray("OK☎️")
+            switch await CallHandOver.ask(call, report: { CXProvider.reportNewIncomingVoIPPushPayload($0, completion: $1) }) {
+            case .taken:
+                UserDefaults.pushToDebugArray("OK☎️")
+            case .appHasIt:
+                UserDefaults.pushToDebugArray("☎️APP_HAS_IT")
+            case .refused(let why):
+                UserDefaults.pushToDebugArray("ERR☎️ " + why)
+                if let notice, CallHandOver.isKept(call) {
+                    // fm: the push itself becomes the call's notice, and a tap on it answers
+                    UserDefaults.pushToDebugArray("☎️NOTICE")
+                    contentHandler(notice.asCall(hasVideo: call["has_video"] as? Bool == true))
+                    return
                 }
             }
         }
@@ -164,8 +177,23 @@ class NotificationService: UNNotificationServiceExtension {
         UserDefaults.setNseFetchingDone()
     }
 
-    /// Do not show anything; requires `com.apple.developer.usernotifications.filtering` entitlement
-    private func silentNotification() -> UNMutableNotificationContent {
-        UNMutableNotificationContent()
+    private func callNotice(for call: [String: Any]) -> UNMutableNotificationContent? {
+        guard let accountId = call["account_id"] as? Int, let msgId = call["message_id"] as? Int else { return nil }
+        let dcContext = dcAccounts.get(id: accountId)
+        let msg = dcContext.getMessage(id: msgId)
+        let chat = dcContext.getChat(chatId: msg.chatId)
+        return UNMutableNotificationContent(forIncomingCallMsg: msg, hasVideo: call["has_video"] as? Bool == true, chat: chat, context: dcContext, callKitRefused: true)
+    }
+
+    /// To show nothing at all, answer with an empty `UNMutableNotificationContent()`; that requires the
+    /// `com.apple.developer.usernotifications.filtering` entitlement, which Apple grants on request.
+    /// fm: we have not got it, and without it iOS shows the push's own words for an empty answer, with a
+    /// banner and a sound. So they come in as quietly as they can: no sound, and the screen stays dark.
+    /// The app, or the next run of this extension, takes them out of the notification centre.
+    private func silentNotification(for request: UNNotificationRequest) -> UNMutableNotificationContent {
+        let content = request.content.mutableCopy() as? UNMutableNotificationContent ?? UNMutableNotificationContent()
+        content.sound = nil
+        content.interruptionLevel = .passive
+        return content
     }
 }

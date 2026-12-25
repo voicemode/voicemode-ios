@@ -3,11 +3,13 @@ import notify
 @objc public enum DarwinNotification: Int {
     case appRunningQuestion
     case appRunningConfirmation
+    case callOver // fm: the extension saw a call end (CallHandOver.over)
 
     var name: String {
         switch self {
-        case .appRunningQuestion: "chat.delta.app_running_question"
-        case .appRunningConfirmation: "chat.delta.app_running_confirmation"
+        case .appRunningQuestion: "dev.voicemode.app.app_running_question"
+        case .appRunningConfirmation: "dev.voicemode.app.app_running_confirmation"
+        case .callOver: "dev.voicemode.app.call_over"
         }
     }
 }

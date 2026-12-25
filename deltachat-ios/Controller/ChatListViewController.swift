@@ -20,7 +20,9 @@ class ChatListViewController: UITableViewController {
 
     private lazy var newButton: UIBarButtonItem = {
         let style: UIBarButtonItem.Style = if #available(iOS 26.0, *) { .prominent } else { .plain }
-        let button = UIBarButtonItem(image: UIImage(systemName: "plus"), style: style, target: self, action: #selector(didPressNewChat))
+        let plus = style == .plain ? UIImage(systemName: "plus") // fm: an ink glyph on the gold fill
+            : UIImage(systemName: "plus")?.withTintColor(UIColor(hexString: "0d1117"), renderingMode: .alwaysOriginal)
+        let button = UIBarButtonItem(image: plus, style: style, target: self, action: #selector(didPressNewChat))
         button.accessibilityLabel = String.localized("menu_new_chat")
         return button
     }()
@@ -128,7 +130,7 @@ class ChatListViewController: UITableViewController {
         //   navigationController?.navigationBar.scrollEdgeAppearance = navigationController?.navigationBar.standardAppearance
         // in ChatViewController.swift - removing this, the color is preserved at the cost of more flickering ...
         // this needs more love :)
-        self.view.backgroundColor = UIColor.systemBackground
+        self.view.backgroundColor = DcColors.defaultBackgroundColor
 
         NotificationCenter.default.addObserver(self, selector: #selector(handleIncomingMessageOnAnyAccount(_:)), name: Event.incomingMessageOnAnyAccount, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(handleIncomingMessage), name: Event.incomingMessage, object: nil)
@@ -158,7 +160,7 @@ class ChatListViewController: UITableViewController {
         let deviceMsgLabel = "update_2_6_ios"
         if !dcAccounts.isFreshlyAdded(id: dcContext.id) {
             let msg = dcContext.newMessage(viewType: DC_MSG_TEXT)
-            msg.text = String.localized("update_2_6") + "\n\n" + String.localized("update_2_6_ios_additions") + "\n\n" + String.localized("update_2_6_end")
+            msg.text = String.localized("update_2_6") + "\n\n" + String.localized("update_2_6_ios_additions")
             dcContext.addDeviceMessage(label: deviceMsgLabel, msg: msg)
         } else {
             dcContext.addDeviceMessage(label: deviceMsgLabel, msg: nil)
@@ -943,7 +945,8 @@ class ChatListViewController: UITableViewController {
         if searchController.isActive {
             searchController.searchBar.resignFirstResponder()
         }
-        let chatViewController = ChatViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: highlightedMsg)
+        // fm: a chat opens inside its contact's tabs
+        let chatViewController = ContactTabsViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: highlightedMsg)
         navigationController?.pushViewController(chatViewController, animated: animated)
     }
 

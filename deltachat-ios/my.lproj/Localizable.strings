@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "ဒယ်လ်တာချတ်";
+"app_name" = "VoiceMode";
 "ok" = "ကောင်းပြီ";
 "cancel" = "မဟုတ်တော့ပါ";
 "clear_search" = "ရှာဖွေမှုကို ရှင်းလင်းပါ";
@@ -247,7 +247,7 @@
 "share_invite_link_explain" = "ဤလင့်ခ်ရှိသူတိုင်းသည် သင့်ပရိုဖိုင်ကိုကြည့်ရှုနိုင်ပြီး သင်နှင့်ချတ်စတင်နိုင်ပါသည်။ သင်ယုံကြည်ရသူများနှင့်သာ မျှဝေပါ။";
 "invite_friends" = "သူငယ်ချင်းများကို ဖိတ်ခေါ်ပါ";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "ဒယ်လ်တာချတ် မှာ ကျွန်တော့်ကို ဆက်သွယ်ပါ-\n%1$@";
+"invite_friends_text" = "VoiceMode မှာ ကျွန်တော့်ကို ဆက်သွယ်ပါ-\n%1$@";
 "menu_copy_selection_to_clipboard" = "ရွေးချယ်မှုကို ကူးယူပါ";
 "menu_copy_link_to_clipboard" = "လင့်ခ်ကို ကူးယူပါ";
 "menu_copy_text_to_clipboard" = "စာသားကို ကူးယူပါ";
@@ -316,7 +316,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "ပင်မစခရင်သို့ ထည့်ပါ";
 "donate" = "လှူဒါန်းရန်";
-"donate_device_msg" = "❤️ သင် ဒယ်လ်တာချတ်ကို နှစ်သက်သဘောကျနေပုံရပါသည်!\n\nဒယ်လ်တာချတ်ကို လူတိုင်းအတွက် အခမဲ့အဖြစ် ဆက်လက်တည်ရှိနေစေရန် ကျေးဇူးပြု၍ လှူဒါန်းရန် စဉ်းစားပေးပါ။\n\nဒယ်လ်တာချတ်ကို အခမဲ့ အသုံးပြုနိုင်ပြီး အိုးပင်းဆော့စ် ဖြစ်သော်လည်း၊ ဆော့ဖ်ဝဲရေးသားမှုအတွက် ကုန်ကျစရိတ်များရှိပါသည်။ ဒယ်လ်တာချတ်ကို လွတ်လပ်စွာ ရပ်တည်နိုင်ရန်နှင့် အနာဂတ်တွင် ယခုထက်ပို၍ ကောင်းမွန်လာစေရန် ကျွန်ုပ်တို့ကို ကူညီပေးပါ။\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "၁ နာရီကြာ အသံပိတ်ရန်";
 "mute_for_eight_hours" = "၈ နာရီကြာ အသံပိတ်ရန်";
 "mute_for_one_day" = "၁ ရက်ကြာ အသံပိတ်ရန်";
@@ -475,15 +474,15 @@
 "multidevice_title" = "စက်ပစ္စည်းပေါင်းစုံ";
 "multidevice_same_network_hint" = "တူညီသော ကွန်ရက်တွင် ရှိရန်လိုအပ်သည်";
 "multidevice_this_creates_a_qr_code" = "၎င်းသည် ပရိုဖိုင်ကို ကူးယူရန် ဒုတိယစက်ပစ္စည်းမှ စကင်ဖတ်နိုင်သည့် QR ကုဒ်တစ်ခုကို ဖန်တီးပေးပါမည်။\n\nမလိုလားအပ်သော ကြည့်ရှုသူ သို့မဟုတ် ကင်မရာများမှ နောက်လာမည့် မျက်နှာပြင်ကို မမြင်နိုင်စေရန် သေချာပါစေ။";
-"multidevice_install_dc_on_other_device" = "အခြားစက်တွင် ဒယ်လ်တာချတ်ကို ထည့်သွင်းပါ  (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "အခြားစက်တွင် VoiceModeကို ထည့်သွင်းပါ";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "ဒယ်လ်တာချတ်ကို ဖွင့်ပါ၊ “ကျွန်ုပ်တွင် ပရိုဖိုင်ရှိပြီးဖြစ်သည် / ဒုတိယစက်အဖြစ် ထည့်မည်” ကိုနှိပ်ပြီး ဤနေရာတွင် ပြထားသော ကုဒ်ကို စကင်ဖတ်ပါ။";
+"multidevice_tap_scan_on_other_device" = "VoiceModeကို ဖွင့်ပါ၊ “ကျွန်ုပ်တွင် ပရိုဖိုင်ရှိပြီးဖြစ်သည် / ဒုတိယစက်အဖြစ် ထည့်မည်” ကိုနှိပ်ပြီး ဤနေရာတွင် ပြထားသော ကုဒ်ကို စကင်ဖတ်ပါ။";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "%1$@ အတွက် ဒုတိယစက်ကို စနစ်ထည့်သွင်းရန် စကင်ဖတ်ပါ";
 "multidevice_receiver_title" = "လက်ရှိပရိုဖိုင်ကို အသုံးပြုပါ";
-"multidevice_open_settings_on_other_device" = "ပထမစက်တွင် ဒယ်လ်တာချတ်ကို ဖွင့်ပါ၊ “ဆက်တင်များ / ဒုတိယစက် ထည့်မည်” သို့ သွားပြီး ထိုနေရာတွင် ပြထားသော ကုဒ်ကို စကင်ဖတ်ပါ။";
+"multidevice_open_settings_on_other_device" = "ပထမစက်တွင် VoiceModeကို ဖွင့်ပါ၊ “ဆက်တင်များ / ဒုတိယစက် ထည့်မည်” သို့ သွားပြီး ထိုနေရာတွင် ပြထားသော ကုဒ်ကို စကင်ဖတ်ပါ။";
 "multidevice_receiver_scanning_ask" = "အခြားစက်ပစ္စည်းမှ ပရိုဖိုင်ကို ဤစက်ပစ္စည်းသို့ ကူးယူမည်လား?";
-"multidevice_receiver_needs_update" = "သင် တင်သွင်းလိုသော ပရိုဖိုင်သည် ပိုမိုအသစ်ဖြစ်သော ဒယ်လ်တာချတ် ဗားရှင်းမှ ဖြစ်ပါသည်။\n\nဒုတိယစက်ပစ္စည်း စနစ်ထည့်သွင်းခြင်းကို ဆက်လက်လုပ်ဆောင်ရန်၊ ကျေးဇူးပြု၍ ဤစက်ပစ္စည်းကို နောက်ဆုံးထွက် ဒယ်လ်တာချတ် ဗားရှင်းသို့ အပ်ဒိတ်လုပ်ပါ။";
+"multidevice_receiver_needs_update" = "သင် တင်သွင်းလိုသော ပရိုဖိုင်သည် ပိုမိုအသစ်ဖြစ်သော VoiceMode ဗားရှင်းမှ ဖြစ်ပါသည်။\n\nဒုတိယစက်ပစ္စည်း စနစ်ထည့်သွင်းခြင်းကို ဆက်လက်လုပ်ဆောင်ရန်၊ ကျေးဇူးပြု၍ ဤစက်ပစ္စည်းကို နောက်ဆုံးထွက် VoiceMode ဗားရှင်းသို့ အပ်ဒိတ်လုပ်ပါ။";
 "multidevice_abort" = "ဒုတိယကိရိယာ စနစ်ထည့်သွင်းခြင်းကို ရပ်တန့်လိုပါသလား?";
 "multidevice_abort_will_invalidate_copied_qr" = "၎င်းသည် ကလစ်ဘုတ် သို့ ကူးယူထားသော QR ကုဒ်ကို ပျက်ပြယ်စေပါမည်။";
 "multidevice_transfer_done_devicemsg" = "ℹ️ ပရိုဖိုင်ကို သင့်ရဲ့ ဒုတိယစက်ကို လွှဲပြောင်းပြီးပါပြီ။";
@@ -693,14 +692,9 @@
 "profile_image_delete" = "ပရိုဖိုင်ပုံကို ဖျက်ပါ";
 "pref_show_tray_icon" = "Tray icon ပြပါ";
 "pref_edit_profile" = "ပရိုဖိုင်ကို တည်းဖြတ်ပါ";
-"send_stats_to_devs" = "အချက်အလက်များကို ဆော့ဖ်ဝဲရေးသူများထံ ပို့ပါ";
-"stats_device_message" = "ကိရိယာ အချက်အလက်";
-"stats_confirmation_dialog" = "အချက်အလက်များ ပေးပို့မည်လား?";
-"stats_thanks" = "ကျေးဇူးတင်ပါသည်";
 "stats_disable_dialog" = "ပိတ်မည်လား?";
 "disable" = "ပိတ်မည်";
 "stats_keep_sending" = "ဆက်လက် ပေးပို့ပါ";
-"stats_msg_body" = "အချက်အလက်";
 // Emoji picker and categories
 "emoji_search_results" = "အီမိုဂျီ ရှာဖွေမှုရလဒ်များ";
 "emoji_not_found" = "အီမိုဂျီ ရှာမတွေ့ပါ";
@@ -893,7 +887,7 @@
 "ImageEditorHud_crop" = "ပုံဖြတ်ရန်";
 "ImageEditorHud_flip" = "လှန်ရန်";
 "ImageEditorHud_rotate" = "လှည့်ရန်";
-"welcome_desktop" = "ဒယ်လ်တာချတ်မှ ကြိုဆိုပါသည်";
+"welcome_desktop" = "VoiceModeမှ ကြိုဆိုပါသည်";
 "global_menu_preferences_language_desktop" = "ဘာသာစကား";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "ဖိုင်";
@@ -909,7 +903,6 @@
 "global_menu_view_developer_desktop" = "ဆော့ဖ်ဝဲရေးသူ";
 "global_menu_view_developer_tools_desktop" = "ဆော့ဖ်ဝဲရေးသူ ကိရိယာများ";
 "global_menu_help_desktop" = "အကူအညီ";
-"delta_chat_homepage" = "ဒယ်လ်တာချတ် ပင်မစာမျက်နှာ";
 "contribute" = "ပါဝင်ကူညီရန်";
 "global_menu_help_report_desktop" = "ပြဿနာကို သတင်းပို့ရန်";
 "global_menu_help_about_desktop" = "အကြောင်း";
@@ -935,7 +928,7 @@
 "menu.view.developer.open.current.log.file" = "လက်ရှိ မှတ်တမ်းဖိုင်ကို ဖွင့်ရန်";
 "explain_desktop_minimized_disabled_tray_pref" = "Tray သို့ ခေါက်ထားခြင်းကို ပိတ်ထားသည်";
 "show_window" = "ဝင်းဒိုးကို ပြရန်";
-"data_found_other_installation_message" = "အခြား ဒယ်လ်တာချတ် ထည့်သွင်းမှုမှ သင်၏ ပရိုဖိုင်များကို အသုံးပြု၍မရနိုင်ပါ - ထည့်သွင်းမှု အမျိုးမျိုးသည် ၎င်းတို့၏ အချက်အလက်များကို သီးခြားနေရာများတွင် သိမ်းဆည်းသောကြောင့် ဖြစ်ပါသည်။\n\nရှိပြီးသား ပရိုဖိုင်များကို ဆက်လက်သိမ်းဆည်းထားရန်-\n၁။ ယခု ထွက်လိုက်ပါ။\n၂။ အခြား Delta Chat ကို ဖွင့်ပါ - လိုအပ်ပါက %1$@ မှ ပြန်လည်ထည့်သွင်းပါ။\n၃။ \"ဆက်တင်များ/ချတ်များ\" တွင် ပရိုဖိုင်တစ်ခုချင်းစီကို အရန်ကူးယူပါ။\n၄။ ဤဗားရှင်းကို ပြန်ဖွင့်ပါ။\n၅။ \"ကျွန်ုပ်မှာ ပရိုဖိုင်တစ်ခု ရှိပြီးသား\"ကို အသုံးပြု၍ အရန်ကူးယူမှုများကို ပြန်လည်ထည့်သွင်းပါ။\"\n\nသင်၏ ယခင်ပရိုဖိုင်များ မပါဘဲ ဆက်လက်လုပ်ဆောင်မှာလား?";
+"data_found_other_installation_message" = "အခြား VoiceMode ထည့်သွင်းမှုမှ သင်၏ ပရိုဖိုင်များကို အသုံးပြု၍မရနိုင်ပါ - ထည့်သွင်းမှု အမျိုးမျိုးသည် ၎င်းတို့၏ အချက်အလက်များကို သီးခြားနေရာများတွင် သိမ်းဆည်းသောကြောင့် ဖြစ်ပါသည်။\n\nရှိပြီးသား ပရိုဖိုင်များကို ဆက်လက်သိမ်းဆည်းထားရန်-\n၁။ ယခု ထွက်လိုက်ပါ။\n၂။ အခြား VoiceMode ကို ဖွင့်ပါ - လိုအပ်ပါက %1$@ မှ ပြန်လည်ထည့်သွင်းပါ။\n၃။ \"ဆက်တင်များ/ချတ်များ\" တွင် ပရိုဖိုင်တစ်ခုချင်းစီကို အရန်ကူးယူပါ။\n၄။ ဤဗားရှင်းကို ပြန်ဖွင့်ပါ။\n၅။ \"ကျွန်ုပ်မှာ ပရိုဖိုင်တစ်ခု ရှိပြီးသား\"ကို အသုံးပြု၍ အရန်ကူးယူမှုများကို ပြန်လည်ထည့်သွင်းပါ။\"\n\nသင်၏ ယခင်ပရိုဖိုင်များ မပါဘဲ ဆက်လက်လုပ်ဆောင်မှာလား?";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "ကီးဘုတ် ဖြတ်လမ်းများ";
 // subtitle in the "keybindings" dialog
@@ -982,7 +975,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "ဖြတ်လမ်း ဝစ်ဂျက်";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "အရာများကို ထည့်သွင်းရန် ဒယ်လ်တာချတ်၏ \"ဝစ်ဂျက်သို့ ထည့်ပါ\" ကို အသုံးပြုပါ။";
+"shortcuts_widget_description" = "အရာများကို ထည့်သွင်းရန် VoiceMode၏ \"ဝစ်ဂျက်သို့ ထည့်ပါ\" ကို အသုံးပြုပါ။";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "ဝစ်ဂျက်မှ ဖယ်ရှားပါ";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
@@ -994,7 +987,7 @@
 "pref_background_notifications_explain" = "ဘက်ထရီ အကောင်းဆုံးဖြစ်အောင် လုပ်ဆောင်ခြင်းကို လျစ်လျူရှုရန် လိုအပ်ပြီး၊ အကြောင်းကြားချက်များ အချိန်မီ မရောက်ရှိပါက အသုံးပြုပါ";
 "pref_reliable_service" = "နောက်ခံချိတ်ဆက်မှုကို အတင်းအကြပ်လုပ်ဆောင်ပါ";
 "pref_reliable_service_explain" = "အမြဲတမ်းအသိပေးချက်ဖြစ်ပေါ်စေသည်";
-"pref_background_notifications_rationale" = "ချိတ်ဆက်မှုကို ထိန်းသိမ်းပြီး နောက်ခံတွင် မက်ဆေ့ချ်များ လက်ခံရယူရန်အတွက် နောက်တစ်ဆင့်တွင် ဘက်ထရီ အကောင်းဆုံးဖြစ်အောင် လုပ်ဆောင်မှုများကို လျစ်လျူရှုပါ။\n\nဒယ်လ်တာချတ်သည် အရင်းအမြစ်အနည်းငယ်သာ အသုံးပြုပြီး သင့်ဘက်ထရီကို မကုန်စေရန် ဂရုစိုက်ပါသည်။";
+"pref_background_notifications_rationale" = "ချိတ်ဆက်မှုကို ထိန်းသိမ်းပြီး နောက်ခံတွင် မက်ဆေ့ချ်များ လက်ခံရယူရန်အတွက် နောက်တစ်ဆင့်တွင် ဘက်ထရီ အကောင်းဆုံးဖြစ်အောင် လုပ်ဆောင်မှုများကို လျစ်လျူရှုပါ။\n\nVoiceModeသည် အရင်းအမြစ်အနည်းငယ်သာ အသုံးပြုပြီး သင့်ဘက်ထရီကို မကုန်စေရန် ဂရုစိုက်ပါသည်။";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "ဒယ်လ်တာချတ်ကို နောက်ခံတွင် ဖွင့်ထားစဉ် မက်ဆေ့ချ်များ လက်ခံရရှိရန် ဤနေရာကို နှိပ်ပါ။";
-"perm_enable_bg_already_done" = "ဒယ်လ်တာချတ်ကို နောက်ခံမှာ မက်ဆေ့ချ်တွေ လက်ခံခွင့်ပြုပြီးပါပြီ။\n\nမက်ဆေ့ချ်တွေ နောက်ခံမှာ မရောက်သေးဘူးဆိုရင် စနစ်ဆက်တင်များကိုလည်း စစ်ဆေးပါ။";
+"perm_enable_bg_reminder_title" = "VoiceModeကို နောက်ခံတွင် ဖွင့်ထားစဉ် မက်ဆေ့ချ်များ လက်ခံရရှိရန် ဤနေရာကို နှိပ်ပါ။";
+"perm_enable_bg_already_done" = "VoiceModeကို နောက်ခံမှာ မက်ဆေ့ချ်တွေ လက်ခံခွင့်ပြုပြီးပါပြီ။\n\nမက်ဆေ့ချ်တွေ နောက်ခံမှာ မရောက်သေးဘူးဆိုရင် စနစ်ဆက်တင်များကိုလည်း စစ်ဆေးပါ။";

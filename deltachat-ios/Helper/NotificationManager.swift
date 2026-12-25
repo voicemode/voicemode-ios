@@ -78,6 +78,11 @@ public class NotificationManager {
         }
     }
 
+    /// fm: the call was taken, or it is over: its notice would offer to answer it.
+    public static func removeCallNotices(_ msgId: Int, accountId: Int) {
+        Task { await removeNotifications(where: { $0.isCallNotice(msgId: msgId, accountId: accountId) }) }
+    }
+
     private static func removeNotifications(where filter: (UNNotificationContent) -> Bool) async {
         let pendingNotificationIds = await unc.pendingNotificationRequests()
             .filter { filter($0.content) }
@@ -87,6 +92,39 @@ public class NotificationManager {
             .filter { filter($0.request.content) }
             .map { $0.request.identifier }
         unc.removeDeliveredNotifications(withIdentifiers: deliveredNotificationIds)
+    }
+
+    // MARK: - fm: what is worth a banner
+
+    /// A push with nothing of ours in it: the words the relay sends to wake the extension
+    /// ("You have new messages"), and no message behind them, so a tap leads nowhere.
+    /// The extension hides them, but iOS lets it do so only with Apple's filtering right;
+    /// without that right the push shows its own words. Each notification we make for a message names
+    /// its account; `best_attempt`, the extension's copy of the push, does not, and is one.
+    public static func isBarePush(_ content: UNNotificationContent) -> Bool {
+        content.userInfo["account_id"] == nil
+    }
+
+    /// Whether a message's notification, made again, would tell the person something new.
+    /// iOS shows a banner once more for each notification added again under the same name.
+    public static func tellsMore(_ new: UNNotificationContent, than old: UNNotificationContent) -> Bool {
+        new.title != old.title || new.body != old.body
+    }
+
+    /// How a notification that comes while the app is in front is shown.
+    /// `inSight`: the message it names is on the screen. `underACall`: the call's screen covers it.
+    static func howToShow(_ content: UNNotificationContent, inSight: Bool, underACall: Bool) -> UNNotificationPresentationOptions {
+        // the app is running and makes a banner of its own for each message
+        if isBarePush(content) { return [] }
+        let isCall = content.userInfo["answer_call"] != nil
+        // the person is looking at the message itself: on a call too, once the call's screen is put away
+        if inSight && !underACall && !isCall { return [.badge] }
+        return [.badge, .banner, .list, .sound]
+    }
+
+    /// Takes the bare pushes out of the notification centre.
+    public static func removeBarePushes() {
+        Task { await removeNotifications(where: isBarePush) }
     }
 
     // MARK: - Notifications
@@ -127,16 +165,18 @@ public class NotificationManager {
     }
 
     /// If there is already a notification for this message we update it.
+    /// fm: only when it reads differently: a web app that writes a new summary with each update
+    /// (the Session View, at every step of an agent) changes its message and says nothing new here.
     public func updateNotification(forMsg msgId: Int, accountId: Int) async {
         let eventContext = dcAccounts.get(id: accountId)
         let msg = eventContext.getMessage(id: msgId)
         let chat = eventContext.getChat(chatId: msg.chatId)
         if let content = UNMutableNotificationContent(forMessage: msg, chat: chat, context: eventContext) {
             let id = content.idOrRandomUUID()
-            let isPending = await Self.unc.pendingNotificationRequests().contains(where: { $0.identifier == id })
-            let isDelivered = await Self.unc.deliveredNotifications().contains(where: { $0.request.identifier == id })
-            guard isPending || isDelivered else { return }
-            try? await Self.unc.add(UNNotificationRequest(identifier: id, content: content, trigger: isPending ? inOneSecond : nil))
+            let pending = await Self.unc.pendingNotificationRequests().first(where: { $0.identifier == id })
+            let delivered = await Self.unc.deliveredNotifications().first(where: { $0.request.identifier == id })?.request
+            guard let shown = pending ?? delivered, Self.tellsMore(content, than: shown.content) else { return }
+            try? await Self.unc.add(UNNotificationRequest(identifier: id, content: content, trigger: pending != nil ? inOneSecond : nil))
         }
     }
 

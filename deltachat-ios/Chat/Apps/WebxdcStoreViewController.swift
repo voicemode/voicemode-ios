@@ -25,7 +25,7 @@ class WebxdcStoreViewController: UIViewController {
 
         webView.navigationDelegate = self
         view.addSubview(webView)
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = UIColor(red: 13 / 255, green: 17 / 255, blue: 23 / 255, alpha: 1) // fm: ink
         setupConstraints()
     }
 

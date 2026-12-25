@@ -5,15 +5,13 @@ import LocalAuthentication
 
 extension URL {
     var isDeltaChatInvitation: Bool {
-        if let host, host == Utils.inviteDomain {
-            return true
-        } else {
-            return false
-        }
+        host == Utils.inviteDomain || FmInvite.isOurs(absoluteString) // fm: or ours
     }
 }
 struct Utils {
     public static let inviteDomain = "i.delta.chat"
+    /// fm: our own policy; Help's menu and onboarding open it
+    public static let privacyPolicyURL = "https://voicemode.dev/privacy"
 
     // MARK: - Proxy
 
@@ -52,7 +50,7 @@ struct Utils {
     }
 
     public static func getInviteLink(context: DcContext, chatId: Int) -> String? {
-        return context.getSecurejoinQr(chatId: chatId)
+        return context.getSecurejoinQr(chatId: chatId).map { FmInvite.toShared($0) }
     }
 
     public static func share(attachmentsOf messages: [DcMsg], parentViewController: UIViewController, sourceView: UIView? = nil, sourceItem: UIBarButtonItem? = nil) {
@@ -107,7 +105,7 @@ struct Utils {
         var data = Data([0xEF, 0xBB, 0xBF])
         data.append(logData)
 
-        let tempLogfileURL = FileManager.default.temporaryDirectory.appendingPathComponent("deltachat-log.txt")
+        let tempLogfileURL = FileManager.default.temporaryDirectory.appendingPathComponent("voicemode-log.txt")
         try? FileManager.default.removeItem(at: tempLogfileURL)
         try? data.write(to: tempLogfileURL)
         

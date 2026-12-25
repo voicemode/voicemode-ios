@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "OK";
 "cancel" = "Otkaži";
 "yes" = "Da";
@@ -196,7 +196,7 @@
 // permissions
 "perm_required_title" = "Potrebna je dozvola";
 "perm_continue" = "Nastavi";
-"welcome_desktop" = "Dobro došli u Delta Chat";
+"welcome_desktop" = "Dobro došli u VoiceMode";
 "global_menu_preferences_language_desktop" = "Jezik";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Datoteka";

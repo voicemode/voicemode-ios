@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "OK";
 "cancel" = "Ikkanċella";
 "clear_search" = "Battal il-kaxxa tat-tiftix";
@@ -210,7 +210,7 @@
 "webxdc_perm_ask_location" = "Tixtieq tħalli lil \"%1$@\" issib il-post fejn jinsab it-tagħmir tiegħek?";
 // The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
 "webxdc_perm_ask_sensors" = "Tixtieq tħalli lil \"%1$@\" tuża s-sensuri taċ-ċaqliq tat-tagħmir tiegħek?";
-"webxdc_perm_denied_settings" = "Delta Chat għandha xi permessi neqsin. Jekk jogħġbok agħti l-permessi meħtieġ lil Delta Chat mill-għażliet ta\' Android.";
+"webxdc_perm_denied_settings" = "VoiceMode għandha xi permessi neqsin. Jekk jogħġbok agħti l-permessi meħtieġ lil VoiceMode mill-għażliet ta\' Android.";
 "webxdc_perm_reset" = "Reġġa\' l-permessi lura";
 "home" = "Paġna ewlenija";
 "games" = "Logħob";
@@ -287,7 +287,7 @@
 "share_invite_link_hint" = "Taqsamhiex ma\' min ma tafux";
 "invite_friends" = "Stieden lil sħabek";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Ejja nitkellmu fuq Delta Chat:\n%1$@";
+"invite_friends_text" = "Ejja nitkellmu fuq VoiceMode:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Ikkopja l-għażla";
 "menu_copy_link_to_clipboard" = "Ikkopja l-ħolqa";
 "menu_copy_text_to_clipboard" = "Ikkopja l-kitba";
@@ -368,7 +368,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "Qiegħed fuq il-Paġna ewlenija";
 "donate" = "Agħti għotja";
-"donate_device_msg" = "❤️ Milli jidher qed togħġbok Delta Chat!\n\nTagħtina għotja biex niżguraw li Delta Chat tibqa\' tingħata b\'xejn għal kulħadd?\n\nGħalkemm Delta Chat hija app b\'sors miftuħ u ma titolbokx flus biex tużaha, tiswina l-flus biex nibnuha u nieħdu ħsiebha. Għinna biex inżommu Delta Chat app ħielsa u biex inkomplu ntejbuha fil-ġejjieni.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "Sikket għal siegħa";
 "mute_for_eight_hours" = "Sikket għal tmien sigħat";
 "mute_for_one_day" = "Sikket għal jum";
@@ -542,15 +541,15 @@
 "multidevice_title" = "Żid it-tieni tagħmir";
 "multidevice_same_network_hint" = "Ara li ż-żewġ tagħmir imqabbda mal-istess Wi-Fi jew netwerk";
 "multidevice_this_creates_a_qr_code" = "Dil-ħaġa toħloq kodiċi QR li tista\' tiftħu mit-tieni tagħmir biex tikkopja l-profil.\n\nAra li ma jkun hemm ħadd mhux mixtieq u lanqas xi kamera fil-qrib li jistgħu jaraw il-paġna li jmiss.";
-"multidevice_install_dc_on_other_device" = "Installa Delta Chat fuq it-tagħmir l-ieħor (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Installa VoiceMode fuq it-tagħmir l-ieħor";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Iftaħ Delta Chat, agħfas fuq \"Diġà għandi profil / Żid bħata t-tieni tagħmir\" u aqra l-kodiċi li qed nuruk hawn taħt";
+"multidevice_tap_scan_on_other_device" = "Iftaħ VoiceMode, agħfas fuq \"Diġà għandi profil / Żid bħata t-tieni tagħmir\" u aqra l-kodiċi li qed nuruk hawn taħt";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Aqra l-kodiċi QR biex tħejji t-tieni tagħmir għal %1$@";
 "multidevice_receiver_title" = "Żid bħala t-tieni tagħmir";
-"multidevice_open_settings_on_other_device" = "Iftaħ Delta Chat, żur \"Għażliet / Żid it-tieni tagħmir\" u aqra l-kodiċi li qed nuruk hawn taħt mill-ewwel tagħmir";
+"multidevice_open_settings_on_other_device" = "Iftaħ VoiceMode, żur \"Għażliet / Żid it-tieni tagħmir\" u aqra l-kodiċi li qed nuruk hawn taħt mill-ewwel tagħmir";
 "multidevice_receiver_scanning_ask" = "Tixtieq tikkopja l-profil mit-tagħmir l-ieħor għal fuq dat-tagħmir?";
-"multidevice_receiver_needs_update" = "Il-profil li tixtieq iddaħħal ġej mnn verżjoni ta\' Delta Chat li hija iġded.\n\nJekk jogħġbok ġedded il-verżjoni ta\' Delta Chat għall-iġded waħda fuq dat-tagħmir biex tkompli tħejji t-tieni tagħmir.";
+"multidevice_receiver_needs_update" = "Il-profil li tixtieq iddaħħal ġej mnn verżjoni ta\' VoiceMode li hija iġded.\n\nJekk jogħġbok ġedded il-verżjoni ta\' VoiceMode għall-iġded waħda fuq dat-tagħmir biex tkompli tħejji t-tieni tagħmir.";
 "multidevice_abort" = "Tixtieq ittemm it-tħejjija tat-tieni tagħmir?";
 "multidevice_abort_will_invalidate_copied_qr" = "Dil-ħaġa se twassal biex il-kodiċi QR li għandek fil-memorja temporanja jieqaf jaħdem.";
 "multidevice_transfer_done_devicemsg" = "ℹ️ Mexxejt il-profil fuq it-tieni tagħmir tiegħek.";
@@ -771,7 +770,7 @@
 "devicemsg_self_deleted" = "Ħassar it-taħdita \"Messaġġi merfugħa\".\n\nℹ️ Oħloq taħdita miegħek innifsek biex terġa\' tuża l-faċilità \"Messaġġi merfugħa\".";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Milli jidher id-data jew il-ħin tat-tagħmir tiegħek mhux tajbin (%1$@).\n\nSewwi l-arloġġ ⏰🔧 biex tiżgura li l-messaġġi jaslulek kif suppost.";
-"devicemsg_update_reminder" = "⚠️ Taf qed tuża verżjoni qadima ta\' Delta Chat.\n\nBilli sħabek qed jużaw verżjoni iġded, dil-ħaġa taf toħloq xi problema - u lanqas ma tista\' tuża l-faċilitajiet il-ġodda 😳\nGħall-verżjoni l-ġdida żur https://get.delta.chat jew il-ħanut tal-apps tiegħek.";
+"devicemsg_update_reminder" = "⚠️ Taf qed tuża verżjoni qadima ta\' VoiceMode.\n\nBilli sħabek qed jużaw verżjoni iġded, dil-ħaġa taf toħloq xi problema - u lanqas ma tista\' tuża l-faċilitajiet il-ġodda 😳\nGħall-verżjoni l-ġdida żur https://voicemode.dev jew il-ħanut tal-apps tiegħek.";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Iftaħ biex tkompli";
 // qr code stuff
@@ -834,7 +833,7 @@
 "n_messages_in_m_chats" = "Messaġġi: %1$d, taħditiet: %2$d";
 // location streaming
 "location_streaming_notification_text" = "Qed taqsam il-post fejn jinsab it-tagħmir";
-"location_rationale" = "Ħalli lil Delta Chat tuża t-tagħrif tal-post fejn jinsab it-tagħmir biex taqsam il-post fejn jinsab it-tagħmir mal-membri tat-taħdita.\n\nBiex il-faċilità tal-qsim tal-post fejn jinsab it-tagħmir taħdem kif suppost, it-tagħrif tal-post fejn jinsab it-tagħmir jintuża wkoll anki meta l-app tkun magħluqa jew ma tkunx qed tintuża.";
+"location_rationale" = "Ħalli lil VoiceMode tuża t-tagħrif tal-post fejn jinsab it-tagħmir biex taqsam il-post fejn jinsab it-tagħmir mal-membri tat-taħdita.\n\nBiex il-faċilità tal-qsim tal-post fejn jinsab it-tagħmir taħdem kif suppost, it-tagħrif tal-post fejn jinsab it-tagħmir jintuża wkoll anki meta l-app tkun magħluqa jew ma tkunx qed tintuża.";
 // permissions
 "perm_required_title" = "Teħtieġ permess";
 "perm_continue" = "Kompli";
@@ -843,8 +842,8 @@
 "perm_explain_access_to_mic_denied" = "Iftaħ l-għażliet tal-app, agħżel \"Permessi u Sigurtà\" u ixgħel \"Mikrofonu\" biex tkun tista\' tibgħat il-messaġġi bil-ħoss.";
 "perm_explain_access_to_storage_denied" = "Iftaħ l-għażliet tal-app, agħżel \"Permessi\" u ixgħel \"Ħażna\" biex tkun tista\' tibgħat u tikseb il-fajls.";
 "perm_explain_access_to_location_denied" = "Iftaħ l-għażliet tal-app, agħżel \"Permessi\" u ixgħel \"Post fejn tinsab\" biex tkun tista\' tehmeż il-post fejn tinsab.";
-"perm_explain_access_to_notifications_denied" = "Iftaħ \"Għażliet tas-sistema / Apps / Delta Chat\" u ixgħel \"Notifikazzjonijiet\" biex tkun tista\' tikseb in-notifikazzjonijiet.";
-"perm_explain_local_network_denied" = "Biex taqbad mat-tagħmir fuq in-netwerk tiegħek, Delta Chat teħtieġ il-permess \"Tagħmir fil-qrib\". Tista\' tagħtih minn Apps / Delta Chat / Permessi.";
+"perm_explain_access_to_notifications_denied" = "Iftaħ \"Għażliet tas-sistema / Apps / VoiceMode\" u ixgħel \"Notifikazzjonijiet\" biex tkun tista\' tikseb in-notifikazzjonijiet.";
+"perm_explain_local_network_denied" = "Biex taqbad mat-tagħmir fuq in-netwerk tiegħek, VoiceMode teħtieġ il-permess \"Tagħmir fil-qrib\". Tista\' tagħtih minn Apps / VoiceMode / Permessi.";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "Pinġi fejn tixtieq li żżelleġ";
 "ImageEditorHud_add_text" = "Żid il-kitba";
@@ -854,7 +853,7 @@
 "ImageEditorHud_crop" = "Qasqas";
 "ImageEditorHud_flip" = "Aqleb ta\' taħt fuq";
 "ImageEditorHud_rotate" = "Dawwar";
-"welcome_desktop" = "Merħba f\'Delta Chat";
+"welcome_desktop" = "Merħba f\'VoiceMode";
 "global_menu_preferences_language_desktop" = "Ilsien";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Fajl";
@@ -870,11 +869,10 @@
 "global_menu_view_developer_desktop" = "Żviluppatur";
 "global_menu_view_developer_tools_desktop" = "Għodda tal-iżviluppaturi";
 "global_menu_help_desktop" = "Għajnuna";
-"delta_chat_homepage" = "Paġna ewlenija ta\' Delta Chat";
 "contribute" = "Agħti sehmek";
 "global_menu_help_report_desktop" = "Għarrafna bi problema";
-"global_menu_help_about_desktop" = "Dwar Delta Chat";
-"global_menu_file_open_desktop" = "Iftaħ Delta Chat";
+"global_menu_help_about_desktop" = "Dwar VoiceMode";
+"global_menu_file_open_desktop" = "Iftaħ VoiceMode";
 "global_menu_minimize_to_tray" = "Ċekken";
 // Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
 "move_to_background" = "Mexxi dil-ħaġa lura";
@@ -898,9 +896,9 @@
 "last_updated" = "L-iġded bidla";
 "menu.view.developer.open.log.folder" = "Iftaħ il-fowlder tar-reġistri";
 "menu.view.developer.open.current.log.file" = "Iftaħ il-fajl tar-reġistri";
-"explain_desktop_minimized_disabled_tray_pref" = "Ma tistax tneħħi l-ikona ta\' qiegħ l-iskrin għax ftaħt Delta Chat bl-għażla --minimized.";
+"explain_desktop_minimized_disabled_tray_pref" = "Ma tistax tneħħi l-ikona ta\' qiegħ l-iskrin għax ftaħt VoiceMode bl-għażla --minimized.";
 "show_window" = "Uri t-tieqa";
-"data_found_other_installation_message" = "Ma tistax tuża l-profili tiegħek minn installazzjoni ta\' Delta Chat oħra - kull installazzjoni taħżen id-dejta tagħha fi mkien differenti.\n\nBiex ma titlifx il-profili li għandek bħalissa:\n1. Agħlaq l-app issa\n2. Iftaħ id-Delta Chat l-oħra - tista\' tinstallaha minn hawn %1$@ jekk teħtieġ\n3. Aħżen kopja ta\' kull profil minn \"Għażliet/Taħditiet\"\n4. Erġa\' iftaħ dil-verżjoni\n5. Ikseb il-kopji maħżuna minn \"Diġà għandi profil\"\n\nTixtieq tkompli mingħajr il-profili li kellek qabel?";
+"data_found_other_installation_message" = "Ma tistax tuża l-profili tiegħek minn installazzjoni ta\' VoiceMode oħra - kull installazzjoni taħżen id-dejta tagħha fi mkien differenti.\n\nBiex ma titlifx il-profili li għandek bħalissa:\n1. Agħlaq l-app issa\n2. Iftaħ id-VoiceMode l-oħra - tista\' tinstallaha minn hawn %1$@ jekk teħtieġ\n3. Aħżen kopja ta\' kull profil minn \"Għażliet/Taħditiet\"\n4. Erġa\' iftaħ dil-verżjoni\n5. Ikseb il-kopji maħżuna minn \"Diġà għandi profil\"\n\nTixtieq tkompli mingħajr il-profili li kellek qabel?";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Mossi qosra";
 // subtitle in the "keybindings" dialog
@@ -947,7 +945,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "Taqsiriet";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "Biex iżżid il-ħwejjeġ, uża \"Żid mal-wiġit\" ta\' Delta Chat";
+"shortcuts_widget_description" = "Biex iżżid il-ħwejjeġ, uża \"Żid mal-wiġit\" ta\' VoiceMode";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "Neħħi mill-wiġit";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
@@ -959,19 +957,18 @@
 "pref_background_notifications_explain" = "Teħtieġek taqbeż it-titjib tal-batterija, użaha jekk in-notifikazzjonijiet ikunu qed jiddewmu";
 "pref_reliable_service" = "Ġiegħel il-konnessjoni tinżamm meta ma tkunx qed tuża l-app";
 "pref_reliable_service_explain" = "Toħloq notifikazzjoni dejjiema";
-"pref_background_notifications_rationale" = "Biex iżżomm il-konnessjoni mqabbda u tkompli tikseb il-messaġġi meta ma tkunx qed tuża l-app, fil-pass li jmiss agħżel li taqbeż it-titjib tal-batterija.\n\nDelta Chat ma tantx tuża riżorsi u tipprova ma twaqqagħlekx il-batterija.";
+"pref_background_notifications_rationale" = "Biex iżżomm il-konnessjoni mqabbda u tkompli tikseb il-messaġġi meta ma tkunx qed tuża l-app, fil-pass li jmiss agħżel li taqbeż it-titjib tal-batterija.\n\nVoiceMode ma tantx tuża riżorsi u tipprova ma twaqqagħlekx il-batterija.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Agħfas hawn biex tħalli l-messaġġi jidħlu anki meta ma jkollokx Delta Chat miftuħa.";
-"perm_enable_bg_already_done" = "Diġà ħallejt lil Delta Chat tikseb il-messaġġi meta ma tkunx miftuħa.\n\nIċċekkja l-għażliet tas-sistema jekk il-messaġġi jibqgħu ma jidħlux meta ma tkunx qed tuża l-app.";
+"perm_enable_bg_reminder_title" = "Agħfas hawn biex tħalli l-messaġġi jidħlu anki meta ma jkollokx VoiceMode miftuħa.";
+"perm_enable_bg_already_done" = "Diġà ħallejt lil VoiceMode tikseb il-messaġġi meta ma tkunx miftuħa.\n\nIċċekkja l-għażliet tas-sistema jekk il-messaġġi jibqgħu ma jidħlux meta ma tkunx qed tuża l-app.";
 // device messages for updates
 "update_2_6" = "Għadna ftit aħbarijiet!\n\n🌐 Il-messaġġi jitwasslu aħjar: Jekk tuża iktar minn messaġġier wieħed, jekk messaġġier minnhom ma jkunx qed jaħdem, il-messaġġi jitwasslu mill-ieħor\n\n📞 Is-sejħiet issa faċilità uffiċjali; m\'għadhomx esperiment\n\n📢 L-istazzjonijiet issa jagħtuk reazzjonijiet interattivi\n\n✍️ Żid deskrizzjoni tat-taħdita biex kulħadd ikun jaf is-suġġett tat-taħdita\n\n👌 L-istampi li tibgħat se jkunu iktar ċari\n\n🔵 Tista\' timmarka t-taħditiet bħala mhux moqrija biex ma tinsihomx";
 "update_2_6_android_additions" = "🐇 Ħaffef il-messaġġi u semmagħhom awtomatikament\n\nFl-aħħar: L-app għandha għażżiel tal-istickers bażiku!";
 "update_2_6_desktop_additions" = "🐇 Ħaffef il-messaġġi bil-leħen u semmagħhom awtomatikament\n\n⏯️ Daqqej tal-ħoss ġdid\n\n✅ Agħżel iktar minn messaġġ wieħed li tixtieq tħassar jew tgħaddi lil ħaddieħor\n\nU fl-aħħar: Għandna għażżiel tal-istickers bażiku!";
 "update_2_6_ios_additions" = "🎤 Semma\' l-messaġġi bil-leħen fl-isfond";
-"update_2_6_end" = "Jekk tista\' tgħinna, jekk jogħġbok agħtina għotja ċkejkna biex tgħinna nibqgħu indipenenti u biex inkunu nistgħu nkomplu ntejbu dil-app ❤️ https://delta.chat/donate";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 Tista\' tniżżel il-verżjoni l-ġdida, %1$@. Agħfas fuq il-messaġġ biex tniżżel il-verżjoni l-ġdida u tibda tuża l-faċilitajiet il-ġodda";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"
 "update_downloading" = "Qed tniżżel %1$@ …";
 "update_now" = "Ġeddidha issa";
-"update_install_permission_explain" = "L-ewwel ħalli lil Delta Chat tinstalla l-apps mill-għażliet tas-sistema biex tinstalla l-verżjoni l-ġdida.";
+"update_install_permission_explain" = "L-ewwel ħalli lil VoiceMode tinstalla l-apps mill-għażliet tas-sistema biex tinstalla l-verżjoni l-ġdida.";

@@ -115,10 +115,21 @@ internal final class SettingsViewController: UITableViewController {
         return cell
     }()
 
+    /// fm: the credit under the app's version. The app's version is its own; `delta` is Delta Chat's, which the core carries.
+    static func fmCredit(delta: String?) -> String {
+        let built = delta.map { "Delta Chat " + $0 } ?? "Delta Chat"
+        return "Built on \(built) by merlinux GmbH and the Delta Chat contributors, under the Mozilla Public License 2.0."
+    }
+
     private lazy var sections: [SectionConfigs] = {
-        var appNameAndVersion = "Delta Chat"
+        var appNameAndVersion = "VoiceMode" // fm
+        // fm: credit and licence, as MPL 2.0 asks; Help's menu carries the links
+        let fmCredit = SettingsViewController.fmCredit(delta: dcContext.getConfig("sys.version"))
         if let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
             appNameAndVersion += " v" + appVersion
+        }
+        if let stamp = Bundle.main.infoDictionary?["FMBuildStamp"] as? String, !stamp.isEmpty {
+            appNameAndVersion += " (" + stamp + ")" // fm: which dev build; a store build has none
         }
         let profileSection = SectionConfigs(
             headerTitle: String.localized(dcContext.isTeamProfile ? "team_profile" : "pref_profile_info_headline"),
@@ -128,7 +139,7 @@ internal final class SettingsViewController: UITableViewController {
             cells: [self.chatsAndMediaCell, self.notificationCell, self.selectBackgroundCell, self.addAnotherDeviceCell, self.connectivityCell, self.advancedCell]
         )
         let helpSection = SectionConfigs(
-            footerTitle: appNameAndVersion,
+            footerTitle: appNameAndVersion + "\n\n" + fmCredit,
             cells: [inviteFriendsCell, helpCell]
         )
 

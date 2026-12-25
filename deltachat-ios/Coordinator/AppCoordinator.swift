@@ -30,12 +30,42 @@ class AppCoordinator: NSObject {
         initializeRootController()
     }
 
-    func isShowingChat(chatId: Int) -> Bool {
-        if let chatViewController = navigationController.viewControllers.last as? ChatViewController,
-           chatViewController.chatId == chatId {
-            return true
+    /// fm: this chat's screen, when it is the one on top.
+    private func tabsOnTop(chatId: Int) -> ContactTabsViewController? {
+        guard let tabs = navigationController.viewControllers.last as? ContactTabsViewController, tabs.chatId == chatId else { return nil }
+        return tabs
+    }
+
+    /// Whether this message is before the person's eyes: its chat's screen is on top, and the tab in front shows it.
+    /// A message that comes while the person looks at the chat's guide still gets its banner and its sound.
+    /// Each profile counts its chats from the same numbers, so the profile must be the one in front.
+    func isShowing(_ messageId: Int?, chatId: Int, accountId: Int) -> Bool {
+        dcAccounts.getSelected().id == accountId && tabsOnTop(chatId: chatId)?.shows(messageId: messageId) == true
+    }
+
+    /// fm: brings this chat's messages to the front when its screen is on top already.
+    /// False when it is not on top: then nothing was done.
+    @discardableResult
+    func bringChatToFront(chatId: Int) -> Bool {
+        guard let tabs = tabsOnTop(chatId: chatId) else { return false }
+        tabs.select(.chat)
+        return true
+    }
+
+    /// fm: a tapped notification: its message, wherever it lives. An app with a tab of its own (the guide, the
+    /// newest Session View) comes up in that tab; any other message is scrolled to in the Chat tab.
+    /// A contact that is open already stays as it is, with no second screen.
+    func showMessage(_ msgId: Int?, chatId: Int) {
+        // its own tab first, not by way of Chat: Chat in front, for a moment only, marks its messages read
+        if let msgId, tabsOnTop(chatId: chatId)?.showInTab(messageId: msgId) == true { return }
+        if !bringChatToFront(chatId: chatId) {
+            showChat(chatId: chatId, msgId: msgId, animated: false, clearViewControllerStack: true)
+        } else if let msgId {
+            tabsOnTop(chatId: chatId)?.chat.scrollToMessage(msgId: msgId)
         }
-        return false
+        if let msgId {
+            tabsOnTop(chatId: chatId)?.showInTab(messageId: msgId)
+        }
     }
 
     func showChat(chatId: Int, msgId: Int? = nil, openHighlightedMsg: Bool = false, animated: Bool = true, clearViewControllerStack: Bool = false) {
@@ -44,7 +74,12 @@ class AppCoordinator: NSObject {
             chatListViewController.setLongTapEditing(false)
             if let msgId, openHighlightedMsg {
                 let dcContext = dcAccounts.getSelected()
-                let chatViewController = ChatViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: msgId)
+                let chatViewController = ContactTabsViewController(dcContext: dcContext, chatId: chatId, highlightedMsg: msgId)
+                if chatViewController.showInTab(messageId: msgId) {
+                    // fm: the app is one of the contact's tabs: it opens there, with no second screen
+                    rootController.setViewControllers([chatListViewController, chatViewController], animated: animated)
+                    return
+                }
                 let (webxdcVC, pushAnimation) = WebxdcViewController.for(dcContext: dcContext, messageId: msgId)
                 let controllers: [UIViewController] = [chatListViewController, chatViewController, webxdcVC]
                 rootController.setViewControllers(controllers, withAnimation: pushAnimation)
@@ -59,11 +94,14 @@ class AppCoordinator: NSObject {
 
     @discardableResult
     func handleDeepLinkURL(_ url: URL) -> Bool {
-        if url.absoluteString.starts(with: "chat.delta.deeplink://webxdc?") {
+        if FmInvite.isOurs(url.absoluteString) { // fm: the invite page's button
+            handleQRCode(url.absoluteString)
+            return true
+        } else if url.absoluteString.starts(with: "dev.voicemode.app.deeplink://webxdc?") {
             return handleWebxdcDeeplink(url: url)
-        } else if url.absoluteString.starts(with: "chat.delta.deeplink://chat?") {
+        } else if url.absoluteString.starts(with: "dev.voicemode.app.deeplink://chat?") {
             return handleOpenChatDeeplink(url: url)
-        } else if url.absoluteString.starts(with: "chat.delta.deeplink://share?") {
+        } else if url.absoluteString.starts(with: "dev.voicemode.app.deeplink://share?") {
             return handleShareDeeplink(url: url)
         } else {
             return false
@@ -81,7 +119,7 @@ class AppCoordinator: NSObject {
         let chatId = parameters["chatId"].map(Int32.init)?.map(Int.init) ?? -1
         let messageId = parameters["msgId"].map(Int32.init)?.map(Int.init) ?? -1
 
-        if !"\(url)".starts(with: "chat.delta.deeplink://webxdc?") ||
+        if !"\(url)".starts(with: "dev.voicemode.app.deeplink://webxdc?") ||
            messageId == -1 ||
            chatId == -1 ||
            accountId == -1 {
@@ -100,6 +138,11 @@ class AppCoordinator: NSObject {
                let webxdcController = topViewController as? WebxdcViewController,
                webxdcController.messageId == messageId {
                 // do nothing, the app shows the correct view
+                return true
+            }
+            // fm: or it is a tab of the contact on top: it comes to the front there, the page as it was left.
+            // A new screen for the contact would load the app again and lose the place in it.
+            if tabsOnTop(chatId: chatId)?.showInTab(messageId: messageId) == true {
                 return true
             }
         }
@@ -130,10 +173,8 @@ class AppCoordinator: NSObject {
             appDelegate.reloadDcContext()
         } else {
             // check if chat is already opened
-            if let topViewController = navigationController.topViewController,
-               let chatViewController = topViewController as? ChatViewController,
-               chatViewController.chatId == chatId {
-                // do nothing, the app shows the correct view
+            if bringChatToFront(chatId: chatId) {
+                // the app shows the correct view; fm: its Chat tab is in front now
                 return true
             }
         }

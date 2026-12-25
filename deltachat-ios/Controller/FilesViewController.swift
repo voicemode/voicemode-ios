@@ -12,6 +12,8 @@ class FilesViewController: UIViewController {
     private var fileMessageIds: [Int] = []
     private let dcContext: DcContext
     private let chatId: Int
+    /// fm: in a contact's Artifacts tab the list stands on the chat's own picture: list and rows are clear.
+    var clearGround = false
 
     private lazy var tableView: UITableView = {
         let table = UITableView(frame: .zero, style: .plain)
@@ -82,6 +84,10 @@ class FilesViewController: UIViewController {
         tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor).isActive = true
 
         emptyStateView.addCenteredTo(parentView: view)
+        if clearGround { // fm
+            view.backgroundColor = .clear
+            tableView.backgroundColor = .clear
+        }
     }
 
     // MARK: - Notifications
@@ -152,6 +158,8 @@ class FilesViewController: UIViewController {
     }
 
     func showWebxdcViewFor(message: DcMsg) {
+        // fm: from a contact's Artifacts tab, an app that lives in a tab opens there, never twice
+        if contactTabs?.showInTab(messageId: message.id) == true { return }
         let (webxdcViewController, animation) = WebxdcViewController.for(dcContext: dcContext, messageId: message.id)
         navigationController?.pushViewController(webxdcViewController, withAnimation: animation)
     }
@@ -170,6 +178,9 @@ extension FilesViewController: UITableViewDelegate, UITableViewDataSource {
         }
         let msg = dcContext.getMessage(id: fileMessageIds[indexPath.row])
         cell.update(msg: msg, dcContext: dcContext)
+        if clearGround { // fm
+            cell.backgroundColor = .clear
+        }
         return cell
     }
 

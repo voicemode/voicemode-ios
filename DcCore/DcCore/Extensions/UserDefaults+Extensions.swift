@@ -11,7 +11,7 @@ public extension UserDefaults {
     static var defaultAppPickerUrlString = "https://webxdc.org/apps/"
 
     static var shared: UserDefaults? {
-        return UserDefaults(suiteName: "group.chat.delta.ios")
+        return UserDefaults(suiteName: "group.dev.voicemode.app")
     }
 
     static var mainIoRunning: Bool {

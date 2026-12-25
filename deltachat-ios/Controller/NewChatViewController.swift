@@ -299,7 +299,7 @@ class NewChatViewController: UITableViewController {
         if shouldHandlePastedURL,
            let url = URL(string: searchText),
            url.scheme?.lowercased() == "https",
-           url.host == Utils.inviteDomain {
+           url.isDeltaChatInvitation {
             let appDelegate = UIApplication.shared.delegate as? AppDelegate
             appDelegate?.appCoordinator.handleQRCode(searchText)
             shouldHandlePastedURL = false

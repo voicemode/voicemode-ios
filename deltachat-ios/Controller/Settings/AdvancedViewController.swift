@@ -22,7 +22,7 @@ internal final class AdvancedViewController: UITableViewController {
     private var dcContext: DcContext
     internal let dcAccounts: DcAccounts
 
-    private let externalPathDescr = "File Sharing/Delta Chat"
+    private let externalPathDescr = "File Sharing/VoiceMode"
 
     // MARK: - cells
     private lazy var transportSettingsCell: UITableViewCell = {
@@ -109,7 +109,7 @@ internal final class AdvancedViewController: UITableViewController {
         let experimentalSection = SectionConfigs(
             headerTitle: String.localized("pref_experimental_features"),
             footerTitle: String.localized("pref_experimental_features_explain"),
-            cells: [locationStreamingCell, appPickerCell])
+            cells: [locationStreamingCell]) // fm: the catalogue of apps is not offered, so no row for its address
 
         return [viewLogSection, serverSection, experimentalSection]
     }()

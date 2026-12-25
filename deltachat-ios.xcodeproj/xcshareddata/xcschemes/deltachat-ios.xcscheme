@@ -25,7 +25,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "7A9FB13F1FB061E2001FEA36"
-               BuildableName = "deltachat-ios.app"
+               BuildableName = "VoiceMode.app"
                BlueprintName = "deltachat-ios"
                ReferencedContainer = "container:deltachat-ios.xcodeproj">
             </BuildableReference>
@@ -41,7 +41,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7A9FB13F1FB061E2001FEA36"
-            BuildableName = "deltachat-ios.app"
+            BuildableName = "VoiceMode.app"
             BlueprintName = "deltachat-ios"
             ReferencedContainer = "container:deltachat-ios.xcodeproj">
          </BuildableReference>
@@ -100,7 +100,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7A9FB13F1FB061E2001FEA36"
-            BuildableName = "deltachat-ios.app"
+            BuildableName = "VoiceMode.app"
             BlueprintName = "deltachat-ios"
             ReferencedContainer = "container:deltachat-ios.xcodeproj">
          </BuildableReference>
@@ -129,7 +129,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7A9FB13F1FB061E2001FEA36"
-            BuildableName = "deltachat-ios.app"
+            BuildableName = "VoiceMode.app"
             BlueprintName = "deltachat-ios"
             ReferencedContainer = "container:deltachat-ios.xcodeproj">
          </BuildableReference>

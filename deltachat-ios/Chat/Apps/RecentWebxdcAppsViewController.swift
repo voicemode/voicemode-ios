@@ -30,7 +30,7 @@ class RecentWebxdcAppsViewController: UIViewController {
 
         collectionView.dataSource = self
         collectionView.delegate = self
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = DcColors.defaultBackgroundColor
         view.addSubview(collectionView)
 
         setupConstraints()

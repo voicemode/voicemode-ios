@@ -4,7 +4,7 @@ import WebRTC
 class PiPFrameProcessor: NSObject, RTCVideoRenderer {
     private weak var displayLayer: AVSampleBufferDisplayLayer?
     private let maxFrameRate: Int32 = 25
-    private let processingQueue = DispatchQueue(label: "chat.delta.rtc.frame_processing", qos: .userInteractive)
+    private let processingQueue = DispatchQueue(label: "dev.voicemode.app.rtc.frame_processing", qos: .userInteractive)
     private var nextFrame: RTCVideoFrame?
     private var isProcessing = false
     private var rotation: RTCVideoRotation = ._0

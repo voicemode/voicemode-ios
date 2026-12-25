@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "دلتاچت";
+"app_name" = "VoiceMode";
 "ok" = "تأیید";
 "cancel" = "لغو";
 "clear_search" = "پاک کردن جست‌وجو";
@@ -233,7 +233,7 @@
 "share_invite_link_explain" = "هرکس با استفاده از این پیوند می‌تواند نمایهٔ شما را ببییند و یک گپ را با شما شروع کند. این را تنها به کسانی که اعتماد دارید بدهید.";
 "invite_friends" = "دعوت دوستان";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "تماس گرفتن با من در دلتاچت:\n %1$@";
+"invite_friends_text" = "تماس گرفتن با من در VoiceMode:\n %1$@";
 "menu_copy_selection_to_clipboard" = "رونوشت برداری از انتخاب شده";
 "menu_copy_link_to_clipboard" = "رونوشت برداری از لینک";
 "menu_copy_text_to_clipboard" = "رونوشت گرفتن از متن";
@@ -285,8 +285,8 @@
 "title_share_location" = "اشتراک موقعیت مکانی با همه اعضای گروه";
 "device_talk" = "پیام‌های دستگاه";
 "device_talk_subtitle" = "پیام‌های داخلی";
-"device_talk_explain" = "پیام‌ها در این گپ به صورت داخلی و توسط نرم‌افزار دلتاچت تولید شده‌اند. سازنده‌ها از این محل برای اعلان به روز‌رسانی‌ها و مشکلات پیش آمده حین کار استفاده می‌کنند. ";
-"device_talk_welcome_message2" = "مکالمه برقرار کنید!\n\n روی «کد کیوآر» در صفحهٔ اصلی هر دو دستگاه بزنید. روی یکی از دستگاه‌ها «اسکن کد کیوآر» را انتخاب کنید و با آن روی دستگاه دیگر بگیرید\n\nاگر در یک مکان نیستید، از طریق تماس تصویری اسکن کنید یا این‌که یک پیوند دعوت از «اسکن کد کیوآر» به اشتراک بگذارید.\n\n.سپس از تجربه کردن پیام‌رسان بر روی بزرگ‌ترین شبکهٔ نامتمرکزی که تا به حال وجود داشته یعنی رایانامه لذت ببرید. در مقایسه با دیگر پیام‌رسان‌های محبوب، دلتاچت هیچ کنترل مرکزی‌ای ندارد. شما، دوست‌هایتان، همکارهایتان یا خانواده‌هایتان را ردیابی نمی‌کند یا این‌که داده‌هایتان را به سازمان‌های بزرگ نمی‌فروشد.";
+"device_talk_explain" = "پیام‌ها در این گپ به صورت داخلی و توسط نرم‌افزار VoiceMode تولید شده‌اند. سازنده‌ها از این محل برای اعلان به روز‌رسانی‌ها و مشکلات پیش آمده حین کار استفاده می‌کنند. ";
+"device_talk_welcome_message2" = "مکالمه برقرار کنید!\n\n روی «کد کیوآر» در صفحهٔ اصلی هر دو دستگاه بزنید. روی یکی از دستگاه‌ها «اسکن کد کیوآر» را انتخاب کنید و با آن روی دستگاه دیگر بگیرید\n\nاگر در یک مکان نیستید، از طریق تماس تصویری اسکن کنید یا این‌که یک پیوند دعوت از «اسکن کد کیوآر» به اشتراک بگذارید.\n\n.سپس از تجربه کردن پیام‌رسان بر روی بزرگ‌ترین شبکهٔ نامتمرکزی که تا به حال وجود داشته یعنی رایانامه لذت ببرید. در مقایسه با دیگر پیام‌رسان‌های محبوب، VoiceMode هیچ کنترل مرکزی‌ای ندارد. شما، دوست‌هایتان، همکارهایتان یا خانواده‌هایتان را ردیابی نمی‌کند یا این‌که داده‌هایتان را به سازمان‌های بزرگ نمی‌فروشد.";
 "edit_contact" = "ویرایش مخاطب";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
 "pin_chat" = "سنجاق کردن گپ";
@@ -302,7 +302,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "افزودن به صفحه خانه";
 "donate" = "حمایت مالی";
-"donate_device_msg" = "❤️ بنظر می‌آید شما در حال لذت بردن از دلتاچت هستید!\n\nلطفا هدیه دهید تا مطمئن باشیم دلتاچت برای همه آزاد باقی می‌ماند.\n\nبا وجودی که دلتاچت برای استفاده رایگان است و یک نرم‌افزار آزاد نیز هست، توسعهٔ آن هزینه دارد. به ما کمک کنید تا دلتاچت را مستقل نگه‌داریم و در آینده حتی آن‌را خفن‌تر کنیم. هدایا از طریق رمزارز نیز پذیرفته می‌شوند.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "ساکت کردن به مدت۱ ساعت";
 "mute_for_eight_hours" = "بی‌صدا کردن به مدت ۸ ساعت";
 "mute_for_one_day" = "ساکت کردن به مدت ۱ روز";
@@ -357,10 +356,10 @@
 "chat_camera_unavailable" = "دوربین در دسترس نیست";
 "chat_unable_to_record_audio" = "ضبط صدا ممکن نیست. ";
 // The placeholder will be replaced by the name of the recipient in a one-to-one chat.
-"chat_new_one_to_one_hint" = "ارسال پیام. مشکلی نیست اگر %1$@ از دلتاچت استفاده نمی‌کند.";
+"chat_new_one_to_one_hint" = "ارسال پیام. مشکلی نیست اگر %1$@ از VoiceMode استفاده نمی‌کند.";
 // consider keeping the term "channel" as in WhatsApp or Telegram
 "chat_new_channel_hint" = "کانال‌ها یک ابزار یک به چند برای اعلام عمومی پیام‌هایتان هستند.";
-"chat_new_group_hint" = "نوشتن اولین پیام به دیگران امکان می‌دهد در این گروه پاسخ دهند. \n\n• مشکلی نیست اگر همه اعضا از دلتاچت استفاده نکنند\n\n• دریافت اولین پیام ممکن است به زمان بیشتری نیاز داشته باشد. ";
+"chat_new_group_hint" = "نوشتن اولین پیام به دیگران امکان می‌دهد در این گروه پاسخ دهند. \n\n• مشکلی نیست اگر همه اعضا از VoiceMode استفاده نکنند\n\n• دریافت اولین پیام ممکن است به زمان بیشتری نیاز داشته باشد. ";
 "chat_record_slide_to_cancel" = "برای لغو بکشید.";
 "chat_record_explain" = "برای ضبط پیام صوتی فشار داده و نگهدارید، برای ارسال رها کنید. ";
 "chat_no_chats_yet_title" = "گفتگویی وجود ندارد.\nبرای شروع گفتگو جدید دکمه «+» را فشار دهید.";
@@ -441,15 +440,15 @@
 "multidevice_title" = "افزودن دستگاه دوم";
 "multidevice_same_network_hint" = "مطمئن شوید هر دو دستگاه در یک وای‌فای یا شبکه هستند";
 "multidevice_this_creates_a_qr_code" = "این یک کد کیوآر ایجاد می‌کند که دستگاه دوم می‌تواند برای کپی حساب اسکن کند.";
-"multidevice_install_dc_on_other_device" = "دلتاچت را روی دستگاه دیگر خود نصب کنید (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "VoiceMode را روی دستگاه دیگر خود نصب کنید";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "دلتاچت را باز کنید، روی «افزودن به عنوان دستگاه دوم» بزنید و کد نشان داده شده در اینجا را اسکن کنید";
+"multidevice_tap_scan_on_other_device" = "VoiceMode را باز کنید، روی «افزودن به عنوان دستگاه دوم» بزنید و کد نشان داده شده در اینجا را اسکن کنید";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "برای راه اندازی دستگاه دوم برای %1$@ اسکن کنید";
 "multidevice_receiver_title" = "افزودن به عنوان دستگاه دوم";
 "multidevice_open_settings_on_other_device" = "در دستگاه اول، به \"تنظیم‌ها / افزودن دستگاه دوم\" بروید و کد نشان داده شده در آنجا را اسکن کنید";
 "multidevice_receiver_scanning_ask" = "از حساب دستگاه دیگر رونوشتی برای این دستگاه گرفته شود؟";
-"multidevice_receiver_needs_update" = "نمایه‌ای که می‌خواهید وارد کنید از یک نسخهٔ جدید‌تر دلتاچت است.\n\n برای پیکره‌بندی یک دستگاه دوم، لطفا این دستگاه را به جدیدترین نسخهٔ دلتاچت بروزرسانی کنید.";
+"multidevice_receiver_needs_update" = "نمایه‌ای که می‌خواهید وارد کنید از یک نسخهٔ جدید‌تر VoiceMode است.\n\n برای پیکره‌بندی یک دستگاه دوم، لطفا این دستگاه را به جدیدترین نسخهٔ VoiceMode بروزرسانی کنید.";
 "multidevice_abort" = "راه اندازی دستگاه دوم لغو شود؟";
 "multidevice_abort_will_invalidate_copied_qr" = "این کار رمزینهٔ پاس رونوشت شده در تخته‌گیره را باطل می کند.";
 "multidevice_transfer_done_devicemsg" = "ℹ️ حساب به دستگاه دوم شما منتقل شد.";
@@ -659,14 +658,9 @@
 "profile_image_delete" = "حذف تصویر نمایه";
 "pref_show_tray_icon" = "نمایش نمادک در زیر صفحه";
 "pref_edit_profile" = "ویرایش نمایه";
-"send_stats_to_devs" = "ارسال آمار برای توسعه‌دهندگان دلتاچت";
-"stats_device_message" = "آیا می‌خواهید با فرستادن آمار استفادهٔ هفتگی به بهبود دلتاچت کمک کنید؟ 👈این‌جا را بزنید...👉";
-"stats_confirmation_dialog" = "می‌خواهید با فرستادن گزارش‌های ناشناس استفادهٔ هفتگی به بهبود دلتاچت کمک کنید؟";
-"stats_thanks" = "ممنون! هر زمان که خواستید می‌توانید فرستادن آمار‌ها را در «تنظیم‌ها - پیشرفته» غیرفعال کنید\n\n علاوه بر این، تمایل دارید ۵ دقیقه در یک تحقیق علمی راجع به امنیت دلتاچت شرکت کنید؟";
 "stats_disable_dialog" = "ارسال آمار‌ها قبلا فعال شدن است.\n\n می‌خواهید آن را غیر فعال کنید؟";
 "disable" = "غیرفعال کردن";
 "stats_keep_sending" = "ادامه‌دادن به ارسال";
-"stats_msg_body" = "این پیوست شامل آمار استفادهٔ ناشناس است که به ما کمک می‌کند دلتاچت را بهبود دهیم. برای اطلاعات بیش‌تر https://delta.chat/help#statssending را ببینید. متشکریم!";
 // Emoji picker and categories
 "emoji_search_results" = "نتایج جستجو";
 "emoji_not_found" = "شکلکی پیدا نشد";
@@ -780,7 +774,7 @@
 "devicemsg_self_deleted" = "شما گپ «پیام‌های ذخیره شده» را پاک کردید.\n\nℹ️ برای استفادهٔ دوباره از «پیام‌های ذخیره شده» کافی است یک گپ جدید با خودتان درست کنید. ";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "هشدار⚠️ به نظر می‌رسد زمان و تاریخ دستگاه شما دقیق نیست(%1$@). ساعت دستگاه خود را تنظیم کنید ⏰🔧 تا پیام‌ها به درستی دریافت شوند. ";
-"devicemsg_update_reminder" = "هشدار⚠️ ممکن است نسخه دلتاچت مورد استفاده قدیمی شده باشد. این موضوع ممکن است مشکلاتی ایجاد کند چون مخاطبین شما از نسخه‌های جدیدتر استفاده می‌کنند. همچنین قابلیت‌های جدید را هم از دست می‌دهید😳 لطفا برای دریافت نسخه جدید به app store یا https://get.delta.chat مراجعه کنید. ";
+"devicemsg_update_reminder" = "هشدار⚠️ ممکن است نسخه VoiceMode مورد استفاده قدیمی شده باشد. این موضوع ممکن است مشکلاتی ایجاد کند چون مخاطبین شما از نسخه‌های جدیدتر استفاده می‌کنند. همچنین قابلیت‌های جدید را هم از دست می‌دهید😳 لطفا برای دریافت نسخه جدید به app store یا https://voicemode.dev مراجعه کنید. ";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "برای ادامه، لطفا رمز تعیین شده توسط سیستم خود را وارد کنید";
 // qr code stuff
@@ -850,7 +844,7 @@
 "perm_explain_access_to_mic_denied" = "برای ارسال پیام صوتی به تنظیم‌های نرم‌افزار یا سیستم رفته و پس از انتخاب «دسترسی‌ها» یا «اجازه‌ها» گزینه «میکروفن» را فعال نمایید. ";
 "perm_explain_access_to_storage_denied" = "برای دریافت یا ارسال پرونده به تنظیم‌های برنامه بروید، «اجازه‌ها» را برگزینید و «ذخیره‌گاه» را به کار بیندازید.";
 "perm_explain_access_to_location_denied" = "برای افزودن موقعیت مکانی به تنظیم‌های نرم‌افزار رفته و از «دسترسی‌ها» گزینه «موقعیت مکانی» را فعال نمایید.";
-"perm_explain_access_to_notifications_denied" = "برای دریافت اعلان‌ها به «تنظیمات دستگاه > برنامه‌ها > دلتاچت» بروید و «اعلان‌ها» را فعال کنید.";
+"perm_explain_access_to_notifications_denied" = "برای دریافت اعلان‌ها به «تنظیمات دستگاه > برنامه‌ها > VoiceMode» بروید و «اعلان‌ها» را فعال کنید.";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "هر کجا مایلید شروع به رسم کردن کنید تا مات شود.";
 "ImageEditorHud_add_text" = "افزودن متن";
@@ -860,7 +854,7 @@
 "ImageEditorHud_crop" = "بریدن";
 "ImageEditorHud_flip" = "برعکس کردن";
 "ImageEditorHud_rotate" = "چرخاندن";
-"welcome_desktop" = "به دلتاچت خوش‌آمدید";
+"welcome_desktop" = "به VoiceMode خوش‌آمدید";
 "global_menu_preferences_language_desktop" = "زبان";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "پرونده";
@@ -876,11 +870,10 @@
 "global_menu_view_developer_desktop" = "برنامه‌نویس";
 "global_menu_view_developer_tools_desktop" = "ابزار برنامه نویس";
 "global_menu_help_desktop" = "کمک";
-"delta_chat_homepage" = "صفحهٔ خانگی دلتاچت";
 "contribute" = "مشارکت";
 "global_menu_help_report_desktop" = "گزارش یک مشکل";
-"global_menu_help_about_desktop" = "درباره دلتاچت";
-"global_menu_file_open_desktop" = "بازکردن دلتاچت";
+"global_menu_help_about_desktop" = "درباره VoiceMode";
+"global_menu_file_open_desktop" = "بازکردن VoiceMode";
 "global_menu_minimize_to_tray" = "بردن زیر صفحه";
 "no_chat_selected_suggestion_desktop" = "یک گپ را انتخاب کرده یا یک گپ ایجاد نمایید";
 "write_message_desktop" = "نوشتن پیام";
@@ -899,7 +892,7 @@
 "message_detail_received_desktop" = "دریافت شد";
 "menu.view.developer.open.log.folder" = "پوشه گزارش را باز کن";
 "menu.view.developer.open.current.log.file" = "پوشه گزارش فعلی را باز کن";
-"explain_desktop_minimized_disabled_tray_pref" = "چون دلتاچت با تنظیم‌ها --زیرصفحه شروع به کار کرده است نمی‌توان نمادک زیر صفحه را غیر فعال کرد. ";
+"explain_desktop_minimized_disabled_tray_pref" = "چون VoiceMode با تنظیم‌ها --زیرصفحه شروع به کار کرده است نمی‌توان نمادک زیر صفحه را غیر فعال کرد. ";
 "show_window" = "نمایش پنجره";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "کلیدهای میانبر";
@@ -939,7 +932,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "میانبرها";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "استفاده از «اضافه کردن ابزارک» دلتاچت برای اضافه کردن گزینه‌ها";
+"shortcuts_widget_description" = "استفاده از «اضافه کردن ابزارک» VoiceMode برای اضافه کردن گزینه‌ها";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "حذف از ابزارک";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
@@ -951,7 +944,7 @@
 "pref_background_notifications_explain" = "برای استفاده باید «نادیده گرفتن بهینه‌سازی‌های باتری» فعال باشد. اگر اعلان‌ها به موقع نمی‌رسند، این را فعال کنید.";
 "pref_reliable_service" = "اجبار کردن اتصال پس‌زمینه";
 "pref_reliable_service_explain" = "اعلانی دائمی نشان می‌دهد";
-"pref_background_notifications_rationale" = "برای حفظ ارتباطتان با کارساز(سرور) رایانامه و دریافت پیامها در پیش زمینه، در گام بعدی، تنظیم‌های بهینه سازی باتری را نادیده بگیرید. \n\n دلتاچت از منابع کمی استفاده میکند و مراقب است باتری شما را بیش از حد مصرف نکند. ";
+"pref_background_notifications_rationale" = "برای حفظ ارتباطتان با کارساز(سرور) رایانامه و دریافت پیامها در پیش زمینه، در گام بعدی، تنظیم‌های بهینه سازی باتری را نادیده بگیرید. \n\n VoiceMode از منابع کمی استفاده میکند و مراقب است باتری شما را بیش از حد مصرف نکند. ";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "برای دریافت پیام‌ها به صورت پس زمینه در دلتاچت این جا را ضربه بزنید. ";
-"perm_enable_bg_already_done" = "قبلا اجازه دسترسی به فعالیت در پس زمینه را به دلتاچت داده‌اید. \n\n اگر پیام‌ها هنوز هم در شرایط پس زمینه نمی‌آمد لطفا تنظیم‌های سیستم را نیز بررسی نمایید. ";
+"perm_enable_bg_reminder_title" = "برای دریافت پیام‌ها به صورت پس زمینه در VoiceMode این جا را ضربه بزنید. ";
+"perm_enable_bg_already_done" = "قبلا اجازه دسترسی به فعالیت در پس زمینه را به VoiceMode داده‌اید. \n\n اگر پیام‌ها هنوز هم در شرایط پس زمینه نمی‌آمد لطفا تنظیم‌های سیستم را نیز بررسی نمایید. ";

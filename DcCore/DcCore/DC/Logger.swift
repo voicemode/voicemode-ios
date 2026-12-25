@@ -8,7 +8,7 @@ public func getDcLogger() -> DcLogger {
 }
 
 public class DcLogger {
-    public static let subsystem = "chat.delta"
+    public static let subsystem = "dev.voicemode.app"
     static let category = "deltachat"
     let osLog: Logger
 

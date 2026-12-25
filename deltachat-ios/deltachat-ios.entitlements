@@ -4,25 +4,21 @@
 <dict>
 	<key>aps-environment</key>
 	<string>development</string>
-	<key>com.apple.developer.associated-domains</key>
-	<array>
-		<string>applinks:i.delta.chat</string>
-	</array>
-	<key>com.apple.developer.avfoundation.multitasking-camera-access</key>
-	<true/>
-	<key>com.apple.developer.icloud-container-identifiers</key>
-	<array/>
-	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
-	<string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
-	<key>com.apple.developer.usernotifications.filtering</key>
+	<key>com.apple.developer.siri</key>
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.chat.delta.ios</string>
+		<string>group.dev.voicemode.app</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)group.chat.delta.ios</string>
+		<string>$(AppIdentifierPrefix)group.dev.voicemode.app</string>
+	</array>
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:i.voicemode.dev</string>
 	</array>
 </dict>
 </plist>

@@ -11,6 +11,9 @@ public class DraftModel: ObservableObject {
     var isEditing: Bool = false // multi edit
     @Published var isFieldFocused: Bool = false
     @Published var sendEditRequestForMsg: DcMsg?
+    /// fm: this chat's call button, the soundwave, sits at the message box's right end, gold or grey.
+    /// The contact's tabs set it, from the same place their guard knows.
+    @Published var soundwave = false
     var quoteMessage: DcMsg? {
         return draftMsg?.quoteMessage
     }
@@ -115,6 +118,9 @@ public class DraftModel: ObservableObject {
         dcContext.setDraft(chatId: chatId, message: nil)
     }
 
+    /// fm: the id of the last new message `send()` sent, as the core gave it.
+    public private(set) var lastSent = 0
+
     /// Returns true if a new message was sent.
     /// Returns false for edit requests or if there is nothing to send.
     @discardableResult public func send() -> Bool {
@@ -129,7 +135,7 @@ public class DraftModel: ObservableObject {
         } else {
             let draftMsg = draftMsg ?? dcContext.newMessage(viewType: DC_MSG_TEXT)
             draftMsg.text = trimmedText
-            dcContext.sendMessage(chatId: chatId, message: draftMsg)
+            lastSent = dcContext.sendMessage(chatId: chatId, message: draftMsg)
             sentNewMessage = true
         }
         clear()

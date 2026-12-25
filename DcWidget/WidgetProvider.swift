@@ -130,7 +130,7 @@ struct ChatShortcut: Identifiable, Hashable {
 
     var url: URL {
         var urlComponents = URLComponents()
-        urlComponents.scheme = "chat.delta.deeplink"
+        urlComponents.scheme = "dev.voicemode.app.deeplink"
         urlComponents.host = "chat"
         urlComponents.queryItems = [
             URLQueryItem(name: "chatId", value: "\(chatId)"),
@@ -153,7 +153,7 @@ struct AppShortcut: Identifiable, Hashable {
 
     var url: URL {
         var urlComponents = URLComponents()
-        urlComponents.scheme = "chat.delta.deeplink"
+        urlComponents.scheme = "dev.voicemode.app.deeplink"
         urlComponents.host = "webxdc"
         urlComponents.queryItems = [
             URLQueryItem(name: "msgId", value: "\(messageId)"),

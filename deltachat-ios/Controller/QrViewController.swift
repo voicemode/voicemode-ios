@@ -52,7 +52,7 @@ class QrViewController: UIViewController {
         self.model = QRViewModel(
             qrCodeHint: qrCodeHint,
             imageData: dcContext.getSecurejoinQrSVG(chatId: chatId)?.data(using: .utf8),
-            qr: dcContext.getSecurejoinQr(chatId: chatId).flatMap(URL.init(string:)),
+            qr: Utils.getInviteLink(context: dcContext, chatId: chatId).flatMap(URL.init(string:)),
             showReader: chatId == 0
         )
         super.init(nibName: nil, bundle: nil)

@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "Bone";
 "cancel" = "Nuligi";
 "clear_search" = "Forviŝi Serĉon";
@@ -210,7 +210,7 @@
 "webxdc_perm_ask_location" = "Ĉu permesi \"%1$@\" aliri vian lokiĝon?";
 // The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
 "webxdc_perm_ask_sensors" = "Ĉu permesi \"%1$@\" aliri delokigajn sentilojn?";
-"webxdc_perm_denied_settings" = "Mankas permesojn por Delta Chat. Bonvole provizu la necesajn permesojn pri Delta Chat en la agordoj de Android.";
+"webxdc_perm_denied_settings" = "Mankas permesojn por VoiceMode. Bonvole provizu la necesajn permesojn pri VoiceMode en la agordoj de Android.";
 "webxdc_perm_reset" = "Restarigu permesojn";
 "home" = "Hejmo";
 "games" = "Ludoj";
@@ -285,7 +285,7 @@
 "share_invite_link_explain" = "Ajnulo per tiu ligilo povas rigardi vian profilon kaj eki babiladon kun vi. Kunhavigu nur kun fidindaj homoj.";
 "invite_friends" = "Invitu amikojn";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Kontaktu min per Delta Chat:\n%1$@";
+"invite_friends_text" = "Kontaktu min per VoiceMode:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Kopii tion, kion vi elstarigis";
 "menu_copy_link_to_clipboard" = "Kopii Ligilon";
 "menu_copy_text_to_clipboard" = "Kopii Tekston";
@@ -339,7 +339,7 @@
 "title_share_location" = "Konigi lokon al ĉiuj grupanoj";
 "device_talk" = "Aparataj mesaĝoj";
 "device_talk_subtitle" = "Loke generitaj mesaĝoj";
-"device_talk_explain" = "Mesaĝoj en tiu ĉi babilo estas surloke generataj de via Delta Chat apo. Ĝiaj kreintoj uzas ilin por informi pri apaj ĝisdatigoj kaj problemoj dum uzado.";
+"device_talk_explain" = "Mesaĝoj en tiu ĉi babilo estas surloke generataj de via VoiceMode apo. Ĝiaj kreintoj uzas ilin por informi pri apaj ĝisdatigoj kaj problemoj dum uzado.";
 "device_talk_welcome_message2" = "Konektiĝu!\n\n🙌 Tuŝetu \"QR-kodo\" ĉe la ĉefa ekrano de ambaŭ la aparatoj. Elektu \"Skanu QR-Kodon\" sur la unua aparato, kaj celumu ĝin kontraŭ la alian\n\n🌍 Se ne en la sama ĉambro, skanu per videovoko aŭ kunhavigu invitilon el \"Skanu QR-kodon\"\n\nPoste: Ĝuu via malcentra babila sperto. Male ol alia populara apoj, sen centrigita kontrolo aŭ spuradon aŭ vendi vin, amikojn, kolegojn aŭ familion al grandaj organizoj.  ";
 "edit_contact" = "Redakti kontakton";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
@@ -366,7 +366,6 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "Aldonu al la hejma ekrano";
 "donate" = "Donacu";
-"donate_device_msg" = "❤️ Ŝajnas ke vi ŝatas Delta Chat!\n\nBonvole pripensu donaci por helpi certigi ke Delta Chat restu libera por ĉiuj.\n\nDum Delta Chat estas libere uzebla kaj malfermitkoda, ĝia evoluado kostas monojn. Helpu nin pri la daŭrigado de la sendependecon de Delta Chat kaj igu ĝin eĉ pli bonega estontece.\n\nhttps://delta.chat/donate";
 "mute_for_one_hour" = "Silentigi por 1 horo";
 "mute_for_eight_hours" = "Silentigi por 8 horoj";
 "mute_for_one_day" = "Silentigi por 1 tago";
@@ -584,7 +583,7 @@
 // permissions
 "perm_required_title" = "Permeso bezonata";
 "perm_continue" = "Daŭrigi";
-"welcome_desktop" = "Bonvenon al Delta Chat";
+"welcome_desktop" = "Bonvenon al VoiceMode";
 "global_menu_preferences_language_desktop" = "Lingvo";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "Dosiero";

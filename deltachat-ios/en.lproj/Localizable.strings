@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "Delta Chat";
+"app_name" = "VoiceMode";
 "ok" = "OK";
 "cancel" = "Cancel";
 "clear_search" = "Clear Search";
@@ -210,7 +210,7 @@
 "webxdc_perm_ask_location" = "Allow \"%1$@\" to access your location?";
 // The placeholder is replaced by the name of a Mini App that wants to have access to motion/orientation sensors.
 "webxdc_perm_ask_sensors" = "Allow \"%1$@\" to access motion sensors?";
-"webxdc_perm_denied_settings" = "Permissions missing for Delta Chat. Please grant Delta Chat required permissions in Android settings.";
+"webxdc_perm_denied_settings" = "Permissions missing for VoiceMode. Please grant VoiceMode required permissions in Android settings.";
 "webxdc_perm_reset" = "Reset permissions";
 "home" = "Home";
 "games" = "Games";
@@ -287,7 +287,7 @@
 "share_invite_link_hint" = "Only share with people you know";
 "invite_friends" = "Invite Friends";
 // %1$s is replaced by the user's invite link ("https://i.delta.chat/...")
-"invite_friends_text" = "Contact me on Delta Chat:\n%1$@";
+"invite_friends_text" = "Contact me on VoiceMode:\n%1$@";
 "menu_copy_selection_to_clipboard" = "Copy Selection";
 "menu_copy_link_to_clipboard" = "Copy Link";
 "menu_copy_text_to_clipboard" = "Copy Text";
@@ -342,7 +342,7 @@
 "device_talk" = "Device Messages";
 "device_talk_subtitle" = "Locally generated messages";
 "device_talk_explain" = "Messages in this chat are generated on your device to inform about app updates and problems during usage.";
-"device_talk_welcome_message2" = "Get in contact!\n\n🙌 Tap \"QR code\" on the main screen of both devices. Choose \"Scan QR Code\" on one device, and point it at the other\n\n🌍 If not in the same room, scan via video call or share an invite link from \"Scan QR code\"\n\nThen: Enjoy your decentralized messenger experience. In contrast to other popular apps, without central control or tracking or selling you, friends, colleagues or family out to large organizations.";
+"device_talk_welcome_message2" = "Welcome to VoiceMode.\n\nHere you call AI agents and talk. An agent of your own lives on your Mac: open voicemode.dev there to set one up.\n\nHas somebody sent you an invite? Tap their link. Or tap the QR code above your chats, and point the camera at their code.";
 "edit_contact" = "Edit Contact";
 // Verb "to pin", making something sticky, not a noun or abbreviation for "pin number".
 "pin_chat" = "Pin Chat";
@@ -368,7 +368,7 @@
 // Menu item beside an app/chat that adds an icon to the system's home screen. If the user taps that icon, the app/chat is opened directly.
 "add_to_home_screen" = "Add to Home Screen";
 "donate" = "Donate";
-"donate_device_msg" = "❤️ Seems you\'re enjoying Delta Chat!\n\nPlease consider donating to help ensure that Delta Chat stays free for everyone.\n\nWhile Delta Chat is free to use and open source, development costs money. Help us to keep Delta Chat independent and make it even more awesome in the future.\n\nhttps://delta.chat/donate";
+"donate_device_msg" = "Thank you for using VoiceMode.";
 "mute_for_one_hour" = "Mute for 1 hour";
 "mute_for_eight_hours" = "Mute for 8 hours";
 "mute_for_one_day" = "Mute for 1 day";
@@ -544,15 +544,15 @@
 "multidevice_title" = "Add Second Device";
 "multidevice_same_network_hint" = "Make sure both devices are on the same Wi-Fi or network";
 "multidevice_this_creates_a_qr_code" = "This creates a QR code that the second device can scan to copy the profile.\n\nMake sure no unwanted observer or camera can see the following screen.";
-"multidevice_install_dc_on_other_device" = "Install Delta Chat on your other device (https://get.delta.chat)";
+"multidevice_install_dc_on_other_device" = "Install VoiceMode on your other device";
 // "I Already Have a Profile / Add as Second Device” should be the same text as defined by the keys onboarding_alternative_logins and multidevice_receiver_title
-"multidevice_tap_scan_on_other_device" = "Start Delta Chat, tap “I Already Have a Profile / Add as Second Device” and scan the code shown here";
+"multidevice_tap_scan_on_other_device" = "Start VoiceMode, tap “I Already Have a Profile / Add as Second Device” and scan the code shown here";
 // Shown inside a "QR code card" with very limited space; please formulate the text as short as possible therefore. The placeholder will be replaced by the profile name eg. "Scan to set up second device for Alice"
 "multidevice_qr_subtitle" = "Scan to set up second device for %1$@";
 "multidevice_receiver_title" = "Add as Second Device";
-"multidevice_open_settings_on_other_device" = "On the first device, start Delta Chat, go to “Settings / Add Second Device“ and scan the code shown there";
+"multidevice_open_settings_on_other_device" = "On the first device, start VoiceMode, go to “Settings / Add Second Device“ and scan the code shown there";
 "multidevice_receiver_scanning_ask" = "Copy the profile from the other device to this device?";
-"multidevice_receiver_needs_update" = "The profile you want to import is from a newer Delta Chat version.\n\nTo continue setting up second device, please update this device to the latest version of Delta Chat.";
+"multidevice_receiver_needs_update" = "The profile you want to import is from a newer VoiceMode version.\n\nTo continue setting up second device, please update this device to the latest version of VoiceMode.";
 "multidevice_abort" = "Abort setting up second device?";
 "multidevice_abort_will_invalidate_copied_qr" = "This will invalidate the QR code copied to clipboard.";
 "multidevice_transfer_done_devicemsg" = "ℹ️ Profile transferred to your second device.";
@@ -609,7 +609,7 @@
 "team_profile_explain" = "A \"Team Profile\" is managed collectively by a group of people or an organization.\n\n⚠️ Team Profiles are experimental and subject to change.";
 "team_name" = "Team Name";
 "create_team_profile" = "Create Team Profile";
-"welcome_chat_over_email" = "Secure Decentralized Chat";
+"welcome_chat_over_email" = "Talk to your agents";
 "scan_invitation_code" = "Scan Invite Code";
 "login_advanced_hint" = "This login is for advanced users.\n\nDo not use an address you\'re using in another app.";
 "login_inbox" = "Inbox";
@@ -787,14 +787,10 @@
 "profile_image_delete" = "Delete Profile Image";
 "pref_show_tray_icon" = "Show Tray Icon";
 "pref_edit_profile" = "Edit Profile";
-"send_stats_to_devs" = "Send statistics to Delta Chat\'s developers";
-"stats_device_message" = "Do you want to help improve Delta Chat and support research by sending weekly anonymous usage statistics?\n\n👉 Tap here… 👈";
-"stats_confirmation_dialog" = "Do you want to help improve Delta Chat and support research by sending weekly anonymous usage statistics?";
-"stats_thanks" = "Thank you! You can always disable the sending at \"Settings -> Advanced\".\n\nDo you additionally have 5 minutes to take part in a scientific study on the security of Delta Chat?";
 "stats_disable_dialog" = "Sending of statistics is already enabled.\n\nDo you want to disable it?";
 "disable" = "Disable";
 "stats_keep_sending" = "Keep sending";
-"stats_msg_body" = "The attachment contains anonymous usage statistics, which helps us improve Delta Chat. See https://delta.chat/help#statssending for more information. Thank you!";
+"stats_msg_body" = "The attachment contains anonymous usage statistics of VoiceMode.";
 // Emoji picker and categories
 "emoji_search_results" = "Search Results";
 "emoji_not_found" = "No emoji found";
@@ -918,11 +914,11 @@
 "chat_protection_enabled_explanation" = "All messages in this chat are end-to-end encrypted.\n\nEnd-to-end encryption keeps messages private between you and your chat partners. Not even servers, providers or relays can read them.";
 "invalid_unencrypted_explanation" = "To establish end-to-end-encryption, you may meet contacts in person and scan their QR Code to introduce them.";
 "learn_more" = "Learn More";
-"devicemsg_no_more_unencrypted" = "To improve security further, Delta Chat does not support sending and receiving unencrypted messages anymore.\n\nIf you were using unencrypted chats in the past, they are not lost and remain readable. To keep sending and receiving unencrypted email in the future, use a regular email app.";
+"devicemsg_no_more_unencrypted" = "To improve security further, VoiceMode does not support sending and receiving unencrypted messages anymore.\n\nIf you were using unencrypted chats in the past, they are not lost and remain readable. To keep sending and receiving unencrypted email in the future, use a regular email app.";
 "devicemsg_self_deleted" = "You deleted the \"Saved messages\" chat.\n\nℹ️ To use the \"Saved messages\" feature again, create a new chat with yourself.";
 // %1%s will be replaced by date and time in some human-readable format
 "devicemsg_bad_time" = "⚠️ Date or time on your device seems to be inaccurate (%1$@).\n\nAdjust your clock ⏰🔧 to ensure your messages are received correctly.";
-"devicemsg_update_reminder" = "⚠️ Your Delta Chat version might be outdated.\n\nThis may cause problems because your chat partners use newer versions - and you are missing the latest features 😳\nPlease check https://get.delta.chat or your app store for updates.";
+"devicemsg_update_reminder" = "⚠️ Your VoiceMode version might be outdated.\n\nThis may cause problems because your chat partners use newer versions - and you are missing the latest features 😳\nPlease check https://voicemode.dev or your app store for updates.";
 // Some options as "Add Second Device" or "Backup" may require the system PIN/Fingerprint/Gesture/Etc. to be entered in a system dialog. This hint is added to the system dialog, below a title as "Add Second Device" or "Backup".
 "enter_system_secret_to_continue" = "Unlock to continue";
 // qr code stuff
@@ -992,7 +988,7 @@
 "n_messages_in_m_chats" = "%1$d messages in %2$d chats";
 // location streaming
 "location_streaming_notification_text" = "You are sharing your location";
-"location_rationale" = "To share your live location with chat members, allow Delta Chat to use your location data.\n\nTo make live location work gaplessly, location data is used even when the app is closed or not in use.";
+"location_rationale" = "To share your live location with chat members, allow VoiceMode to use your location data.\n\nTo make live location work gaplessly, location data is used even when the app is closed or not in use.";
 // permissions
 "perm_required_title" = "Permission required";
 "perm_continue" = "Continue";
@@ -1001,8 +997,8 @@
 "perm_explain_access_to_mic_denied" = "To send audio messages, go to system or app settings, select \"Permissions\" or \"Privacy & Security\", and enable \"Microphone\".";
 "perm_explain_access_to_storage_denied" = "To receive or send files, go to the app settings, select \"Permissions\", and enable \"Storage\".";
 "perm_explain_access_to_location_denied" = "To attach a location, go to the app settings, select \"Permissions\", and enable \"Location\".";
-"perm_explain_access_to_notifications_denied" = "To receive notifications, go to \"System Settings / Apps / Delta Chat\" and enable \"Notifications\".";
-"perm_explain_local_network_denied" = "Delta Chat needs the \"Nearby devices\" permission to connect to devices on the local network. You can set it under Apps / Delta Chat / Permissions.";
+"perm_explain_access_to_notifications_denied" = "To receive notifications, go to \"System Settings / Apps / VoiceMode\" and enable \"Notifications\".";
+"perm_explain_local_network_denied" = "VoiceMode needs the \"Nearby devices\" permission to connect to devices on the local network. You can set it under Apps / VoiceMode / Permissions.";
 // ImageEditorHud
 "ImageEditorHud_draw_anywhere_to_blur" = "Draw anywhere to blur";
 "ImageEditorHud_add_text" = "Add Text";
@@ -1012,7 +1008,7 @@
 "ImageEditorHud_crop" = "Crop";
 "ImageEditorHud_flip" = "Flip";
 "ImageEditorHud_rotate" = "Rotate";
-"welcome_desktop" = "Welcome to Delta Chat";
+"welcome_desktop" = "Welcome to VoiceMode";
 "global_menu_preferences_language_desktop" = "Language";
 // The "File" menu in desktop apps. For referring to a file or document object (manual.pdf, readme.txt and so on), see the strings "file" or "files"
 "global_menu_file_desktop" = "File";
@@ -1028,11 +1024,10 @@
 "global_menu_view_developer_desktop" = "Developer";
 "global_menu_view_developer_tools_desktop" = "Developer Tools";
 "global_menu_help_desktop" = "Help";
-"delta_chat_homepage" = "Delta Chat Homepage";
 "contribute" = "Contribute";
 "global_menu_help_report_desktop" = "Report an Issue";
-"global_menu_help_about_desktop" = "About Delta Chat";
-"global_menu_file_open_desktop" = "Open Delta Chat";
+"global_menu_help_about_desktop" = "About VoiceMode";
+"global_menu_file_open_desktop" = "Open VoiceMode";
 "global_menu_minimize_to_tray" = "Minimize";
 // Used as a menu title, stay short! Something as "To the Background" (e.g. german "In den Hintergrund") will work as well. Move a Mini App to the background (e.g. to a notification, picture-in-picture or dynamic island) so that the user can use other parts of Delta Chat and return to the Mini App as needed. Note that the app may still be suspended, so avoid "Run in Background"
 "move_to_background" = "Move to Background";
@@ -1056,9 +1051,9 @@
 "last_updated" = "Last Updated";
 "menu.view.developer.open.log.folder" = "Open the Log Folder";
 "menu.view.developer.open.current.log.file" = "Open Current Logfile";
-"explain_desktop_minimized_disabled_tray_pref" = "Tray icon cannot be disabled as Delta Chat was started with the --minimized option.";
+"explain_desktop_minimized_disabled_tray_pref" = "Tray icon cannot be disabled as VoiceMode was started with the --minimized option.";
 "show_window" = "Show Window";
-"data_found_other_installation_message" = "Your profiles from another Delta Chat installation are not accessible - different installations store their data in separate locations.\n\nTo keep existing profiles:\n1. Quit now\n2. Open the other Delta Chat - if needed, reinstall it from %1$@\n3. Back up each profile at \"Settings/Chats\"\n4. Relaunch this version\n5. Restore the backups using \"I already have a profile\"\n\nContinue without your previous profiles?";
+"data_found_other_installation_message" = "Your profiles from another VoiceMode installation are not accessible - different installations store their data in separate locations.\n\nTo keep existing profiles:\n1. Quit now\n2. Open the other VoiceMode - if needed, reinstall it from %1$@\n3. Back up each profile at \"Settings/Chats\"\n4. Relaunch this version\n5. Restore the backups using \"I already have a profile\"\n\nContinue without your previous profiles?";
 // title of the "keybindings" dialog (for the keybindings names as such, where possible the normal command strings are used)
 "keybindings" = "Keybindings";
 // subtitle in the "keybindings" dialog
@@ -1105,7 +1100,7 @@
 // use the same translation for "Shortcuts" as the system is using, often the term "Shortcut" stays untranslated; check eg. how the "Shortcuts" system app is called in your locale
 "shortcuts_widget_title" = "Shortcuts";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
-"shortcuts_widget_description" = "Use Delta Chat\'s \"Add to Widget\" to add items";
+"shortcuts_widget_description" = "Use VoiceMode\'s \"Add to Widget\" to add items";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
 "remove_from_widget" = "Remove from Widget";
 // use the same translation for "Widget" as the system is using; often the term "Widget" stays untranslated
@@ -1117,24 +1112,23 @@
 "pref_background_notifications_explain" = "Requires ignored battery optimizations, use if notifications don\'t arrive on time";
 "pref_reliable_service" = "Force Background Connection";
 "pref_reliable_service_explain" = "Causes a permanent notification";
-"pref_background_notifications_rationale" = "To maintain connection and receive messages in the background, ignore battery optimizations in the next step.\n\nDelta Chat uses few resources and takes care not to drain your battery.";
+"pref_background_notifications_rationale" = "To maintain connection and receive messages in the background, ignore battery optimizations in the next step.\n\nVoiceMode uses few resources and takes care not to drain your battery.";
 // disabling "Reliable service" will hide the maybe annoying permanent-notification with the drawback that new-message-notifications get potentially unreliable
-"perm_enable_bg_reminder_title" = "Tap here to receive messages while Delta Chat is in the background.";
-"perm_enable_bg_already_done" = "You already allowed Delta Chat to receive messages in the background.\n\nIf messages still do not arrive in background, please also check your system settings.";
+"perm_enable_bg_reminder_title" = "Tap here to receive messages while VoiceMode is in the background.";
+"perm_enable_bg_already_done" = "You already allowed VoiceMode to receive messages in the background.\n\nIf messages still do not arrive in background, please also check your system settings.";
 // device messages for updates
 "update_2_6" = "Guess what\'s new!\n\n🌐 Your messages now travel smarter: With multiple relays, one going down won\'t stop them\n\n📞 Calls grew up and are no longer experimental\n\n📢 Channels become interactive with reactions\n\n✍️ Add a chat description, so no one\'s left wondering\n\n👌 Sent images now look sharper\n\n🔵 Mark chats as unread, so you won\'t forget";
 "update_2_6_android_additions" = "🐇 Speed-up and auto-play voice messages\n\nFinally: We got a basic sticker picker!";
 "update_2_6_desktop_additions" = "🐇 Speed-up and auto-play voice messages\n\n⏯️ New audio player\n\n✅ Select multiple messages for forwarding and deleting\n\nFinally: We got a basic sticker picker!";
 "update_2_6_ios_additions" = "🎤 Play voice messages in background";
-"update_2_6_end" = "If you can, please donate to help us remain independent and continue to bring improvements ❤️ https://delta.chat/donate";
 // The placeholder will be replaced by a version name, e.g. "v2.50.0"
 "update_available_msg" = "🎉 New version %1$@ available. Tap this message to update and enjoy the new features";
 // The placeholder will be replaced by a version name, e.g. "Downloading v2.50.0 …"
 "update_downloading" = "Downloading %1$@ …";
 "update_now" = "Update Now";
-"update_install_permission_explain" = "To install the update, please first allow Delta Chat to install apps in the system settings.";
+"update_install_permission_explain" = "To install the update, please first allow VoiceMode to install apps in the system settings.";
 // iOS specific untranslated strings
 "backup_successful" = "Backup successful";
-"backup_successful_explain_ios" = "You can find the backup in the \"Delta Chat\" folder using the \"Files\" app.\n\nMove the backup out of this folder to keep it when deleting Delta Chat.";
+"backup_successful_explain_ios" = "You can find the backup in the \"VoiceMode\" folder using the \"Files\" app.\n\nMove the backup out of this folder to keep it when deleting VoiceMode.";
 "location_denied" = "Location access denied";
-"location_denied_explain_ios" = "In the system settings, enable \"Privacy/Location Services\" and set \"Delta Chat/Location\" to \"Always\" and \"Precise\".";
+"location_denied_explain_ios" = "In the system settings, enable \"Privacy/Location Services\" and set \"VoiceMode/Location\" to \"Always\" and \"Precise\".";

@@ -3,8 +3,6 @@ import DcCore
 
 class InstantOnboardingViewController: UIViewController {
 
-    static let defaultChatmailDomain: String = "nine.testrun.org"
-
     private var dcContext: DcContext
     private let dcAccounts: DcAccounts
 
@@ -145,7 +143,7 @@ class InstantOnboardingViewController: UIViewController {
     }
 
     @objc private func showPrivacy(_ sender: UIButton) {
-        if let url = URL(string: "https://delta.chat/privacy"), UIApplication.shared.canOpenURL(url) {
+        if let url = URL(string: Utils.privacyPolicyURL), UIApplication.shared.canOpenURL(url) {
             UIApplication.shared.open(url)
         }
     }
@@ -308,7 +306,12 @@ class InstantOnboardingViewController: UIViewController {
             guard let self else { return }
 
             do {
-                _ = try self.dcContext.initTransports(qrCode: self.providerQrData ?? self.securejoinQrData)
+                // fm: with no relay in a code, core picks from ours. It is not given an invite's code:
+                // it would add the inviter's relays to the list. The invite is opened below.
+                if self.providerQrData == nil {
+                    self.dcContext.startOnOurRelays()
+                }
+                _ = try self.dcContext.initTransports(qrCode: self.providerQrData)
             } catch {
                 DispatchQueue.main.async {
                     progressAlertHandler.updateProgressAlert(error: error.localizedDescription)

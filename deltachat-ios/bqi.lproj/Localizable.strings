@@ -1,5 +1,5 @@
 // common strings without special context
-"app_name" = "دلتا چت";
+"app_name" = "VoiceMode";
 "ok" = "خا";
 "cancel" = "رڌ";
 "clear_search" = "روفتن پیتینیڌن";
@@ -51,7 +51,7 @@
 // Adjective "smth is muted". used to describe a muted or silenced chat, that e.g. does not make noise or cause notifications
 "muted" = "بؽ دونگ";
 "ephemeral_messages" = "پیوما بؽڌارکۊنی";
-"ephemeral_messages_hint" = "یو ری پوی منتورا ای گوفت وو لوفت، ٱر دلتا چت ن و کار بگرن ائمال ابۊ. ولی هنی ترن پیوما ن لف گیری، زفت وو فوروارد کونن.";
+"ephemeral_messages_hint" = "یو ری پوی منتورا ای گوفت وو لوفت، ٱر VoiceMode ن و کار بگرن ائمال ابۊ. ولی هنی ترن پیوما ن لف گیری، زفت وو فوروارد کونن.";
 "save" = "زفت کردن";
 "chat" = "گوفت وو لوفت";
 "media" = "وارسگر";
@@ -377,8 +377,8 @@
 "global_menu_edit_cut_desktop" = "جا گورو";
 "global_menu_edit_copy_desktop" = "لف گیری";
 "global_menu_edit_paste_desktop" = "جا وندن";
-"global_menu_help_about_desktop" = "زبار دلتا چت";
-"global_menu_file_open_desktop" = "گۊشیڌن دلتا چت";
+"global_menu_help_about_desktop" = "زبار VoiceMode";
+"global_menu_file_open_desktop" = "گۊشیڌن VoiceMode";
 "delete_message_desktop" = "پاک کردن پیوم";
 "remove_desktop" = "پاک کردن";
 "save_desktop" = "زفت";
